@@ -95,7 +95,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ចំនួនសនិទាន",
+    "les_lbl_x": 130.6,
+    "les_colon_x": 226.6,
+    "les_x": 243.7,
+    "les_y0": 98.3
   },
   {
     "id": "plan_g8_2",
@@ -190,7 +197,14 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 4,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ចំនួនសនិទាន",
+    "les_lbl_x": 130.6,
+    "les_colon_x": 226.6,
+    "les_x": 243.7,
+    "les_y0": 98.3
   },
   {
     "id": "plan_g8_3",
@@ -285,7 +299,14 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ចំនួនសនិទាន",
+    "les_lbl_x": 130.6,
+    "les_colon_x": 226.6,
+    "les_x": 243.7,
+    "les_y0": 98.3
   },
   {
     "id": "plan_g8_4",
@@ -382,7 +403,14 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 4,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ចំនួនសនិទាន",
+    "les_lbl_x": 130.6,
+    "les_colon_x": 226.6,
+    "les_x": 243.7,
+    "les_y0": 98.3
   },
   {
     "id": "plan_g8_5",
@@ -478,7 +506,14 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 4,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ចំនួនសនិទាន",
+    "les_lbl_x": 130.6,
+    "les_colon_x": 226.6,
+    "les_x": 243.7,
+    "les_y0": 98.3
   },
   {
     "id": "plan_g8_l2_1",
@@ -550,7 +585,14 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 4,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ស្វ័យគុណ",
+    "les_lbl_x": 112.7,
+    "les_colon_x": 226.6,
+    "les_x": 243.4,
+    "les_y0": 98.3
   },
   {
     "id": "plan_g8_l2_2",
@@ -620,7 +662,14 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 4,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ស្វ័យគុណ",
+    "les_lbl_x": 112.7,
+    "les_colon_x": 226.6,
+    "les_x": 243.3,
+    "les_y0": 98.3
   },
   {
     "id": "plan_g8_l2_3",
@@ -691,7 +740,14 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ស្វ័យគុណ",
+    "les_lbl_x": 112.7,
+    "les_colon_x": 226.6,
+    "les_x": 243.4,
+    "les_y0": 98.3
   },
   {
     "id": "plan_g8_l2_4",
@@ -760,7 +816,14 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 4,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ស្វ័យគុណ",
+    "les_lbl_x": 70.9,
+    "les_colon_x": 184.8,
+    "les_x": 201.6,
+    "les_y0": 85.6
   },
   {
     "id": "plan_g8_l2_5",
@@ -833,17 +896,24 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ស្វ័យគុណ",
+    "les_lbl_x": 112.7,
+    "les_colon_x": 226.6,
+    "les_x": 243.4,
+    "les_y0": 98.3
   },
   {
     "id": "plan_g8_l3_1",
     "num": 11,
     "ch_lesson_num": 1,
-    "chapter": "មេរៀនទី ៣ ៖ ទំហំសមាមាត្រនិងភាគរយ",
+    "chapter": "មេរៀនទី ៣ ៖ ទំហំសមាមាត្រ និងភាគរយ",
     "chapter_code": "g8_l3",
     "grade": "ថ្នាក់ទី ៨",
     "class_name": "8NGS_B2",
-    "lesson_title": "ទំហំសមាមាត្រនិងភាគរយ",
+    "lesson_title": "ទំហំសមាមាត្រ និងភាគរយ",
     "topic": "១. ទំហំសមាមាត្រ · ១.១ ទំហំសមាមាត្រច្រាស · ១.២ លក្ខណៈទំហំសមាមាត្រច្រាស",
     "duration": "៩០ នាទី",
     "date": "2026-11-04",
@@ -909,13 +979,20 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "ទំហំសមាមាត្រ និងភាគរយ",
+    "les_lbl_x": 78.1,
+    "les_colon_x": 192.1,
+    "les_x": 210.7,
+    "les_y0": 71.9
   },
   {
     "id": "plan_g8_6",
     "num": 12,
     "ch_lesson_num": 2,
-    "chapter": "មេរៀនទី ៣ ៖ ទំហំសមាមាត្រនិងភាគរយ",
+    "chapter": "មេរៀនទី ៣ ៖ ទំហំសមាមាត្រ និងភាគរយ",
     "chapter_code": "g8_l3",
     "grade": "ថ្នាក់ទី ៨",
     "class_name": "8NGS_B2",
@@ -1000,13 +1077,20 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "ទំហំសមាមាត្រ និងភាគរយ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 245.3,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_7",
     "num": 13,
     "ch_lesson_num": 3,
-    "chapter": "មេរៀនទី ៣ ៖ ទំហំសមាមាត្រនិងភាគរយ",
+    "chapter": "មេរៀនទី ៣ ៖ ទំហំសមាមាត្រ និងភាគរយ",
     "chapter_code": "g8_l3",
     "grade": "ថ្នាក់ទី ៨",
     "class_name": "8NGS_B2",
@@ -1091,13 +1175,20 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "ទំហំសមាមាត្រ និងភាគរយ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 245.3,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_8",
     "num": 14,
     "ch_lesson_num": 4,
-    "chapter": "មេរៀនទី ៣ ៖ ទំហំសមាមាត្រនិងភាគរយ",
+    "chapter": "មេរៀនទី ៣ ៖ ទំហំសមាមាត្រ និងភាគរយ",
     "chapter_code": "g8_l3",
     "grade": "ថ្នាក់ទី ៨",
     "class_name": "8NGS_B2",
@@ -1184,7 +1275,14 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "ទំហំសមាមាត្រ និងភាគរយ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 245.3,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_9",
@@ -1276,7 +1374,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៤",
+    "cover_les_val": "រង្វាស់រង្វាល់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 239.7,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_10",
@@ -1367,7 +1472,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៤",
+    "cover_les_val": "រង្វាស់រង្វាល់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 239.7,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_11",
@@ -1460,7 +1572,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៤",
+    "cover_les_val": "រង្វាស់រង្វាល់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 239.7,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_12",
@@ -1550,7 +1669,14 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី៤",
+    "cover_les_val": "រង្វាស់រង្វាល់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 239.7,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_13",
@@ -1642,7 +1768,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៥",
+    "cover_les_val": "កន្សោមពីជគណិត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 246.3,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_14",
@@ -1733,7 +1866,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៥",
+    "cover_les_val": "កន្សោមពីជគណិត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 246.3,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_15",
@@ -1822,7 +1962,14 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី៥",
+    "cover_les_val": "កន្សោមពីជគណិត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 246.3,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_16",
@@ -1914,7 +2061,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៥",
+    "cover_les_val": "កន្សោមពីជគណិត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 246.3,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_17",
@@ -2005,7 +2159,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៥",
+    "cover_les_val": "កន្សោមពីជគណិត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 246.3,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_18",
@@ -2096,7 +2257,14 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី៦",
+    "cover_les_val": "កន្សោមសនិទាន",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 245.7,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_19",
@@ -2187,7 +2355,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៦",
+    "cover_les_val": "កន្សោមសនិទាន",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 245.7,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_20",
@@ -2279,7 +2454,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៦",
+    "cover_les_val": "កន្សោមសនិទាន",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 245.7,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_21",
@@ -2371,7 +2553,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៦",
+    "cover_les_val": "កន្សោមសនិទាន",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 245.7,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_22",
@@ -2463,7 +2652,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៦",
+    "cover_les_val": "កន្សោមសនិទាន",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 245.7,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_23",
@@ -2553,17 +2749,24 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី៦",
+    "cover_les_val": "កន្សោមសនិទាន",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 245.7,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_24",
     "num": 30,
     "ch_lesson_num": 1,
-    "chapter": "មេរៀនទី ៧ ៖ សមីការដឺក្រេទី១មានមួយអញ្ញាត",
+    "chapter": "មេរៀនទី ៧ ៖ សមីការដឺក្រេទី១ មានមួយអញ្ញាត",
     "chapter_code": "g8_l7",
     "grade": "ថ្នាក់ទី ៨",
     "class_name": "8NGS_B2",
-    "lesson_title": "សមីការដឺក្រេទី១មានមួយអញ្ញាត",
+    "lesson_title": "សមីការដឺក្រេទី១ មានមួយអញ្ញាត",
     "topic": "១. សញ្ញាណសមីការ · ២. ការដោះស្រាយសមីការដឺក្រេទី១មានមួយអញ្ញាត · សកម្មភាពសិស្ស",
     "duration": "៩០ នាទី",
     "date": "2026-12-04",
@@ -2644,17 +2847,24 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី៧",
+    "cover_les_val": "សមីការដឺក្រេទី១ មានមួយអញ្ញាត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 244.5,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_25",
     "num": 31,
     "ch_lesson_num": 2,
-    "chapter": "មេរៀនទី ៧ ៖ សមីការដឺក្រេទី១មានមួយអញ្ញាត",
+    "chapter": "មេរៀនទី ៧ ៖ សមីការដឺក្រេទី១ មានមួយអញ្ញាត",
     "chapter_code": "g8_l7",
     "grade": "ថ្នាក់ទី ៨",
     "class_name": "8NGS_B2",
-    "lesson_title": "សមីការដឺក្រេទី១មានមួយអញ្ញាត",
+    "lesson_title": "សមីការដឺក្រេទី១ មានមួយអញ្ញាត",
     "topic": "សកម្មភាពសិស្ស · ជំហានទី១ · រដ្ឋបាលថ្នាក់រៀន (០៣នាទី)",
     "duration": "៩០ នាទី",
     "date": "2026-12-07",
@@ -2733,17 +2943,24 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៧",
+    "cover_les_val": "សមីការដឺក្រេទី១ មានមួយអញ្ញាត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 244.5,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_26",
     "num": 32,
     "ch_lesson_num": 3,
-    "chapter": "មេរៀនទី ៧ ៖ សមីការដឺក្រេទី១មានមួយអញ្ញាត",
+    "chapter": "មេរៀនទី ៧ ៖ សមីការដឺក្រេទី១ មានមួយអញ្ញាត",
     "chapter_code": "g8_l7",
     "grade": "ថ្នាក់ទី ៨",
     "class_name": "8NGS_B2",
-    "lesson_title": "សមីការដឺក្រេទី១មានមួយអញ្ញាត",
+    "lesson_title": "សមីការដឺក្រេទី១ មានមួយអញ្ញាត",
     "topic": "៤.ចំណោទសមីការដឺក្រេទី១ មានមួយអញ្ញាត · សកម្មភាពសិស្ស · ជំហានទី១",
     "duration": "៩០ នាទី",
     "date": "2026-12-08",
@@ -2823,17 +3040,24 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៧",
+    "cover_les_val": "សមីការដឺក្រេទី១ មានមួយអញ្ញាត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 244.5,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_27",
     "num": 33,
     "ch_lesson_num": 1,
-    "chapter": "មេរៀនទី ៨ ៖ វិសមីការដឺក្រេទី១មានមួយអញ្ញាត",
+    "chapter": "មេរៀនទី ៨ ៖ វិសមីការដឺក្រេទី១ មានមួយអញ្ញាត",
     "chapter_code": "g8_l8",
     "grade": "ថ្នាក់ទី ៨",
     "class_name": "8NGS_B2",
-    "lesson_title": "វិសមីការដឺក្រេទី១មានមួយអញ្ញាត",
+    "lesson_title": "វិសមីការដឺក្រេទី១ មានមួយអញ្ញាត",
     "topic": "១. វិសមីការដឺក្រេទី១មានមួយអញ្ញាត · ១. ១. សញ្ញាណវិសមីការ · ១. ២. វិសមីការសមមូល",
     "duration": "៩០ នាទី",
     "date": "2026-12-09",
@@ -2914,17 +3138,24 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៨",
+    "cover_les_val": "វិសមីការដឺក្រេទី១ មានមួយអញ្ញាត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 243.9,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_28",
     "num": 34,
     "ch_lesson_num": 2,
-    "chapter": "មេរៀនទី ៨ ៖ វិសមីការដឺក្រេទី១មានមួយអញ្ញាត",
+    "chapter": "មេរៀនទី ៨ ៖ វិសមីការដឺក្រេទី១ មានមួយអញ្ញាត",
     "chapter_code": "g8_l8",
     "grade": "ថ្នាក់ទី ៨",
     "class_name": "8NGS_B2",
-    "lesson_title": "វិសមីការដឺក្រេទី១មានមួយអញ្ញាត",
+    "lesson_title": "វិសមីការដឺក្រេទី១ មានមួយអញ្ញាត",
     "topic": "២. ការដោះស្រាយវិសមីការដឺក្រេទី១មានមួយអញ្ញាត · ២. ១. ការដោះស្រាយវិសមីការដោយប្រើវិធីបូកនិងដក · ២. ២. ការដោះស្រាយវិសមីការដោយប្រើវិធីគុណនិងចែក",
     "duration": "៩០ នាទី",
     "date": "2026-12-10",
@@ -3005,17 +3236,24 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៨",
+    "cover_les_val": "វិសមីការដឺក្រេទី១ មានមួយអញ្ញាត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 243.9,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_29",
     "num": 35,
     "ch_lesson_num": 3,
-    "chapter": "មេរៀនទី ៨ ៖ វិសមីការដឺក្រេទី១មានមួយអញ្ញាត",
+    "chapter": "មេរៀនទី ៨ ៖ វិសមីការដឺក្រេទី១ មានមួយអញ្ញាត",
     "chapter_code": "g8_l8",
     "grade": "ថ្នាក់ទី ៨",
     "class_name": "8NGS_B2",
-    "lesson_title": "វិសមីការដឺក្រេទី១មានមួយអញ្ញាត",
+    "lesson_title": "វិសមីការដឺក្រេទី១ មានមួយអញ្ញាត",
     "topic": "សកម្មភាពសិស្ស · ជំហានទី១ · រដ្ឋបាលថ្នាក់រៀន (០៣នាទី)",
     "duration": "៩០ នាទី",
     "date": "2026-12-11",
@@ -3094,17 +3332,24 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៨",
+    "cover_les_val": "វិសមីការដឺក្រេទី១ មានមួយអញ្ញាត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 243.9,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_30",
     "num": 36,
     "ch_lesson_num": 1,
-    "chapter": "មេរៀនទី ៩ ៖ ប្លង់កូអរដោនេនិងក្រាប",
+    "chapter": "មេរៀនទី ៩ ៖ ប្លង់កូអរដោនេ និងក្រាប",
     "chapter_code": "g8_l9",
     "grade": "ថ្នាក់ទី ៨",
     "class_name": "8NGS_B2",
-    "lesson_title": "ប្លង់កូអរដោនេនិងក្រាប",
+    "lesson_title": "ប្លង់កូអរដោនេ និងក្រាប",
     "topic": "១. ប្លង់កូអរដោនេ · ១.១. សញ្ញាណកូអរដោនេ · ១.២. កូអរដោនេនៃចំណុចក្នុងប្លង់",
     "duration": "៩០ នាទី",
     "date": "2026-12-14",
@@ -3186,17 +3431,24 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី៩",
+    "cover_les_val": "ប្លង់កូអរដោនេ និងក្រាប",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 242.2,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_31",
     "num": 37,
     "ch_lesson_num": 2,
-    "chapter": "មេរៀនទី ៩ ៖ ប្លង់កូអរដោនេនិងក្រាប",
+    "chapter": "មេរៀនទី ៩ ៖ ប្លង់កូអរដោនេ និងក្រាប",
     "chapter_code": "g8_l9",
     "grade": "ថ្នាក់ទី ៨",
     "class_name": "8NGS_B2",
-    "lesson_title": "ប្លង់កូអរដោនេនិងក្រាប",
+    "lesson_title": "ប្លង់កូអរដោនេ និងក្រាប",
     "topic": "២. ក្រាប · សកម្មភាពសិស្ស · ជំហានទី១",
     "duration": "៩០ នាទី",
     "date": "2026-12-16",
@@ -3276,17 +3528,24 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី៩",
+    "cover_les_val": "ប្លង់កូអរដោនេ និងក្រាប",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 242.2,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_32",
     "num": 38,
     "ch_lesson_num": 3,
-    "chapter": "មេរៀនទី ៩ ៖ ប្លង់កូអរដោនេនិងក្រាប",
+    "chapter": "មេរៀនទី ៩ ៖ ប្លង់កូអរដោនេ និងក្រាប",
     "chapter_code": "g8_l9",
     "grade": "ថ្នាក់ទី ៨",
     "class_name": "8NGS_B2",
-    "lesson_title": "ប្លង់កូអរដោនេនិងក្រាប",
+    "lesson_title": "ប្លង់កូអរដោនេ និងក្រាប",
     "topic": "សកម្មភាពសិស្ស · ជំហានទី១ · រដ្ឋបាលថ្នាក់រៀន (០៣នាទី)",
     "duration": "៩០ នាទី",
     "date": "2026-12-17",
@@ -3364,7 +3623,14 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៩",
+    "cover_les_val": "ប្លង់កូអរដោនេ និងក្រាប",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 242.2,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_33",
@@ -3455,7 +3721,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១០",
+    "cover_les_val": "ស្ថិតិ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.2,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_34",
@@ -3546,7 +3819,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១០",
+    "cover_les_val": "ស្ថិតិ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.2,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_35",
@@ -3638,7 +3918,14 @@ window.NGS_LESSON_PLANS_DATA = [
       5,
       6,
       7
-    ]
+    ],
+    "page_count": 8,
+    "cover_les_lbl": "មេរៀនទី១០",
+    "cover_les_val": "ស្ថិតិ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.2,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_36",
@@ -3730,7 +4017,14 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី១១",
+    "cover_les_val": "ប្រូបាប",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.9,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_37",
@@ -3823,7 +4117,14 @@ window.NGS_LESSON_PLANS_DATA = [
       5,
       6,
       7
-    ]
+    ],
+    "page_count": 8,
+    "cover_les_lbl": "មេរៀនទី១១",
+    "cover_les_val": "ប្រូបាប",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.9,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_38",
@@ -3921,7 +4222,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១២",
+    "cover_les_val": "ការប្រៀបធៀបត្រីកោណ",
+    "les_lbl_x": 96.0,
+    "les_colon_x": 191.9,
+    "les_x": 212.4,
+    "les_y0": 86.3
   },
   {
     "id": "plan_g8_39",
@@ -4017,7 +4325,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី១២",
+    "cover_les_val": "ការប្រៀបធៀបត្រីកោណ",
+    "les_lbl_x": 96.0,
+    "les_colon_x": 191.9,
+    "les_x": 212.4,
+    "les_y0": 86.3
   },
   {
     "id": "plan_g8_40",
@@ -4111,7 +4426,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១២",
+    "cover_les_val": "ការប្រៀបធៀបត្រីកោណ",
+    "les_lbl_x": 96.0,
+    "les_colon_x": 191.9,
+    "les_x": 212.4,
+    "les_y0": 86.3
   },
   {
     "id": "plan_g8_41",
@@ -4205,7 +4527,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១២",
+    "cover_les_val": "ការប្រៀបធៀបត្រីកោណ",
+    "les_lbl_x": 96.0,
+    "les_colon_x": 192.1,
+    "les_x": 214.1,
+    "les_y0": 77.4
   },
   {
     "id": "plan_g8_42",
@@ -4299,7 +4628,14 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី១២",
+    "cover_les_val": "ការប្រៀបធៀបត្រីកោណ",
+    "les_lbl_x": 96.0,
+    "les_colon_x": 192.1,
+    "les_x": 214.1,
+    "les_y0": 77.4
   },
   {
     "id": "plan_g8_43",
@@ -4387,7 +4723,14 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 4,
+    "cover_les_lbl": "មេរៀនទី១២",
+    "cover_les_val": "ការប្រៀបធៀបត្រីកោណ",
+    "les_lbl_x": 96.0,
+    "les_colon_x": 192.1,
+    "les_x": 210.0,
+    "les_y0": 77.4
   },
   {
     "id": "plan_g8_44",
@@ -4479,7 +4822,14 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី១២",
+    "cover_les_val": "ការប្រៀបធៀបត្រីកោណ (ត)",
+    "les_lbl_x": 116.7,
+    "les_colon_x": 212.7,
+    "les_x": 235.4,
+    "les_y0": 83.9
   },
   {
     "id": "plan_g8_45",
@@ -4571,7 +4921,14 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី១៣",
+    "cover_les_val": "ចតុកោណ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 247.7,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_46",
@@ -4663,7 +5020,14 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី១៣",
+    "cover_les_val": "ចតុកោណ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 247.7,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_47",
@@ -4755,7 +5119,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៣",
+    "cover_les_val": "ចតុកោណ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 247.7,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_48",
@@ -4846,7 +5217,14 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៣",
+    "cover_les_val": "ចតុកោណ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 247.7,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_49",
@@ -4938,7 +5316,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៣",
+    "cover_les_val": "ចតុកោណ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 247.7,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_50",
@@ -5030,7 +5415,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៣",
+    "cover_les_val": "ចតុកោណ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 247.7,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_51",
@@ -5121,7 +5513,14 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី១៣",
+    "cover_les_val": "ចតុកោណ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 247.7,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_52",
@@ -5219,7 +5618,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       6
-    ]
+    ],
+    "page_count": 8,
+    "cover_les_lbl": "មេរៀនទី១៤",
+    "cover_les_val": "ទ្រឹស្ដីបទពីតាគ័រ",
+    "les_lbl_x": 96.0,
+    "les_colon_x": 192.1,
+    "les_x": 205.7,
+    "les_y0": 71.9
   },
   {
     "id": "plan_g8_53",
@@ -5314,7 +5720,14 @@ window.NGS_LESSON_PLANS_DATA = [
       5,
       6,
       7
-    ]
+    ],
+    "page_count": 8,
+    "cover_les_lbl": "មេរៀនទី១៤",
+    "cover_les_val": "ទ្រឹស្ដីបទពីតាគ័រ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.6,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_54",
@@ -5406,7 +5819,14 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី១៤",
+    "cover_les_val": "ទ្រឹស្ដីបទពីតាគ័រ",
+    "les_lbl_x": 96.0,
+    "les_colon_x": 192.1,
+    "les_x": 205.7,
+    "les_y0": 71.9
   },
   {
     "id": "plan_g8_55",
@@ -5498,7 +5918,14 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី១៥",
+    "cover_les_val": "ផ្ទៃក្រឡាពហុកោណ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 245.5,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_56",
@@ -5590,7 +6017,14 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី១៥",
+    "cover_les_val": "ផ្ទៃក្រឡាពហុកោណ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 245.5,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_57",
@@ -5680,7 +6114,14 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៥",
+    "cover_les_val": "ផ្ទៃក្រឡាពហុកោណ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 245.5,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_58",
@@ -5769,7 +6210,14 @@ window.NGS_LESSON_PLANS_DATA = [
     "high_table_pages": [
       2,
       4
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី១៦",
+    "cover_les_val": "រង្វង់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 237.3,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_59",
@@ -5861,7 +6309,14 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី១៦",
+    "cover_les_val": "រង្វង់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 237.3,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_60",
@@ -5952,17 +6407,24 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៦",
+    "cover_les_val": "រង្វង់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 237.3,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_61",
     "num": 67,
     "ch_lesson_num": 1,
-    "chapter": "មេរៀនទី ១៧ ៖ បន្ទាត់និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
+    "chapter": "មេរៀនទី ១៧ ៖ បន្ទាត់ និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
     "chapter_code": "g8_l17",
     "grade": "ថ្នាក់ទី ៨",
     "class_name": "8NGS_B2",
-    "lesson_title": "បន្ទាត់និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
+    "lesson_title": "បន្ទាត់ និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
     "topic": "១. លក្ខណៈមេដ្យាននៃត្រីកោណ · សកម្មភាពសិស្ស · ជំហានទី១",
     "duration": "៩០ នាទី",
     "date": "2027-02-02",
@@ -6043,17 +6505,24 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី១៧",
+    "cover_les_val": "បន្ទាត់ និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 243.0,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_62",
     "num": 68,
     "ch_lesson_num": 2,
-    "chapter": "មេរៀនទី ១៧ ៖ បន្ទាត់និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
+    "chapter": "មេរៀនទី ១៧ ៖ បន្ទាត់ និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
     "chapter_code": "g8_l17",
     "grade": "ថ្នាក់ទី ៨",
     "class_name": "8NGS_B2",
-    "lesson_title": "បន្ទាត់និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
+    "lesson_title": "បន្ទាត់ និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
     "topic": "២. លក្ខណៈមេដ្យាទ័រនៃត្រីកោណ · សកម្មភាពសិស្ស · ជំហានទី១",
     "duration": "៩០ នាទី",
     "date": "2027-02-03",
@@ -6133,17 +6602,24 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី១៧",
+    "cover_les_val": "បន្ទាត់ និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 243.0,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_63",
     "num": 69,
     "ch_lesson_num": 3,
-    "chapter": "មេរៀនទី ១៧ ៖ បន្ទាត់និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
+    "chapter": "មេរៀនទី ១៧ ៖ បន្ទាត់ និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
     "chapter_code": "g8_l17",
     "grade": "ថ្នាក់ទី ៨",
     "class_name": "8NGS_B2",
-    "lesson_title": "បន្ទាត់និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
+    "lesson_title": "បន្ទាត់ និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
     "topic": "សកម្មភាពសិស្ស · ជំហានទី១ · រដ្ឋបាលថ្នាក់រៀន (០៣នាទី)",
     "duration": "៩០ នាទី",
     "date": "2027-02-05",
@@ -6223,17 +6699,24 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       5,
       6
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី១៧",
+    "cover_les_val": "បន្ទាត់ និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 243.0,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_64",
     "num": 70,
     "ch_lesson_num": 4,
-    "chapter": "មេរៀនទី ១៧ ៖ បន្ទាត់និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
+    "chapter": "មេរៀនទី ១៧ ៖ បន្ទាត់ និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
     "chapter_code": "g8_l17",
     "grade": "ថ្នាក់ទី ៨",
     "class_name": "8NGS_B2",
-    "lesson_title": "បន្ទាត់និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
+    "lesson_title": "បន្ទាត់ និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
     "topic": "៤. លក្ខណៈកន្លះបន្ទាត់ពុះមុំនៃត្រីកោណ · ៤.១ កន្លះបន្ទាត់ពុះក្នុង · សកម្មភាពសិស្ស",
     "duration": "៩០ នាទី",
     "date": "2027-02-08",
@@ -6316,17 +6799,24 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៧",
+    "cover_les_val": "បន្ទាត់ និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 243.0,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_65",
     "num": 71,
     "ch_lesson_num": 5,
-    "chapter": "មេរៀនទី ១៧ ៖ បន្ទាត់និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
+    "chapter": "មេរៀនទី ១៧ ៖ បន្ទាត់ និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
     "chapter_code": "g8_l17",
     "grade": "ថ្នាក់ទី ៨",
     "class_name": "8NGS_B2",
-    "lesson_title": "បន្ទាត់និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
+    "lesson_title": "បន្ទាត់ និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
     "topic": "៤. លក្ខណៈកន្លះបន្ទាត់ពុះមុំនៃត្រីកោណ · ៤.២ កន្លះបន្ទាត់ពុះក្រៅនិងកន្លះបន្ទាត់ពុះក្នុង · សកម្មភាពសិស្ស",
     "duration": "៩០ នាទី",
     "date": "2027-02-09",
@@ -6407,7 +6897,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៧",
+    "cover_les_val": "បន្ទាត់ និងអង្កត់ពិសេសជួបគ្នាក្នុងត្រីកោណ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 243.0,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_66",
@@ -6498,7 +6995,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៨",
+    "cover_les_val": "រូបធរណីមាត្រដែលមានវិមាត្របី",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 244.0,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_67",
@@ -6591,7 +7095,14 @@ window.NGS_LESSON_PLANS_DATA = [
       5,
       6,
       7
-    ]
+    ],
+    "page_count": 8,
+    "cover_les_lbl": "មេរៀនទី១៨",
+    "cover_les_val": "រូបធរណីមាត្រដែលមានវិមាត្របី",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 244.0,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_68",
@@ -6683,7 +7194,14 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី១៨",
+    "cover_les_val": "រូបធរណីមាត្រដែលមានវិមាត្របី",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 244.0,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_69",
@@ -6775,7 +7293,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៨",
+    "cover_les_val": "រូបធរណីមាត្រដែលមានវិមាត្របី",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 244.0,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_70",
@@ -6867,7 +7392,14 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី១៨",
+    "cover_les_val": "រូបធរណីមាត្រដែលមានវិមាត្របី",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 244.0,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_71",
@@ -6958,7 +7490,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៨",
+    "cover_les_val": "រូបធរណីមាត្រដែលមានវិមាត្របី",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 244.0,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g8_72",
@@ -6968,7 +7507,7 @@ window.NGS_LESSON_PLANS_DATA = [
     "chapter_code": "g8_l19",
     "grade": "ថ្នាក់ទី ៨",
     "class_name": "8NGS_B2",
-    "lesson_title": "មាត្រដ្ឆាន",
+    "lesson_title": "មាត្រដ្ឋាន",
     "topic": "១. ផែនទីនិងប្លង · ២. មាត្រដ្ឋាន · សកម្មភាពសិស្ស",
     "duration": "៩០ នាទី",
     "date": "2027-02-19",
@@ -7041,7 +7580,14 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៩",
+    "cover_les_val": "មាត្រដ្ឋាន",
+    "les_lbl_x": 96.0,
+    "les_colon_x": 192.1,
+    "les_x": 205.9,
+    "les_y0": 71.9
   },
   {
     "id": "plan_g11_1_1",
@@ -7609,7 +8155,11 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_les_lbl": "មេរៀនទី៣",
+    "les_lbl_x": 124.9,
+    "les_colon_x": 178.9,
+    "les_y0": 152.5
   },
   {
     "id": "plan_g11_3_4",
@@ -7733,7 +8283,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី១",
+    "cover_ch_val": "ចំនួនកុំផ្លិច",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.3,
+    "ch_y0": 116.8,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ចំនួនកុំផ្លិចទម្រង់ពីជគណិត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 135.0
   },
   {
     "id": "plan_g12_1_2",
@@ -7795,7 +8357,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី១",
+    "cover_ch_val": "ចំនួនកុំផ្លិច",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.3,
+    "ch_y0": 116.8,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ចំនួនកុំផ្លិចទម្រង់ពីជគណិត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 135.0
   },
   {
     "id": "plan_g12_1_3",
@@ -7857,7 +8431,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី១",
+    "cover_ch_val": "ចំនួនកុំផ្លិច",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.3,
+    "ch_y0": 115.2,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ចំនួនកុំផ្លិចទម្រង់ពីជគណិត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 133.6
   },
   {
     "id": "plan_g12_1_4",
@@ -7919,7 +8505,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី១",
+    "cover_ch_val": "ចំនួនកុំផ្លិច",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.3,
+    "ch_y0": 97.0,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ចំនួនកុំផ្លិចទម្រង់ពីជគណិត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 115.2
   },
   {
     "id": "plan_g12_1_5",
@@ -7981,7 +8579,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី១",
+    "cover_ch_val": "ចំនួនកុំផ្លិច",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.3,
+    "ch_y0": 124.7,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ចំនួនកុំផ្លិចទម្រង់ពីជគណិត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 142.9
   },
   {
     "id": "plan_g12_1_6",
@@ -8044,7 +8654,19 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី១",
+    "cover_ch_val": "ចំនួនកុំផ្លិច",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.3,
+    "ch_y0": 115.2,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ចំនួនកុំផ្លិចទម្រង់ត្រីកោណមាត្រ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 133.6
   },
   {
     "id": "plan_g12_1_7",
@@ -8106,7 +8728,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី១",
+    "cover_ch_val": "ចំនួនកុំផ្លិច",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.3,
+    "ch_y0": 115.2,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ចំនួនកុំផ្លិចទម្រង់ត្រីកោណមាត្រ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 133.6
   },
   {
     "id": "plan_g12_1_8",
@@ -8167,7 +8801,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី១",
+    "cover_ch_val": "ចំនួនកុំផ្លិច",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.3,
+    "ch_y0": 124.7,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ចំនួនកុំផ្លិចទម្រង់ត្រីកោណមាត្រ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 142.9
   },
   {
     "id": "plan_g12_1_9",
@@ -8229,7 +8875,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី១",
+    "cover_ch_val": "ចំនួនកុំផ្លិច",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.3,
+    "ch_y0": 124.7,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ចំនួនកុំផ្លិចទម្រង់ត្រីកោណមាត្រ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 142.9
   },
   {
     "id": "plan_g12_1_10",
@@ -8291,7 +8949,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី១",
+    "cover_ch_val": "ចំនួនកុំផ្លិច",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.3,
+    "ch_y0": 97.0,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ចំនួនកុំផ្លិចទម្រង់ត្រីកោណមាត្រ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 115.2
   },
   {
     "id": "plan_g12_1_11",
@@ -8354,7 +9024,19 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី១",
+    "cover_ch_val": "ចំនួនកុំផ្លិច",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.3,
+    "ch_y0": 97.0,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ចំនួនកុំផ្លិចទម្រង់ត្រីកោណមាត្រ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 115.2
   },
   {
     "id": "plan_g12_1_12",
@@ -8415,7 +9097,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី១",
+    "cover_ch_val": "ចំនួនកុំផ្លិច",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.3,
+    "ch_y0": 115.2,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "ស្វ័យគុណទី n និងឫសទី n នៃចំនួនកុំផ្លិច",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 133.6
   },
   {
     "id": "plan_g12_1_13",
@@ -8435,7 +9129,7 @@ window.NGS_LESSON_PLANS_DATA = [
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
     "pdf_file": "កិច្ចការតែងការទី១២/12_1_13_កិច្ចតែងការ_ជំពូក1_ម៉ោងទី13.pdf",
-    "page_count": 5,
+    "page_count": 4,
     "cover_page_index": 0,
     "class_x": 238.0,
     "class_y0": 96.9,
@@ -8476,7 +9170,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី១",
+    "cover_ch_val": "ចំនួនកុំផ្លិច",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.3,
+    "ch_y0": 115.2,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "ស្វ័យគុណទី n និងឫសទី n នៃចំនួនកុំផ្លិច",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 133.6
   },
   {
     "id": "plan_g12_2_1",
@@ -8487,7 +9193,7 @@ window.NGS_LESSON_PLANS_DATA = [
     "grade": "ថ្នាក់ទី ១២",
     "class_name": "១២A & ១២B",
     "lesson_title": "ម៉ោងទី 1",
-    "topic": "ម៉ោងទី 1",
+    "topic": "១. សញ្ញាណលីមីតត្រង់ចំនួនកំណត់ និងអនន្ត និងប្រមាណវិធីលើលីមីត",
     "duration": "៤៥ នាទី",
     "date": "2026-10-19",
     "date_khmer": "ថ្ងៃចន្ទ ទី១៩ ខែតុលា ឆ្នាំ២០២៦",
@@ -8496,14 +9202,14 @@ window.NGS_LESSON_PLANS_DATA = [
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
     "pdf_file": "កិច្ចការតែងការទី១២/12_2_1_កិច្ចតែងការ_ជំពូក2_ម៉ោងទី1.pdf",
-    "page_count": 3,
+    "page_count": 4,
     "cover_page_index": 0,
-    "class_x": 238.0,
-    "class_y0": 94.9,
-    "date_x": 238.0,
-    "box_y0": 178.9,
-    "teacher_x": 238.0,
-    "teacher_y0": 197.1,
+    "class_x": 243.1,
+    "class_y0": 77.1,
+    "date_x": 238.4,
+    "box_y0": 161.1,
+    "teacher_x": 237.4,
+    "teacher_y0": 179.3,
     "objectives": {
       "knowledge": [
         "កំណត់ និងយល់ច្បាស់ពីទ្រឹស្តី និងរូបមន្ត ជំពូកទី ២ ៖ លីមីត (ម៉ោងទី 1)។"
@@ -8528,15 +9234,29 @@ window.NGS_LESSON_PLANS_DATA = [
       "step4": "ពង្រឹងចំណេះដឹង (៨ នាទី)៖ ឱ្យសិស្សអនុវត្តលំហាត់ជាក្រុម និងបំពេញសន្លឹកកិច្ចការ។",
       "step5": "បណ្តាំផ្ញើ & កិច្ចការផ្ទះ (២ នាទី)៖ ដាក់កិច្ចការផ្ទះ ណែនាំរំឭកមេរៀន និងស្វ័យសិក្សា។"
     },
-    "sig_page_index": 1,
-    "sig_y0": 562.0,
+    "sig_page_index": 3,
+    "sig_y0": 319.7,
     "old_sig_y0_text": 562.3,
-    "table_bottom_y0": 560.5,
+    "table_bottom_y0": 319.0,
     "bottom_overflow_pages": null,
     "high_table_pages": [
       1,
-      2
-    ]
+      2,
+      3
+    ],
+    "header_type": "compact",
+    "cover_ch_lbl": "ជំពូកទី២",
+    "cover_ch_val": "លីមីត",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 245.4,
+    "ch_y0": 98.1,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "លីមីតនៃអនុគមន៍",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 244.3,
+    "les_y0": 119.1
   },
   {
     "id": "plan_g12_2_2",
@@ -8547,7 +9267,7 @@ window.NGS_LESSON_PLANS_DATA = [
     "grade": "ថ្នាក់ទី ១២",
     "class_name": "១២A & ១២B",
     "lesson_title": "ម៉ោងទី 2",
-    "topic": "ម៉ោងទី 2",
+    "topic": "២. លីមីតនៃអនុគមន៍បណ្តាក់ និងលីមីតតាមការប្រៀបធៀប",
     "duration": "៤៥ នាទី",
     "date": "2026-10-19",
     "date_khmer": "ថ្ងៃចន្ទ ទី១៩ ខែតុលា ឆ្នាំ២០២៦",
@@ -8556,14 +9276,14 @@ window.NGS_LESSON_PLANS_DATA = [
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
     "pdf_file": "កិច្ចការតែងការទី១២/12_2_2_កិច្ចតែងការ_ជំពូក2_ម៉ោងទី2.pdf",
-    "page_count": 3,
+    "page_count": 4,
     "cover_page_index": 0,
-    "class_x": 238.0,
-    "class_y0": 94.9,
-    "date_x": 238.0,
-    "box_y0": 178.9,
-    "teacher_x": 238.0,
-    "teacher_y0": 197.1,
+    "class_x": 243.1,
+    "class_y0": 77.1,
+    "date_x": 238.4,
+    "box_y0": 161.1,
+    "teacher_x": 237.4,
+    "teacher_y0": 179.3,
     "objectives": {
       "knowledge": [
         "កំណត់ និងយល់ច្បាស់ពីទ្រឹស្តី និងរូបមន្ត ជំពូកទី ២ ៖ លីមីត (ម៉ោងទី 2)។"
@@ -8588,15 +9308,29 @@ window.NGS_LESSON_PLANS_DATA = [
       "step4": "ពង្រឹងចំណេះដឹង (៨ នាទី)៖ ឱ្យសិស្សអនុវត្តលំហាត់ជាក្រុម និងបំពេញសន្លឹកកិច្ចការ។",
       "step5": "បណ្តាំផ្ញើ & កិច្ចការផ្ទះ (២ នាទី)៖ ដាក់កិច្ចការផ្ទះ ណែនាំរំឭកមេរៀន និងស្វ័យសិក្សា។"
     },
-    "sig_page_index": 1,
-    "sig_y0": 436.8,
+    "sig_page_index": 3,
+    "sig_y0": 607.2,
     "old_sig_y0_text": 436.9,
-    "table_bottom_y0": 435.3,
+    "table_bottom_y0": 606.5,
     "bottom_overflow_pages": null,
     "high_table_pages": [
       1,
-      2
-    ]
+      2,
+      3
+    ],
+    "header_type": "compact",
+    "cover_ch_lbl": "ជំពូកទី២",
+    "cover_ch_val": "លីមីត",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 245.4,
+    "ch_y0": 98.1,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "លីមីតនៃអនុគមន៍",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 244.3,
+    "les_y0": 119.1
   },
   {
     "id": "plan_g12_2_3",
@@ -8607,8 +9341,8 @@ window.NGS_LESSON_PLANS_DATA = [
     "grade": "ថ្នាក់ទី ១២",
     "class_name": "១២A & ១២B",
     "lesson_title": "ម៉ោងទី 3",
-    "topic": "ម៉ោងទី 3",
-    "duration": "៤៥ នាទី",
+    "topic": "៣. លីមីតរាងមិនកំណត់ ០/០",
+    "duration": "៩០ នាទី",
     "date": "2026-10-19",
     "date_khmer": "ថ្ងៃចន្ទ ទី១៩ ខែតុលា ឆ្នាំ២០២៦",
     "teacher": "នួន បូណង",
@@ -8616,14 +9350,14 @@ window.NGS_LESSON_PLANS_DATA = [
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
     "pdf_file": "កិច្ចការតែងការទី១២/12_2_3_កិច្ចតែងការ_ជំពូក2_ម៉ោងទី3.pdf",
-    "page_count": 3,
+    "page_count": 4,
     "cover_page_index": 0,
-    "class_x": 238.0,
-    "class_y0": 94.9,
-    "date_x": 238.0,
-    "box_y0": 178.9,
-    "teacher_x": 238.0,
-    "teacher_y0": 197.1,
+    "class_x": 246.0,
+    "class_y0": 77.1,
+    "date_x": 238.4,
+    "box_y0": 161.1,
+    "teacher_x": 237.4,
+    "teacher_y0": 179.3,
     "objectives": {
       "knowledge": [
         "កំណត់ និងយល់ច្បាស់ពីទ្រឹស្តី និងរូបមន្ត ជំពូកទី ២ ៖ លីមីត (ម៉ោងទី 3)។"
@@ -8648,15 +9382,29 @@ window.NGS_LESSON_PLANS_DATA = [
       "step4": "ពង្រឹងចំណេះដឹង (៨ នាទី)៖ ឱ្យសិស្សអនុវត្តលំហាត់ជាក្រុម និងបំពេញសន្លឹកកិច្ចការ។",
       "step5": "បណ្តាំផ្ញើ & កិច្ចការផ្ទះ (២ នាទី)៖ ដាក់កិច្ចការផ្ទះ ណែនាំរំឭកមេរៀន និងស្វ័យសិក្សា។"
     },
-    "sig_page_index": 1,
-    "sig_y0": 481.4,
+    "sig_page_index": 3,
+    "sig_y0": 581.0,
     "old_sig_y0_text": 481.7,
-    "table_bottom_y0": 479.9,
+    "table_bottom_y0": 580.3,
     "bottom_overflow_pages": null,
     "high_table_pages": [
       1,
-      2
-    ]
+      2,
+      3
+    ],
+    "header_type": "compact",
+    "cover_ch_lbl": "ជំពូកទី២",
+    "cover_ch_val": "លីមីត",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 245.4,
+    "ch_y0": 98.1,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "លីមីតនៃអនុគមន៍",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 244.3,
+    "les_y0": 119.1
   },
   {
     "id": "plan_g12_2_4",
@@ -8718,7 +9466,19 @@ window.NGS_LESSON_PLANS_DATA = [
     "high_table_pages": [
       1,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី២",
+    "cover_ch_val": "លីមីត",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 245.4,
+    "ch_y0": 98.1,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "លីមីតនៃអនុគមន៍",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 244.3,
+    "les_y0": 119.1
   },
   {
     "id": "plan_g12_2_5",
@@ -8779,7 +9539,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី២",
+    "cover_ch_val": "លីមីត",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 245.4,
+    "ch_y0": 96.7,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "លីមីតនៃអនុគមន៍",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 244.3,
+    "les_y0": 117.7
   },
   {
     "id": "plan_g12_2_6",
@@ -8840,7 +9612,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី២",
+    "cover_ch_val": "លីមីត",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 238.6,
+    "ch_y0": 92.7,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "លីមីតនៃអនុគមន៍",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 110.9
   },
   {
     "id": "plan_g12_2_7",
@@ -8901,7 +9685,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី២",
+    "cover_ch_val": "លីមីត",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 238.6,
+    "ch_y0": 92.7,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "លីមីតនៃអនុគមន៍",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 110.9
   },
   {
     "id": "plan_g12_2_8",
@@ -8962,7 +9758,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី២",
+    "cover_ch_val": "លីមីត",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 244.3,
+    "ch_y0": 94.1,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ភាពជាប់នៃអនុគមន៍",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 226.6,
+    "les_x": 238.1,
+    "les_y0": 112.3
   },
   {
     "id": "plan_g12_2_9",
@@ -9023,7 +9831,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី២",
+    "cover_ch_val": "លីមីត",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 238.6,
+    "ch_y0": 92.7,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ភាពជាប់នៃអនុគមន៍",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 110.9
   },
   {
     "id": "plan_g12_2_10",
@@ -9083,7 +9903,19 @@ window.NGS_LESSON_PLANS_DATA = [
     "high_table_pages": [
       1,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី២",
+    "cover_ch_val": "លីមីត",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 238.6,
+    "ch_y0": 102.0,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ភាពជាប់នៃអនុគមន៍",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 120.3
   },
   {
     "id": "plan_g12_2_11",
@@ -9144,7 +9976,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី២",
+    "cover_ch_val": "លីមីត",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 238.6,
+    "ch_y0": 102.0,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ភាពជាប់នៃអនុគមន៍",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 120.3
   },
   {
     "id": "plan_g12_2_12",
@@ -9205,7 +10049,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី២",
+    "cover_ch_val": "លីមីត",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 238.6,
+    "ch_y0": 102.0,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ភាពជាប់នៃអនុគមន៍",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 120.3
   },
   {
     "id": "plan_g12_2_13",
@@ -9225,7 +10081,7 @@ window.NGS_LESSON_PLANS_DATA = [
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
     "pdf_file": "កិច្ចការតែងការទី១២/12_2_13_កិច្ចតែងការ_ជំពូក2_ម៉ោងទី13.pdf",
-    "page_count": 5,
+    "page_count": 4,
     "cover_page_index": 0,
     "class_x": 238.0,
     "class_y0": 83.7,
@@ -9266,18 +10122,30 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី២",
+    "cover_ch_val": "លីមីត",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 238.6,
+    "ch_y0": 102.0,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ភាពជាប់នៃអនុគមន៍",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 120.3
   },
   {
-    "id": "plan_g12_2_14",
+    "id": "plan_g12_3_1",
     "num": 115,
-    "ch_lesson_num": 14,
-    "chapter": "ជំពូកទី ២ ៖ លីមីត",
-    "chapter_code": "g12_c2",
+    "ch_lesson_num": 1,
+    "chapter": "ជំពូកទី ៣ ៖ ដេរីវេនៃអនុគមន៍",
+    "chapter_code": "g12_c3",
     "grade": "ថ្នាក់ទី ១២",
     "class_name": "១២A & ១២B",
-    "lesson_title": "ម៉ោងទី 14",
-    "topic": "ម៉ោងទី 14",
+    "lesson_title": "ម៉ោងទី 1",
+    "topic": "ដេរីវេត្រង់ចំណុច x₀ និងអនុគមន៍ដេរីវេ",
     "duration": "៤៥ នាទី",
     "date": "2026-10-19",
     "date_khmer": "ថ្ងៃចន្ទ ទី១៩ ខែតុលា ឆ្នាំ២០២៦",
@@ -9285,14 +10153,14 @@ window.NGS_LESSON_PLANS_DATA = [
     "school": "វិទ្យាល័យព្រះយុគន្ធរ សាលារៀនជំនាន់ថ្មី (NGS)",
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
-    "pdf_file": "កិច្ចការតែងការទី១២/12_2_14_កិច្ចតែងការ_ជំពូក2_ម៉ោងទី14.pdf",
+    "pdf_file": "កិច្ចការតែងការទី១២/12_3_1_កិច្ចតែងការ_ជំពូក3_ម៉ោងទី1.pdf",
     "page_count": 3,
     "cover_page_index": 0,
-    "class_x": 238.0,
-    "class_y0": 92.1,
-    "date_x": 238.0,
-    "box_y0": 165.2,
-    "teacher_x": 238.0,
+    "class_x": 243.1,
+    "class_y0": 92.2,
+    "date_x": 238.4,
+    "box_y0": 165.3,
+    "teacher_x": 237.4,
     "teacher_y0": 183.5,
     "objectives": {
       "knowledge": [
@@ -9319,25 +10187,34 @@ window.NGS_LESSON_PLANS_DATA = [
       "step5": "បណ្តាំផ្ញើ & កិច្ចការផ្ទះ (២ នាទី)៖ ដាក់កិច្ចការផ្ទះ ណែនាំរំឭកមេរៀន និងស្វ័យសិក្សា។"
     },
     "sig_page_index": 1,
-    "sig_y0": 494.1,
+    "sig_y0": 455.3,
     "old_sig_y0_text": 494.3,
-    "table_bottom_y0": 492.6,
+    "table_bottom_y0": 454.6,
     "bottom_overflow_pages": null,
-    "high_table_pages": [
-      1,
-      2
-    ]
+    "high_table_pages": [],
+    "cover_ch_lbl": "ជំពូកទី៣",
+    "cover_ch_val": "ដេរីវេនៃអនុគមន៍",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 245.4,
+    "ch_y0": 110.4,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ដេរីវេនៃអនុគមន៍",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 242.4,
+    "les_y0": 128.7
   },
   {
-    "id": "plan_g12_3_1",
+    "id": "plan_g12_3_2",
     "num": 116,
-    "ch_lesson_num": 1,
+    "ch_lesson_num": 2,
     "chapter": "ជំពូកទី ៣ ៖ ដេរីវេនៃអនុគមន៍",
     "chapter_code": "g12_c3",
     "grade": "ថ្នាក់ទី ១២",
     "class_name": "១២A & ១២B",
-    "lesson_title": "ម៉ោងទី 1",
-    "topic": "រូបមៃត Chain Rule៖ [ ( ( ))]",
+    "lesson_title": "ម៉ោងទី 2",
+    "topic": "រូបមន្ត Chain Rule៖ [f(g(x))]′ = f′(g(x))·g′(x)",
     "duration": "៤៥ នាទី",
     "date": "2026-10-19",
     "date_khmer": "ថ្ងៃចន្ទ ទី១៩ ខែតុលា ឆ្នាំ២០២៦",
@@ -9345,24 +10222,20 @@ window.NGS_LESSON_PLANS_DATA = [
     "school": "វិទ្យាល័យព្រះយុគន្ធរ សាលារៀនជំនាន់ថ្មី (NGS)",
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
-    "pdf_file": "កិច្ចការតែងការទី១២/12_3_1_កិច្ចតែងការ_ជំពូក3_ម៉ោងទី1.pdf",
+    "pdf_file": "កិច្ចការតែងការទី១២/12_3_2_កិច្ចតែងការ_ជំពូក3_ម៉ោងទី2.pdf",
     "page_count": 4,
     "cover_page_index": 0,
-    "class_x": 238.0,
-    "class_y0": 93.6,
-    "date_x": 238.0,
-    "box_y0": 190.7,
-    "teacher_x": 238.0,
-    "teacher_y0": 208.9,
-    "objectives": {
-      "knowledge": [
-        "កំណត់ និងយល់ច្បាស់ពីទ្រឹស្តី និងរូបមន្ត ជំពូកទី ៣ ៖ ដេរីវេនៃអនុគមន៍ (ម៉ោងទី 1)។"
-      ],
-      "skills": [
-        "ចេះអនុវត្តដោះស្រាយលំហាត់ និងគណនា រូបមៃត Chain Rule៖ [ ( ( ))] បានត្រឹមត្រូវ។"
-      ],
-      "attitude": "បណ្តុះស្មារតីចង់ដឹងចង់ឃើញ ភាពហ្មត់ចត់ និងការត្រៀមប្រឡងបាក់ឌុប។"
-    },
+    "class_x": 243.1,
+    "class_y0": 101.7,
+    "date_x": 238.4,
+    "box_y0": 185.5,
+    "teacher_x": 237.4,
+    "teacher_y0": 203.9,
+    "objectives": [
+      "វិជ្ជាសម្បទា៖ រៀបរាប់ពីរូបមន្តដេរីវេនៃអនុគមន៍បណ្តាក់បានច្បាស់លាស់។",
+      "បំណិនសម្បទា៖ អនុវត្តរូបមន្តដើម្បីគណនាដេរីវេនៃអនុគមន៍ស្មុគស្មាញ (ស្វ័យគុណបណ្តាក់) បានលឿន និងត្រឹមត្រូវ។",
+      "ចរិយាសម្បទា៖ មានការសហការល្អក្នុងការធ្វើការងារក្រុម និងហ៊ានបញ្ចេញមតិ។"
+    ],
     "content_points": [
       "រូបមៃត Chain Rule៖ [ ( ( ))]"
     ],
@@ -9379,26 +10252,34 @@ window.NGS_LESSON_PLANS_DATA = [
       "step5": "បណ្តាំផ្ញើ & កិច្ចការផ្ទះ (២ នាទី)៖ ដាក់កិច្ចការផ្ទះ ណែនាំរំឭកមេរៀន និងស្វ័យសិក្សា។"
     },
     "sig_page_index": 2,
-    "sig_y0": 70.7,
+    "sig_y0": 131.0,
     "old_sig_y0_text": 74.7,
-    "table_bottom_y0": null,
+    "table_bottom_y0": 130.3,
     "bottom_overflow_pages": null,
-    "high_table_pages": [
-      1,
-      2,
-      3
-    ]
+    "high_table_pages": [],
+    "cover_ch_lbl": "ជំពូកទី៣",
+    "cover_ch_val": "ដេរីវេនៃអនុគមន៍",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 246.2,
+    "ch_y0": 122.7,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ដេរីវេនៃអនុគមន៍",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 242.6,
+    "les_y0": 143.7
   },
   {
-    "id": "plan_g12_2_1",
+    "id": "plan_g12_3_3",
     "num": 117,
-    "ch_lesson_num": 1,
-    "chapter": "ជំពូកទី ២ ៖ លីមីត",
-    "chapter_code": "g12_c2",
+    "ch_lesson_num": 3,
+    "chapter": "ជំពូកទី ៣ ៖ ដេរីវេនៃអនុគមន៍",
+    "chapter_code": "g12_c3",
     "grade": "ថ្នាក់ទី ១២",
     "class_name": "១២A & ១២B",
-    "lesson_title": "ម៉ោងទី 1",
-    "topic": "៖ ដេរីដេនៃអៃុគមៃ៍រតីដោណម្ភរត",
+    "lesson_title": "ម៉ោងទី 3",
+    "topic": "ដេរីវេនៃអនុគមន៍ត្រីកោណមាត្រ",
     "duration": "៤៥ នាទី",
     "date": "2026-10-19",
     "date_khmer": "ថ្ងៃចន្ទ ទី១៩ ខែតុលា ឆ្នាំ២០២៦",
@@ -9406,15 +10287,15 @@ window.NGS_LESSON_PLANS_DATA = [
     "school": "វិទ្យាល័យព្រះយុគន្ធរ សាលារៀនជំនាន់ថ្មី (NGS)",
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
-    "pdf_file": "កិច្ចការតែងការទី១២/12_2_1_កិច្ចតែងការ_ជំពូក2_ម៉ោងទី1.pdf",
+    "pdf_file": "កិច្ចការតែងការទី១២/12_3_3_កិច្ចតែងការ_ជំពូក3_ម៉ោងទី3.pdf",
     "page_count": 3,
     "cover_page_index": 0,
-    "class_x": 238.0,
+    "class_x": 243.1,
     "class_y0": 94.9,
-    "date_x": 238.0,
+    "date_x": 238.4,
     "box_y0": 178.9,
-    "teacher_x": 238.0,
-    "teacher_y0": 197.1,
+    "teacher_x": 237.4,
+    "teacher_y0": 197.2,
     "objectives": {
       "knowledge": [
         "កំណត់ និងយល់ច្បាស់ពីទ្រឹស្តី និងរូបមន្ត ជំពូកទី ២ ៖ លីមីត (ម៉ោងទី 1)។"
@@ -9440,25 +10321,34 @@ window.NGS_LESSON_PLANS_DATA = [
       "step5": "បណ្តាំផ្ញើ & កិច្ចការផ្ទះ (២ នាទី)៖ ដាក់កិច្ចការផ្ទះ ណែនាំរំឭកមេរៀន និងស្វ័យសិក្សា។"
     },
     "sig_page_index": 1,
-    "sig_y0": 562.0,
+    "sig_y0": 523.4,
     "old_sig_y0_text": 562.3,
-    "table_bottom_y0": 560.5,
+    "table_bottom_y0": 522.7,
     "bottom_overflow_pages": null,
-    "high_table_pages": [
-      1,
-      2
-    ]
+    "high_table_pages": [],
+    "cover_ch_lbl": "ជំពូកទី៣",
+    "cover_ch_val": "ដេរីវេនៃអនុគមន៍",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 245.4,
+    "ch_y0": 115.9,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ដេរីវេនៃអនុគមន៍",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 244.3,
+    "les_y0": 136.9
   },
   {
-    "id": "plan_g12_2_2",
+    "id": "plan_g12_3_4",
     "num": 118,
-    "ch_lesson_num": 2,
-    "chapter": "ជំពូកទី ២ ៖ លីមីត",
-    "chapter_code": "g12_c2",
+    "ch_lesson_num": 4,
+    "chapter": "ជំពូកទី ៣ ៖ ដេរីវេនៃអនុគមន៍",
+    "chapter_code": "g12_c3",
     "grade": "ថ្នាក់ទី ១២",
     "class_name": "១២A & ១២B",
-    "lesson_title": "ម៉ោងទី 2",
-    "topic": "៖ ដេរីដេនៃអៃុគមៃ៍អិចសប៉ាូណង់ខសយល ៃិងដលាោរីត",
+    "lesson_title": "ម៉ោងទី 4",
+    "topic": "ដេរីវេនៃអនុគមន៍អ៊ិចស្ប៉ូណង់ស្យែល និងលោការីត",
     "duration": "៤៥ នាទី",
     "date": "2026-10-19",
     "date_khmer": "ថ្ងៃចន្ទ ទី១៩ ខែតុលា ឆ្នាំ២០២៦",
@@ -9466,15 +10356,15 @@ window.NGS_LESSON_PLANS_DATA = [
     "school": "វិទ្យាល័យព្រះយុគន្ធរ សាលារៀនជំនាន់ថ្មី (NGS)",
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
-    "pdf_file": "កិច្ចការតែងការទី១២/12_2_2_កិច្ចតែងការ_ជំពូក2_ម៉ោងទី2.pdf",
+    "pdf_file": "កិច្ចការតែងការទី១២/12_3_4_កិច្ចតែងការ_ជំពូក3_ម៉ោងទី4.pdf",
     "page_count": 3,
     "cover_page_index": 0,
-    "class_x": 238.0,
+    "class_x": 243.1,
     "class_y0": 94.9,
-    "date_x": 238.0,
+    "date_x": 238.4,
     "box_y0": 178.9,
-    "teacher_x": 238.0,
-    "teacher_y0": 197.1,
+    "teacher_x": 237.4,
+    "teacher_y0": 197.2,
     "objectives": {
       "knowledge": [
         "កំណត់ និងយល់ច្បាស់ពីទ្រឹស្តី និងរូបមន្ត ជំពូកទី ២ ៖ លីមីត (ម៉ោងទី 2)។"
@@ -9500,25 +10390,34 @@ window.NGS_LESSON_PLANS_DATA = [
       "step5": "បណ្តាំផ្ញើ & កិច្ចការផ្ទះ (២ នាទី)៖ ដាក់កិច្ចការផ្ទះ ណែនាំរំឭកមេរៀន និងស្វ័យសិក្សា។"
     },
     "sig_page_index": 1,
-    "sig_y0": 436.8,
+    "sig_y0": 398.1,
     "old_sig_y0_text": 436.9,
-    "table_bottom_y0": 435.3,
+    "table_bottom_y0": 397.4,
     "bottom_overflow_pages": null,
-    "high_table_pages": [
-      1,
-      2
-    ]
+    "high_table_pages": [],
+    "cover_ch_lbl": "ជំពូកទី៣",
+    "cover_ch_val": "ដេរីវេនៃអនុគមន៍",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 245.4,
+    "ch_y0": 115.9,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ដេរីវេនៃអនុគមន៍",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 244.3,
+    "les_y0": 136.9
   },
   {
-    "id": "plan_g12_2_3",
+    "id": "plan_g12_3_5",
     "num": 119,
-    "ch_lesson_num": 3,
-    "chapter": "ជំពូកទី ២ ៖ លីមីត",
-    "chapter_code": "g12_c2",
+    "ch_lesson_num": 5,
+    "chapter": "ជំពូកទី ៣ ៖ ដេរីវេនៃអនុគមន៍",
+    "chapter_code": "g12_c3",
     "grade": "ថ្នាក់ទី ១២",
     "class_name": "១២A & ១២B",
-    "lesson_title": "ម៉ោងទី 3",
-    "topic": "ម៉ោងទី 3",
+    "lesson_title": "ម៉ោងទី 5",
+    "topic": "ដេរីវេលំដាប់ខ្ពស់ និងដេរីវេនៃអនុគមន៍មិនជាក់លាក់",
     "duration": "៤៥ នាទី",
     "date": "2026-10-19",
     "date_khmer": "ថ្ងៃចន្ទ ទី១៩ ខែតុលា ឆ្នាំ២០២៦",
@@ -9526,15 +10425,15 @@ window.NGS_LESSON_PLANS_DATA = [
     "school": "វិទ្យាល័យព្រះយុគន្ធរ សាលារៀនជំនាន់ថ្មី (NGS)",
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
-    "pdf_file": "កិច្ចការតែងការទី១២/12_2_3_កិច្ចតែងការ_ជំពូក2_ម៉ោងទី3.pdf",
+    "pdf_file": "កិច្ចការតែងការទី១២/12_3_5_កិច្ចតែងការ_ជំពូក3_ម៉ោងទី5.pdf",
     "page_count": 3,
     "cover_page_index": 0,
-    "class_x": 238.0,
+    "class_x": 243.1,
     "class_y0": 94.9,
-    "date_x": 238.0,
+    "date_x": 238.4,
     "box_y0": 178.9,
-    "teacher_x": 238.0,
-    "teacher_y0": 197.1,
+    "teacher_x": 237.4,
+    "teacher_y0": 197.2,
     "objectives": {
       "knowledge": [
         "កំណត់ និងយល់ច្បាស់ពីទ្រឹស្តី និងរូបមន្ត ជំពូកទី ២ ៖ លីមីត (ម៉ោងទី 3)។"
@@ -9560,25 +10459,34 @@ window.NGS_LESSON_PLANS_DATA = [
       "step5": "បណ្តាំផ្ញើ & កិច្ចការផ្ទះ (២ នាទី)៖ ដាក់កិច្ចការផ្ទះ ណែនាំរំឭកមេរៀន និងស្វ័យសិក្សា។"
     },
     "sig_page_index": 1,
-    "sig_y0": 481.4,
+    "sig_y0": 442.7,
     "old_sig_y0_text": 481.7,
-    "table_bottom_y0": 479.9,
+    "table_bottom_y0": 442.0,
     "bottom_overflow_pages": null,
-    "high_table_pages": [
-      1,
-      2
-    ]
+    "high_table_pages": [],
+    "cover_ch_lbl": "ជំពូកទី៣",
+    "cover_ch_val": "ដេរីវេនៃអនុគមន៍",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 245.4,
+    "ch_y0": 115.9,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ដេរីវេនៃអនុគមន៍",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 244.3,
+    "les_y0": 136.9
   },
   {
-    "id": "plan_g12_3_1",
+    "id": "plan_g12_3_6",
     "num": 120,
-    "ch_lesson_num": 1,
+    "ch_lesson_num": 6,
     "chapter": "ជំពូកទី ៣ ៖ ដេរីវេនៃអនុគមន៍",
     "chapter_code": "g12_c3",
     "grade": "ថ្នាក់ទី ១២",
     "class_name": "១២A & ១២B",
-    "lesson_title": "ម៉ោងទី 1",
-    "topic": "ម៉ោងទី 1",
+    "lesson_title": "ម៉ោងទី 6",
+    "topic": "អនុវត្តន៍ដេរីវេក្នុងការគណនាតម្លៃបរមា (១)",
     "duration": "៤៥ នាទី",
     "date": "2026-10-19",
     "date_khmer": "ថ្ងៃចន្ទ ទី១៩ ខែតុលា ឆ្នាំ២០២៦",
@@ -9586,14 +10494,14 @@ window.NGS_LESSON_PLANS_DATA = [
     "school": "វិទ្យាល័យព្រះយុគន្ធរ សាលារៀនជំនាន់ថ្មី (NGS)",
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
-    "pdf_file": "កិច្ចការតែងការទី១២/12_3_1_កិច្ចតែងការ_ជំពូក3_ម៉ោងទី1.pdf",
+    "pdf_file": "កិច្ចការតែងការទី១២/12_3_6_កិច្ចតែងការ_ជំពូក3_ម៉ោងទី6.pdf",
     "page_count": 4,
     "cover_page_index": 0,
-    "class_x": 238.0,
+    "class_x": 243.1,
     "class_y0": 93.6,
-    "date_x": 238.0,
+    "date_x": 238.4,
     "box_y0": 190.7,
-    "teacher_x": 238.0,
+    "teacher_x": 237.4,
     "teacher_y0": 208.9,
     "objectives": {
       "knowledge": [
@@ -9619,27 +10527,35 @@ window.NGS_LESSON_PLANS_DATA = [
       "step4": "ពង្រឹងចំណេះដឹង (៨ នាទី)៖ ឱ្យសិស្សអនុវត្តលំហាត់ជាក្រុម និងបំពេញសន្លឹកកិច្ចការ។",
       "step5": "បណ្តាំផ្ញើ & កិច្ចការផ្ទះ (២ នាទី)៖ ដាក់កិច្ចការផ្ទះ ណែនាំរំឭកមេរៀន និងស្វ័យសិក្សា។"
     },
-    "sig_page_index": 2,
-    "sig_y0": 70.7,
+    "sig_page_index": 1,
+    "sig_y0": 601.6,
     "old_sig_y0_text": 74.7,
-    "table_bottom_y0": null,
+    "table_bottom_y0": 599.1,
     "bottom_overflow_pages": null,
-    "high_table_pages": [
-      1,
-      2,
-      3
-    ]
+    "high_table_pages": [],
+    "cover_ch_lbl": "ជំពូកទី៣",
+    "cover_ch_val": "ដេរីវេនៃអនុគមន៍",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 242.6,
+    "ch_y0": 113.3,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "អនុវត្តន៍នៃដេរីវេ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 133.0
   },
   {
-    "id": "plan_g12_3_2",
+    "id": "plan_g12_3_7",
     "num": 121,
-    "ch_lesson_num": 2,
+    "ch_lesson_num": 7,
     "chapter": "ជំពូកទី ៣ ៖ ដេរីវេនៃអនុគមន៍",
     "chapter_code": "g12_c3",
     "grade": "ថ្នាក់ទី ១២",
     "class_name": "១២A & ១២B",
-    "lesson_title": "ម៉ោងទី 2",
-    "topic": "ម៉ោងទី 2",
+    "lesson_title": "ម៉ោងទី 7",
+    "topic": "អនុវត្តន៍ដេរីវេក្នុងការគណនាតម្លៃបរមា (២)",
     "duration": "៤៥ នាទី",
     "date": "2026-10-19",
     "date_khmer": "ថ្ងៃចន្ទ ទី១៩ ខែតុលា ឆ្នាំ២០២៦",
@@ -9647,14 +10563,14 @@ window.NGS_LESSON_PLANS_DATA = [
     "school": "វិទ្យាល័យព្រះយុគន្ធរ សាលារៀនជំនាន់ថ្មី (NGS)",
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
-    "pdf_file": "កិច្ចការតែងការទី១២/12_3_2_កិច្ចតែងការ_ជំពូក3_ម៉ោងទី2.pdf",
+    "pdf_file": "កិច្ចការតែងការទី១២/12_3_7_កិច្ចតែងការ_ជំពូក3_ម៉ោងទី7.pdf",
     "page_count": 5,
     "cover_page_index": 0,
-    "class_x": 238.0,
+    "class_x": 243.1,
     "class_y0": 93.6,
-    "date_x": 238.0,
+    "date_x": 238.4,
     "box_y0": 190.7,
-    "teacher_x": 238.0,
+    "teacher_x": 237.4,
     "teacher_y0": 208.9,
     "objectives": {
       "knowledge": [
@@ -9681,27 +10597,34 @@ window.NGS_LESSON_PLANS_DATA = [
       "step5": "បណ្តាំផ្ញើ & កិច្ចការផ្ទះ (២ នាទី)៖ ដាក់កិច្ចការផ្ទះ ណែនាំរំឭកមេរៀន និងស្វ័យសិក្សា។"
     },
     "sig_page_index": 3,
-    "sig_y0": 560.4,
+    "sig_y0": 521.7,
     "old_sig_y0_text": 560.6,
-    "table_bottom_y0": 558.9,
+    "table_bottom_y0": 521.0,
     "bottom_overflow_pages": null,
-    "high_table_pages": [
-      1,
-      2,
-      3,
-      4
-    ]
+    "high_table_pages": [],
+    "cover_ch_lbl": "ជំពូកទី៣",
+    "cover_ch_val": "ដេរីវេនៃអនុគមន៍",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.3,
+    "ch_y0": 113.3,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "អនុវត្តន៍នៃដេរីវេ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 133.0
   },
   {
-    "id": "plan_g12_3_3",
+    "id": "plan_g12_3_8",
     "num": 122,
-    "ch_lesson_num": 3,
+    "ch_lesson_num": 8,
     "chapter": "ជំពូកទី ៣ ៖ ដេរីវេនៃអនុគមន៍",
     "chapter_code": "g12_c3",
     "grade": "ថ្នាក់ទី ១២",
     "class_name": "១២A & ១២B",
-    "lesson_title": "ម៉ោងទី 3",
-    "topic": "ម៉ោងទី 3",
+    "lesson_title": "ម៉ោងទី 8",
+    "topic": "អត្រាបម្រែបម្រួល (Rate of Change)",
     "duration": "៤៥ នាទី",
     "date": "2026-10-19",
     "date_khmer": "ថ្ងៃចន្ទ ទី១៩ ខែតុលា ឆ្នាំ២០២៦",
@@ -9709,15 +10632,15 @@ window.NGS_LESSON_PLANS_DATA = [
     "school": "វិទ្យាល័យព្រះយុគន្ធរ សាលារៀនជំនាន់ថ្មី (NGS)",
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
-    "pdf_file": "កិច្ចការតែងការទី១២/12_3_3_កិច្ចតែងការ_ជំពូក3_ម៉ោងទី3.pdf",
+    "pdf_file": "កិច្ចការតែងការទី១២/12_3_8_កិច្ចតែងការ_ជំពូក3_ម៉ោងទី8.pdf",
     "page_count": 3,
     "cover_page_index": 0,
-    "class_x": 238.0,
+    "class_x": 243.1,
     "class_y0": 93.6,
-    "date_x": 238.0,
+    "date_x": 241.1,
     "box_y0": 190.7,
-    "teacher_x": 238.0,
-    "teacher_y0": 210.3,
+    "teacher_x": 237.3,
+    "teacher_y0": 210.4,
     "objectives": {
       "knowledge": [
         "កំណត់ និងយល់ច្បាស់ពីទ្រឹស្តី និងរូបមន្ត ជំពូកទី ៣ ៖ ដេរីវេនៃអនុគមន៍ (ម៉ោងទី 3)។"
@@ -9742,26 +10665,35 @@ window.NGS_LESSON_PLANS_DATA = [
       "step4": "ពង្រឹងចំណេះដឹង (៨ នាទី)៖ ឱ្យសិស្សអនុវត្តលំហាត់ជាក្រុម និងបំពេញសន្លឹកកិច្ចការ។",
       "step5": "បណ្តាំផ្ញើ & កិច្ចការផ្ទះ (២ នាទី)៖ ដាក់កិច្ចការផ្ទះ ណែនាំរំឭកមេរៀន និងស្វ័យសិក្សា។"
     },
-    "sig_page_index": 2,
-    "sig_y0": 70.7,
+    "sig_page_index": 1,
+    "sig_y0": 599.8,
     "old_sig_y0_text": 74.7,
-    "table_bottom_y0": null,
+    "table_bottom_y0": 597.3,
     "bottom_overflow_pages": null,
-    "high_table_pages": [
-      1,
-      2
-    ]
+    "high_table_pages": [],
+    "cover_ch_lbl": "ជំពូកទី៣",
+    "cover_ch_val": "ដេរីវេនៃអនុគមន៍",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.3,
+    "ch_y0": 113.3,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "អនុវត្តន៍នៃដេរីវេ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 133.0
   },
   {
-    "id": "plan_g12_3_4",
+    "id": "plan_g12_3_9",
     "num": 123,
-    "ch_lesson_num": 4,
+    "ch_lesson_num": 9,
     "chapter": "ជំពូកទី ៣ ៖ ដេរីវេនៃអនុគមន៍",
     "chapter_code": "g12_c3",
     "grade": "ថ្នាក់ទី ១២",
     "class_name": "១២A & ១២B",
-    "lesson_title": "ម៉ោងទី 4",
-    "topic": "ម៉ោងទី 4",
+    "lesson_title": "ម៉ោងទី 9",
+    "topic": "ល្បឿន និងសំទុះនៃចលនា",
     "duration": "៤៥ នាទី",
     "date": "2026-10-19",
     "date_khmer": "ថ្ងៃចន្ទ ទី១៩ ខែតុលា ឆ្នាំ២០២៦",
@@ -9769,15 +10701,15 @@ window.NGS_LESSON_PLANS_DATA = [
     "school": "វិទ្យាល័យព្រះយុគន្ធរ សាលារៀនជំនាន់ថ្មី (NGS)",
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
-    "pdf_file": "កិច្ចការតែងការទី១២/12_3_4_កិច្ចតែងការ_ជំពូក3_ម៉ោងទី4.pdf",
+    "pdf_file": "កិច្ចការតែងការទី១២/12_3_9_កិច្ចតែងការ_ជំពូក3_ម៉ោងទី9.pdf",
     "page_count": 3,
     "cover_page_index": 0,
-    "class_x": 238.0,
+    "class_x": 243.1,
     "class_y0": 93.6,
-    "date_x": 238.0,
+    "date_x": 241.1,
     "box_y0": 190.7,
-    "teacher_x": 238.0,
-    "teacher_y0": 210.3,
+    "teacher_x": 237.3,
+    "teacher_y0": 210.4,
     "objectives": {
       "knowledge": [
         "កំណត់ និងយល់ច្បាស់ពីទ្រឹស្តី និងរូបមន្ត ជំពូកទី ៣ ៖ ដេរីវេនៃអនុគមន៍ (ម៉ោងទី 4)។"
@@ -9803,25 +10735,34 @@ window.NGS_LESSON_PLANS_DATA = [
       "step5": "បណ្តាំផ្ញើ & កិច្ចការផ្ទះ (២ នាទី)៖ ដាក់កិច្ចការផ្ទះ ណែនាំរំឭកមេរៀន និងស្វ័យសិក្សា។"
     },
     "sig_page_index": 1,
-    "sig_y0": 474.4,
+    "sig_y0": 435.8,
     "old_sig_y0_text": 474.6,
-    "table_bottom_y0": 472.9,
+    "table_bottom_y0": 435.1,
     "bottom_overflow_pages": null,
-    "high_table_pages": [
-      1,
-      2
-    ]
+    "high_table_pages": [],
+    "cover_ch_lbl": "ជំពូកទី៣",
+    "cover_ch_val": "ដេរីវេនៃអនុគមន៍",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.3,
+    "ch_y0": 113.3,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "អនុវត្តន៍នៃដេរីវេ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 133.0
   },
   {
-    "id": "plan_g12_3_5",
+    "id": "plan_g12_3_10",
     "num": 124,
-    "ch_lesson_num": 5,
+    "ch_lesson_num": 10,
     "chapter": "ជំពូកទី ៣ ៖ ដេរីវេនៃអនុគមន៍",
     "chapter_code": "g12_c3",
     "grade": "ថ្នាក់ទី ១២",
     "class_name": "១២A & ១២B",
-    "lesson_title": "ម៉ោងទី 5",
-    "topic": "ម៉ោងទី 5",
+    "lesson_title": "ម៉ោងទី 10",
+    "topic": "ឌីផេរ៉ង់ស្យែល (Differentials)",
     "duration": "៤៥ នាទី",
     "date": "2026-10-19",
     "date_khmer": "ថ្ងៃចន្ទ ទី១៩ ខែតុលា ឆ្នាំ២០២៦",
@@ -9829,15 +10770,15 @@ window.NGS_LESSON_PLANS_DATA = [
     "school": "វិទ្យាល័យព្រះយុគន្ធរ សាលារៀនជំនាន់ថ្មី (NGS)",
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
-    "pdf_file": "កិច្ចការតែងការទី១២/12_3_5_កិច្ចតែងការ_ជំពូក3_ម៉ោងទី5.pdf",
+    "pdf_file": "កិច្ចការតែងការទី១២/12_3_10_កិច្ចតែងការ_ជំពូក3_ម៉ោងទី10.pdf",
     "page_count": 3,
     "cover_page_index": 0,
-    "class_x": 238.0,
+    "class_x": 243.1,
     "class_y0": 93.6,
-    "date_x": 238.0,
+    "date_x": 241.1,
     "box_y0": 190.7,
-    "teacher_x": 238.0,
-    "teacher_y0": 210.3,
+    "teacher_x": 237.3,
+    "teacher_y0": 210.4,
     "objectives": {
       "knowledge": [
         "កំណត់ និងយល់ច្បាស់ពីទ្រឹស្តី និងរូបមន្ត ជំពូកទី ៣ ៖ ដេរីវេនៃអនុគមន៍ (ម៉ោងទី 5)។"
@@ -9863,25 +10804,34 @@ window.NGS_LESSON_PLANS_DATA = [
       "step5": "បណ្តាំផ្ញើ & កិច្ចការផ្ទះ (២ នាទី)៖ ដាក់កិច្ចការផ្ទះ ណែនាំរំឭកមេរៀន និងស្វ័យសិក្សា។"
     },
     "sig_page_index": 1,
-    "sig_y0": 553.8,
+    "sig_y0": 515.1,
     "old_sig_y0_text": 553.9,
-    "table_bottom_y0": 552.3,
+    "table_bottom_y0": 514.4,
     "bottom_overflow_pages": null,
-    "high_table_pages": [
-      1,
-      2
-    ]
+    "high_table_pages": [],
+    "cover_ch_lbl": "ជំពូកទី៣",
+    "cover_ch_val": "ដេរីវេនៃអនុគមន៍",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.3,
+    "ch_y0": 113.3,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "អនុវត្តន៍ផ្សេងទៀតនៃដេរីវេ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 133.0
   },
   {
-    "id": "plan_g12_3_6",
+    "id": "plan_g12_3_11",
     "num": 125,
-    "ch_lesson_num": 6,
+    "ch_lesson_num": 11,
     "chapter": "ជំពូកទី ៣ ៖ ដេរីវេនៃអនុគមន៍",
     "chapter_code": "g12_c3",
     "grade": "ថ្នាក់ទី ១២",
     "class_name": "១២A & ១២B",
-    "lesson_title": "ម៉ោងទី 6",
-    "topic": "ម៉ោងទី 6",
+    "lesson_title": "ម៉ោងទី 11",
+    "topic": "វិសមភាពកំណើនមានកំណត់ (Mean Value Inequality)",
     "duration": "៤៥ នាទី",
     "date": "2026-10-19",
     "date_khmer": "ថ្ងៃចន្ទ ទី១៩ ខែតុលា ឆ្នាំ២០២៦",
@@ -9889,15 +10839,15 @@ window.NGS_LESSON_PLANS_DATA = [
     "school": "វិទ្យាល័យព្រះយុគន្ធរ សាលារៀនជំនាន់ថ្មី (NGS)",
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
-    "pdf_file": "កិច្ចការតែងការទី១២/12_3_6_កិច្ចតែងការ_ជំពូក3_ម៉ោងទី6.pdf",
-    "page_count": 3,
+    "pdf_file": "កិច្ចការតែងការទី១២/12_3_11_កិច្ចតែងការ_ជំពូក3_ម៉ោងទី11.pdf",
+    "page_count": 2,
     "cover_page_index": 0,
-    "class_x": 238.0,
+    "class_x": 243.1,
     "class_y0": 93.6,
-    "date_x": 238.0,
+    "date_x": 241.1,
     "box_y0": 190.7,
-    "teacher_x": 238.0,
-    "teacher_y0": 210.3,
+    "teacher_x": 237.3,
+    "teacher_y0": 210.4,
     "objectives": {
       "knowledge": [
         "កំណត់ និងយល់ច្បាស់ពីទ្រឹស្តី និងរូបមន្ត ជំពូកទី ៣ ៖ ដេរីវេនៃអនុគមន៍ (ម៉ោងទី 6)។"
@@ -9923,13 +10873,23 @@ window.NGS_LESSON_PLANS_DATA = [
       "step5": "បណ្តាំផ្ញើ & កិច្ចការផ្ទះ (២ នាទី)៖ ដាក់កិច្ចការផ្ទះ ណែនាំរំឭកមេរៀន និងស្វ័យសិក្សា។"
     },
     "sig_page_index": 1,
-    "sig_y0": 605.5,
+    "sig_y0": 566.7,
     "old_sig_y0_text": 605.7,
-    "table_bottom_y0": 604.0,
+    "table_bottom_y0": 566.0,
     "bottom_overflow_pages": null,
-    "high_table_pages": [
-      1
-    ]
+    "high_table_pages": [],
+    "cover_ch_lbl": "ជំពូកទី៣",
+    "cover_ch_val": "ដេរីវេនៃអនុគមន៍",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.3,
+    "ch_y0": 113.3,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "អនុវត្តន៍ផ្សេងទៀតនៃដេរីវេ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 133.0
   },
   {
     "id": "plan_g12_4_1",
@@ -9990,7 +10950,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៤",
+    "cover_ch_val": "សិក្សាអថេរភាពនិងសង់ក្រាប",
+    "ch_lbl_x": 106.9,
+    "ch_colon_x": 191.4,
+    "ch_x": 205.6,
+    "ch_y0": 95.8,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "អនុគមន៍សនិទាន",
+    "les_lbl_x": 106.9,
+    "les_colon_x": 191.4,
+    "les_x": 205.7,
+    "les_y0": 114.0
   },
   {
     "id": "plan_g12_4_2",
@@ -10051,7 +11023,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៤",
+    "cover_ch_val": "សិក្សាអថេរភាពនិងសង់ក្រាប",
+    "ch_lbl_x": 106.9,
+    "ch_colon_x": 191.4,
+    "ch_x": 205.6,
+    "ch_y0": 95.8,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "អនុគមន៍សនិទាន",
+    "les_lbl_x": 106.9,
+    "les_colon_x": 191.4,
+    "les_x": 205.7,
+    "les_y0": 114.0
   },
   {
     "id": "plan_g12_4_3",
@@ -10112,7 +11096,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៤",
+    "cover_ch_val": "សិក្សាអថេរភាពនិងសង់ក្រាប",
+    "ch_lbl_x": 106.9,
+    "ch_colon_x": 191.4,
+    "ch_x": 205.6,
+    "ch_y0": 95.8,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "អនុគមន៍សនិទាន",
+    "les_lbl_x": 106.9,
+    "les_colon_x": 191.4,
+    "les_x": 205.7,
+    "les_y0": 114.0
   },
   {
     "id": "plan_g12_4_4",
@@ -10134,11 +11130,11 @@ window.NGS_LESSON_PLANS_DATA = [
     "pdf_file": "កិច្ចការតែងការទី១២/12_4_4_កិច្ចតែងការ_ជំពូក4_ម៉ោងទី4.pdf",
     "page_count": 5,
     "cover_page_index": 0,
-    "class_x": 238.0,
+    "class_x": 221.0,
     "class_y0": 90.0,
-    "date_x": 238.0,
+    "date_x": 229.0,
     "box_y0": 144.8,
-    "teacher_x": 238.0,
+    "teacher_x": 221.0,
     "teacher_y0": 163.1,
     "objectives": {
       "knowledge": [
@@ -10173,7 +11169,13 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៤",
+    "cover_ch_val": "សិក្សាអថេរភាពនិងសង់ក្រាប · មេរៀនទី១ អនុគមន៍សនិទាន",
+    "ch_lbl_x": 106.9,
+    "ch_colon_x": 212.7,
+    "ch_x": 220.9,
+    "ch_y0": 108.3
   },
   {
     "id": "plan_g12_4_5",
@@ -10235,7 +11237,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៤",
+    "cover_ch_val": "សិក្សាអថេរភាពនិងសង់ក្រាប",
+    "ch_lbl_x": 106.9,
+    "ch_colon_x": 191.4,
+    "ch_x": 205.6,
+    "ch_y0": 95.8,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "អនុគមន៍សនិទាន",
+    "les_lbl_x": 106.9,
+    "les_colon_x": 191.4,
+    "les_x": 205.7,
+    "les_y0": 114.0
   },
   {
     "id": "plan_g12_4_6",
@@ -10295,7 +11309,19 @@ window.NGS_LESSON_PLANS_DATA = [
     "high_table_pages": [
       1,
       2
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៤",
+    "cover_ch_val": "សិក្សាអថេរភាពនិងសង់ក្រាប",
+    "ch_lbl_x": 106.9,
+    "ch_colon_x": 191.4,
+    "ch_x": 205.6,
+    "ch_y0": 105.9,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "អនុគមន៍អ៊ិចស្ប៉ូណង់ស្យែល",
+    "les_lbl_x": 106.9,
+    "les_colon_x": 191.4,
+    "les_x": 205.7,
+    "les_y0": 124.1
   },
   {
     "id": "plan_g12_4_7",
@@ -10356,7 +11382,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៤",
+    "cover_ch_val": "សិក្សាអថេរភាពនិងសង់ក្រាប",
+    "ch_lbl_x": 106.9,
+    "ch_colon_x": 191.4,
+    "ch_x": 205.6,
+    "ch_y0": 105.9,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "អនុគមន៍អ៊ិចស្ប៉ូណង់ស្យែល",
+    "les_lbl_x": 106.9,
+    "les_colon_x": 191.4,
+    "les_x": 205.7,
+    "les_y0": 124.1
   },
   {
     "id": "plan_g12_4_8",
@@ -10416,7 +11454,19 @@ window.NGS_LESSON_PLANS_DATA = [
     "high_table_pages": [
       1,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៤",
+    "cover_ch_val": "សិក្សាអថេរភាពនិងសង់ក្រាប",
+    "ch_lbl_x": 106.9,
+    "ch_colon_x": 191.4,
+    "ch_x": 205.6,
+    "ch_y0": 105.9,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "អនុគមន៍អ៊ិចស្ប៉ូណង់ស្យែល",
+    "les_lbl_x": 106.9,
+    "les_colon_x": 191.4,
+    "les_x": 205.7,
+    "les_y0": 124.1
   },
   {
     "id": "plan_g12_4_9",
@@ -10477,7 +11527,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៤",
+    "cover_ch_val": "សិក្សាអថេរភាពនិងសង់ក្រាប",
+    "ch_lbl_x": 106.9,
+    "ch_colon_x": 191.4,
+    "ch_x": 205.6,
+    "ch_y0": 105.9,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "អនុគមន៍អ៊ិចស្ប៉ូណង់ស្យែល",
+    "les_lbl_x": 106.9,
+    "les_colon_x": 191.4,
+    "les_x": 205.7,
+    "les_y0": 124.1
   },
   {
     "id": "plan_g12_4_10",
@@ -10538,7 +11600,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៤",
+    "cover_ch_val": "សិក្សាអថេរភាពនិងសង់ក្រាប",
+    "ch_lbl_x": 106.9,
+    "ch_colon_x": 191.4,
+    "ch_x": 205.6,
+    "ch_y0": 105.9,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "អនុគមន៍អ៊ិចស្ប៉ូណង់ស្យែល",
+    "les_lbl_x": 106.9,
+    "les_colon_x": 191.4,
+    "les_x": 205.7,
+    "les_y0": 124.1
   },
   {
     "id": "plan_g12_4_11",
@@ -10598,7 +11672,19 @@ window.NGS_LESSON_PLANS_DATA = [
     "high_table_pages": [
       1,
       2
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៤",
+    "cover_ch_val": "សិក្សាអថេរភាពនិងសង់ក្រាប",
+    "ch_lbl_x": 106.9,
+    "ch_colon_x": 191.4,
+    "ch_x": 205.6,
+    "ch_y0": 105.9,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "អនុគមន៍លោការីត",
+    "les_lbl_x": 106.9,
+    "les_colon_x": 191.4,
+    "les_x": 205.7,
+    "les_y0": 124.1
   },
   {
     "id": "plan_g12_4_12",
@@ -10660,7 +11746,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៤",
+    "cover_ch_val": "សិក្សាអថេរភាពនិងសង់ក្រាប",
+    "ch_lbl_x": 106.9,
+    "ch_colon_x": 191.4,
+    "ch_x": 205.6,
+    "ch_y0": 94.3,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "អនុគមន៍លោការីត",
+    "les_lbl_x": 106.9,
+    "les_colon_x": 191.4,
+    "les_x": 205.7,
+    "les_y0": 112.6
   },
   {
     "id": "plan_g12_4_13",
@@ -10721,7 +11819,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៤",
+    "cover_ch_val": "សិក្សាអថេរភាពនិងសង់ក្រាប",
+    "ch_lbl_x": 106.9,
+    "ch_colon_x": 191.4,
+    "ch_x": 205.6,
+    "ch_y0": 94.3,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "អនុគមន៍លោការីត",
+    "les_lbl_x": 106.9,
+    "les_colon_x": 191.4,
+    "les_x": 205.7,
+    "les_y0": 112.6
   },
   {
     "id": "plan_g12_4_14",
@@ -10782,7 +11892,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៤",
+    "cover_ch_val": "សិក្សាអថេរភាពនិងសង់ក្រាប",
+    "ch_lbl_x": 106.9,
+    "ch_colon_x": 191.4,
+    "ch_x": 205.6,
+    "ch_y0": 94.3,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "អនុគមន៍លោការីត",
+    "les_lbl_x": 106.9,
+    "les_colon_x": 191.4,
+    "les_x": 205.7,
+    "les_y0": 112.6
   },
   {
     "id": "plan_g12_4_15",
@@ -10802,7 +11924,7 @@ window.NGS_LESSON_PLANS_DATA = [
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
     "pdf_file": "កិច្ចការតែងការទី១២/12_4_15_កិច្ចតែងការ_ជំពូក4_ម៉ោងទី15.pdf",
-    "page_count": 4,
+    "page_count": 3,
     "cover_page_index": 0,
     "class_x": 205.2,
     "class_y0": 77.9,
@@ -10842,7 +11964,19 @@ window.NGS_LESSON_PLANS_DATA = [
     "high_table_pages": [
       1,
       2
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៤",
+    "cover_ch_val": "សិក្សាអថេរភាពនិងសង់ក្រាប",
+    "ch_lbl_x": 106.9,
+    "ch_colon_x": 191.4,
+    "ch_x": 205.6,
+    "ch_y0": 94.3,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "អនុគមន៍លោការីត",
+    "les_lbl_x": 106.9,
+    "les_colon_x": 191.4,
+    "les_x": 205.7,
+    "les_y0": 112.6
   },
   {
     "id": "plan_g12_5_1",
@@ -10905,7 +12039,19 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៥",
+    "cover_ch_val": "វ៉ិចទ័រក្នុងលំហ",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.8,
+    "ch_y0": 103.9,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "វ៉ិចទ័រក្នុងលំហ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 226.6,
+    "les_x": 238.2,
+    "les_y0": 122.2
   },
   {
     "id": "plan_g12_5_2",
@@ -10972,7 +12118,19 @@ window.NGS_LESSON_PLANS_DATA = [
       7,
       8,
       9
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៥",
+    "cover_ch_val": "វ៉ិចទ័រក្នុងលំហ",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.8,
+    "ch_y0": 103.9,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "វ៉ិចទ័រក្នុងលំហ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 226.6,
+    "les_x": 238.2,
+    "les_y0": 122.2
   },
   {
     "id": "plan_g12_5_3",
@@ -11036,7 +12194,19 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៥",
+    "cover_ch_val": "វ៉ិចទ័រក្នុងលំហ",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.8,
+    "ch_y0": 103.9,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "វ៉ិចទ័រក្នុងលំហ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 226.6,
+    "les_x": 238.2,
+    "les_y0": 122.2
   },
   {
     "id": "plan_g12_5_4",
@@ -11099,7 +12269,19 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៥",
+    "cover_ch_val": "វ៉ិចទ័រក្នុងលំហ",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.9,
+    "ch_y0": 103.9,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ផលគុណនៃពីរវ៉ិចទ័រក្នុងលំហ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 226.6,
+    "les_x": 238.1,
+    "les_y0": 122.2
   },
   {
     "id": "plan_g12_5_5",
@@ -11160,7 +12342,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៥",
+    "cover_ch_val": "វ៉ិចទ័រក្នុងលំហ",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.9,
+    "ch_y0": 103.9,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ផលគុណនៃពីរវ៉ិចទ័រក្នុងលំហ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 122.2
   },
   {
     "id": "plan_g12_5_6",
@@ -11223,7 +12417,19 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៥",
+    "cover_ch_val": "វ៉ិចទ័រក្នុងលំហ",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.9,
+    "ch_y0": 103.9,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ផលគុណនៃពីរវ៉ិចទ័រក្នុងលំហ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 122.2
   },
   {
     "id": "plan_g12_5_7",
@@ -11285,7 +12491,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៥",
+    "cover_ch_val": "វ៉ិចទ័រក្នុងលំហ",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.9,
+    "ch_y0": 103.9,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ផលគុណនៃពីរវ៉ិចទ័រក្នុងលំហ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 122.2
   },
   {
     "id": "plan_g12_5_8",
@@ -11349,7 +12567,19 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៥",
+    "cover_ch_val": "វ៉ិចទ័រក្នុងលំហ",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.9,
+    "ch_y0": 103.9,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "អនុវត្តន៍នៃផលគុណវ៉ិចទ័រ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 122.2
   },
   {
     "id": "plan_g12_5_9",
@@ -11410,7 +12640,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៥",
+    "cover_ch_val": "វ៉ិចទ័រក្នុងលំហ",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.9,
+    "ch_y0": 103.9,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "អនុវត្តន៍នៃផលគុណវ៉ិចទ័រ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 122.2
   },
   {
     "id": "plan_g12_5_10",
@@ -11472,7 +12714,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៥",
+    "cover_ch_val": "វ៉ិចទ័រក្នុងលំហ",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.9,
+    "ch_y0": 122.2,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "អនុវត្តន៍នៃផលគុណវ៉ិចទ័រ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 140.4
   },
   {
     "id": "plan_g12_5_11",
@@ -11492,7 +12746,7 @@ window.NGS_LESSON_PLANS_DATA = [
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
     "pdf_file": "កិច្ចការតែងការទី១២/12_5_11_កិច្ចតែងការ_ជំពូក5_ម៉ោងទី11.pdf",
-    "page_count": 6,
+    "page_count": 5,
     "cover_page_index": 0,
     "class_x": 238.0,
     "class_y0": 85.5,
@@ -11534,7 +12788,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៥",
+    "cover_ch_val": "វ៉ិចទ័រក្នុងលំហ",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 239.9,
+    "ch_y0": 103.9,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "អនុវត្តន៍នៃផលគុណវ៉ិចទ័រ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 122.2
   },
   {
     "id": "plan_g12_6_1",
@@ -11597,7 +12863,19 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៦",
+    "cover_ch_val": "អាំងតេក្រាល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 241.1,
+    "ch_y0": 109.9,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ព្រីមីទីវនិងអាំងតេក្រាលមិនកំណត់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 131.5
   },
   {
     "id": "plan_g12_6_2",
@@ -11661,7 +12939,19 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៦",
+    "cover_ch_val": "អាំងតេក្រាល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 241.1,
+    "ch_y0": 109.9,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ព្រីមីទីវនិងអាំងតេក្រាលមិនកំណត់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 131.5
   },
   {
     "id": "plan_g12_6_3",
@@ -11723,7 +13013,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៦",
+    "cover_ch_val": "អាំងតេក្រាល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 241.1,
+    "ch_y0": 109.9,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ព្រីមីទីវនិងអាំងតេក្រាលមិនកំណត់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 131.5
   },
   {
     "id": "plan_g12_6_4",
@@ -11786,7 +13088,19 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៦",
+    "cover_ch_val": "អាំងតេក្រាល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 241.1,
+    "ch_y0": 109.9,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ព្រីមីទីវនិងអាំងតេក្រាលមិនកំណត់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 131.5
   },
   {
     "id": "plan_g12_6_5",
@@ -11849,7 +13163,19 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៦",
+    "cover_ch_val": "អាំងតេក្រាល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 241.1,
+    "ch_y0": 109.9,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "អាំងតេក្រាលកំណត់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 131.5
   },
   {
     "id": "plan_g12_6_6",
@@ -11911,7 +13237,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៦",
+    "cover_ch_val": "អាំងតេក្រាល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.8,
+    "ch_y0": 109.9,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "អាំងតេក្រាលកំណត់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 130.9
   },
   {
     "id": "plan_g12_6_7",
@@ -11973,7 +13311,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៦",
+    "cover_ch_val": "អាំងតេក្រាល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.8,
+    "ch_y0": 109.9,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "អាំងតេក្រាលកំណត់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 130.9
   },
   {
     "id": "plan_g12_6_8",
@@ -12034,7 +13384,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៦",
+    "cover_ch_val": "អាំងតេក្រាល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.8,
+    "ch_y0": 128.2,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "អាំងតេក្រាលកំណត់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 149.2
   },
   {
     "id": "plan_g12_6_9",
@@ -12098,7 +13460,19 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៦",
+    "cover_ch_val": "អាំងតេក្រាល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.8,
+    "ch_y0": 109.9,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "ផ្ទៃក្រឡានៃផ្នែកប្លង់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 130.9
   },
   {
     "id": "plan_g12_6_10",
@@ -12162,7 +13536,19 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៦",
+    "cover_ch_val": "អាំងតេក្រាល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.8,
+    "ch_y0": 128.2,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "ផ្ទៃក្រឡានៃផ្នែកប្លង់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 149.2
   },
   {
     "id": "plan_g12_6_11",
@@ -12225,7 +13611,19 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៦",
+    "cover_ch_val": "អាំងតេក្រាល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.8,
+    "ch_y0": 128.2,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "ផ្ទៃក្រឡានៃផ្នែកប្លង់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 149.2
   },
   {
     "id": "plan_g12_6_12",
@@ -12289,7 +13687,19 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៦",
+    "cover_ch_val": "អាំងតេក្រាល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.8,
+    "ch_y0": 109.9,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "ផ្ទៃក្រឡានៃផ្នែកប្លង់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 130.9
   },
   {
     "id": "plan_g12_6_13",
@@ -12352,7 +13762,19 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៦",
+    "cover_ch_val": "អាំងតេក្រាល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.8,
+    "ch_y0": 128.2,
+    "cover_les_lbl": "មេរៀនទី៤",
+    "cover_les_val": "មាឌសូលីតនិងប្រវែងធ្នូ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 149.2
   },
   {
     "id": "plan_g12_6_14",
@@ -12413,7 +13835,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៦",
+    "cover_ch_val": "អាំងតេក្រាល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.8,
+    "ch_y0": 109.9,
+    "cover_les_lbl": "មេរៀនទី៤",
+    "cover_les_val": "មាឌសូលីតនិងប្រវែងធ្នូ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 226.6,
+    "les_x": 238.1,
+    "les_y0": 130.9
   },
   {
     "id": "plan_g12_6_15",
@@ -12475,7 +13909,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៦",
+    "cover_ch_val": "អាំងតេក្រាល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.8,
+    "ch_y0": 182.9,
+    "cover_les_lbl": "មេរៀនទី៤",
+    "cover_les_val": "មាឌសូលីតនិងប្រវែងធ្នូ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 226.6,
+    "les_x": 238.1,
+    "les_y0": 203.9
   },
   {
     "id": "plan_g12_6_16",
@@ -12495,7 +13941,7 @@ window.NGS_LESSON_PLANS_DATA = [
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
     "pdf_file": "កិច្ចការតែងការទី១២/12_6_16_កិច្ចតែងការ_ជំពូក6_ម៉ោងទី16.pdf",
-    "page_count": 6,
+    "page_count": 5,
     "cover_page_index": 0,
     "class_x": 238.0,
     "class_y0": 99.2,
@@ -12600,7 +14046,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៧",
+    "cover_ch_val": "សមីការឌីផេរ៉ង់ស្យែល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 243.1,
+    "ch_y0": 110.3,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែរលំដាប់ទី 1",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 128.5
   },
   {
     "id": "plan_g12_7_2",
@@ -12662,7 +14120,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៧",
+    "cover_ch_val": "សមីការឌីផេរ៉ង់ស្យែល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 243.1,
+    "ch_y0": 110.3,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែរលំដាប់ទី 1",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 128.5
   },
   {
     "id": "plan_g12_7_3",
@@ -12725,7 +14195,19 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៧",
+    "cover_ch_val": "សមីការឌីផេរ៉ង់ស្យែល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 243.1,
+    "ch_y0": 110.3,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែរលំដាប់ទី 1",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 128.5
   },
   {
     "id": "plan_g12_7_4",
@@ -12788,7 +14270,19 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៧",
+    "cover_ch_val": "សមីការឌីផេរ៉ង់ស្យែល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 243.1,
+    "ch_y0": 110.3,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែរលំដាប់ទី 1",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 128.5
   },
   {
     "id": "plan_g12_7_5",
@@ -12849,7 +14343,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៧",
+    "cover_ch_val": "សមីការឌីផេរ៉ង់ស្យែល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 243.1,
+    "ch_y0": 110.3,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែរលំដាប់ទី 2",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 128.5
   },
   {
     "id": "plan_g12_7_6",
@@ -12911,7 +14417,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៧",
+    "cover_ch_val": "សមីការឌីផេរ៉ង់ស្យែល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 243.1,
+    "ch_y0": 110.3,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែរលំដាប់ទី 2",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 128.5
   },
   {
     "id": "plan_g12_7_7",
@@ -12972,7 +14490,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៧",
+    "cover_ch_val": "សមីការឌីផេរ៉ង់ស្យែល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 243.1,
+    "ch_y0": 110.3,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែរលំដាប់ទី 2",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 128.5
   },
   {
     "id": "plan_g12_7_8",
@@ -13033,7 +14563,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៧",
+    "cover_ch_val": "សមីការឌីផេរ៉ង់ស្យែល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 243.1,
+    "ch_y0": 110.3,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែរលំដាប់ទី 2",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 128.5
   },
   {
     "id": "plan_g12_7_9",
@@ -13096,7 +14638,19 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៧",
+    "cover_ch_val": "សមីការឌីផេរ៉ង់ស្យែល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 243.1,
+    "ch_y0": 110.3,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែរលំដាប់ទី 2",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 128.5
   },
   {
     "id": "plan_g12_7_10",
@@ -13116,7 +14670,7 @@ window.NGS_LESSON_PLANS_DATA = [
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
     "pdf_file": "កិច្ចការតែងការទី១២/12_7_10_កិច្ចតែងការ_ជំពូក7_ម៉ោងទី10.pdf",
-    "page_count": 6,
+    "page_count": 5,
     "cover_page_index": 0,
     "class_x": 238.0,
     "class_y0": 92.0,
@@ -13156,7 +14710,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៧",
+    "cover_ch_val": "សមីការឌីផេរ៉ង់ស្យែល",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 243.1,
+    "ch_y0": 110.3,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែរលំដាប់ទី 2",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 128.5
   },
   {
     "id": "plan_g12_8_1",
@@ -13217,7 +14783,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៨",
+    "cover_ch_val": "ប្រូបាប",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.7,
+    "ch_y0": 110.3,
+    "cover_les_lbl": "មេរៀនរំឭក",
+    "cover_les_val": "ចម្លាស់ និងបន្សំ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 128.5
   },
   {
     "id": "plan_g12_8_2",
@@ -13279,7 +14857,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៨",
+    "cover_ch_val": "ប្រូបាប",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.7,
+    "ch_y0": 110.3,
+    "cover_les_lbl": "មេរៀនរំឭក",
+    "cover_les_val": "ចម្លាស់ និងបន្សំ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 128.5
   },
   {
     "id": "plan_g12_8_3",
@@ -13341,7 +14931,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៨",
+    "cover_ch_val": "ប្រូបាប",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.7,
+    "ch_y0": 110.3,
+    "cover_les_lbl": "មេរៀនរំឭក",
+    "cover_les_val": "ចម្លាស់ និងបន្សំ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.4,
+    "les_y0": 128.5
   },
   {
     "id": "plan_g12_8_4",
@@ -13404,7 +15006,19 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៨",
+    "cover_ch_val": "ប្រូបាប",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.7,
+    "ch_y0": 110.3,
+    "cover_les_lbl": "មេរៀនរំឭក",
+    "cover_les_val": "ប្រូបាប",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 128.5
   },
   {
     "id": "plan_g12_8_5",
@@ -13467,7 +15081,19 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៨",
+    "cover_ch_val": "ប្រូបាប",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.7,
+    "ch_y0": 110.3,
+    "cover_les_lbl": "មេរៀនរំឭក",
+    "cover_les_val": "អនុវត្តប្រូបាបដោយប្រើចម្លាស់ និងបន្សំ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 226.6,
+    "les_x": 238.1,
+    "les_y0": 128.5
   },
   {
     "id": "plan_g12_8_6",
@@ -13530,7 +15156,19 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៨",
+    "cover_ch_val": "ប្រូបាប",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.7,
+    "ch_y0": 110.3,
+    "cover_les_lbl": "មេរៀនរំឭក",
+    "cover_les_val": "អនុវត្តប្រូបាបដោយប្រើចម្លាស់ និងបន្សំ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 226.6,
+    "les_x": 238.1,
+    "les_y0": 128.5
   },
   {
     "id": "plan_g12_8_7",
@@ -13592,7 +15230,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៨",
+    "cover_ch_val": "ប្រូបាប",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.7,
+    "ch_y0": 110.3,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ប្រូបាបមានលក្ខខណ្ឌ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 226.6,
+    "les_x": 238.1,
+    "les_y0": 128.5
   },
   {
     "id": "plan_g12_8_8",
@@ -13655,7 +15305,19 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៨",
+    "cover_ch_val": "ប្រូបាប",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.7,
+    "ch_y0": 110.3,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ទ្រឹស្ដីបទបៃយេស",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 226.6,
+    "les_x": 238.1,
+    "les_y0": 128.5
   },
   {
     "id": "plan_g12_8_9",
@@ -13675,7 +15337,7 @@ window.NGS_LESSON_PLANS_DATA = [
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
     "pdf_file": "កិច្ចការតែងការទី១២/12_8_9_កិច្ចតែងការ_ជំពូក8_ម៉ោងទី9.pdf",
-    "page_count": 6,
+    "page_count": 5,
     "cover_page_index": 0,
     "class_x": 238.0,
     "class_y0": 92.0,
@@ -13717,7 +15379,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៨",
+    "cover_ch_val": "ប្រូបាប",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.7,
+    "ch_y0": 110.3,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "ទ្រឹស្ដីបទបៃយេស",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 226.6,
+    "les_x": 238.1,
+    "les_y0": 128.5
   },
   {
     "id": "plan_g12_9_1",
@@ -13779,7 +15453,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៩",
+    "cover_ch_val": "ស្ថិតិពីរអថេរ",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.6,
+    "ch_y0": 116.2,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ស្ថិតិមានពីរអថេរ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 241.8,
+    "les_y0": 137.2
   },
   {
     "id": "plan_g12_9_2",
@@ -13840,7 +15526,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៩",
+    "cover_ch_val": "ស្ថិតិពីរអថេរ",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.6,
+    "ch_y0": 123.5,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ស្ថិតិមានពីរអថេរ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 241.8,
+    "les_y0": 144.5
   },
   {
     "id": "plan_g12_9_3",
@@ -13903,7 +15601,19 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៩",
+    "cover_ch_val": "ស្ថិតិពីរអថេរ",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 240.6,
+    "ch_y0": 123.5,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ស្ថិតិមានពីរអថេរ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 241.8,
+    "les_y0": 144.5
   },
   {
     "id": "plan_g12_9_4",
@@ -13965,7 +15675,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៩",
+    "cover_ch_val": "ស្ថិតិពីរអថេរ",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 242.0,
+    "ch_y0": 102.5,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "សមីការបន្ទាត់តម្រែតម្រង់លីនេអ៊ែរ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 244.3,
+    "les_y0": 123.5
   },
   {
     "id": "plan_g12_9_5",
@@ -14027,7 +15749,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៩",
+    "cover_ch_val": "ស្ថិតិពីរអថេរ",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 245.3,
+    "ch_y0": 102.5,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "សមីការបន្ទាត់តម្រែតម្រង់លីនេអ៊ែរ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 244.0,
+    "les_y0": 123.5
   },
   {
     "id": "plan_g12_9_6",
@@ -14090,7 +15824,19 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៩",
+    "cover_ch_val": "ស្ថិតិពីរអថេរ",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 241.8,
+    "ch_y0": 120.9,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "សមីការបន្ទាត់តម្រែតម្រង់លីនេអ៊ែរ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 243.8,
+    "les_y0": 141.9
   },
   {
     "id": "plan_g12_9_7",
@@ -14110,7 +15856,7 @@ window.NGS_LESSON_PLANS_DATA = [
     "score": 50,
     "status": "បានផ្ទៀងផ្ទាត់",
     "pdf_file": "កិច្ចការតែងការទី១២/12_9_7_កិច្ចតែងការ_ជំពូក9_ម៉ោងទី7.pdf",
-    "page_count": 6,
+    "page_count": 5,
     "cover_page_index": 0,
     "class_x": 238.0,
     "class_y0": 102.5,
@@ -14152,7 +15898,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី៩",
+    "cover_ch_val": "ស្ថិតិពីរអថេរ",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 241.8,
+    "ch_y0": 123.5,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "សមីការបន្ទាត់តម្រែតម្រង់លីនេអ៊ែរ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 243.8,
+    "les_y0": 144.5
   },
   {
     "id": "plan_g12_10_1",
@@ -14213,7 +15971,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី១០",
+    "cover_ch_val": "កោនិក",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 243.5,
+    "ch_y0": 114.7,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ប៉ារ៉ាបូល",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 133.0
   },
   {
     "id": "plan_g12_10_2",
@@ -14275,7 +16045,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី១០",
+    "cover_ch_val": "កោនិក",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 243.5,
+    "ch_y0": 114.7,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ប៉ារ៉ាបូល",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 133.0
   },
   {
     "id": "plan_g12_10_3",
@@ -14338,7 +16120,19 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី១០",
+    "cover_ch_val": "កោនិក",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 243.5,
+    "ch_y0": 114.7,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ប៉ារ៉ាបូល",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 133.0
   },
   {
     "id": "plan_g12_10_4",
@@ -14399,7 +16193,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី១០",
+    "cover_ch_val": "កោនិក",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 243.5,
+    "ch_y0": 114.7,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ប៉ារ៉ាបូល",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 133.0
   },
   {
     "id": "plan_g12_10_5",
@@ -14461,7 +16267,19 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី១០",
+    "cover_ch_val": "កោនិក",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 243.5,
+    "ch_y0": 96.5,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "អេលីប",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 114.7
   },
   {
     "id": "plan_g12_10_6",
@@ -14520,7 +16338,19 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី១០",
+    "cover_ch_val": "កោនិក",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 243.5,
+    "ch_y0": 114.7,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "អេលីប",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 133.0
   },
   {
     "id": "plan_g12_10_7",
@@ -14586,7 +16416,19 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី១០",
+    "cover_ch_val": "កោនិក",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 243.5,
+    "ch_y0": 114.7,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "អ៊ីពែបូល",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 133.0
   },
   {
     "id": "plan_g12_10_8",
@@ -14653,11 +16495,23 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_ch_lbl": "ជំពូកទី១០",
+    "cover_ch_val": "កោនិក",
+    "ch_lbl_x": 130.9,
+    "ch_colon_x": 227.0,
+    "ch_x": 243.5,
+    "ch_y0": 114.7,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "អ៊ីពែបូល",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.5,
+    "les_y0": 133.0
   },
   {
     "id": "plan_g9_1",
-    "num": 1,
+    "num": 202,
     "ch_lesson_num": 1,
     "chapter": "មេរៀនទី ១ ៖ ចំនួនអសនិទាន",
     "chapter_code": "g9_l1",
@@ -14743,11 +16597,18 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ចំនួនអសនិទាន",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 248.7,
+    "les_y0": 110.3
   },
   {
     "id": "plan_g9_2",
-    "num": 2,
+    "num": 203,
     "ch_lesson_num": 2,
     "chapter": "មេរៀនទី ១ ៖ ចំនួនអសនិទាន",
     "chapter_code": "g9_l1",
@@ -14834,11 +16695,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ចំនួនអសនិទាន",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 248.7,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_3",
-    "num": 3,
+    "num": 204,
     "ch_lesson_num": 3,
     "chapter": "មេរៀនទី ១ ៖ ចំនួនអសនិទាន",
     "chapter_code": "g9_l1",
@@ -14922,11 +16790,18 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ចំនួនអសនិទាន",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 248.7,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_4",
-    "num": 4,
+    "num": 205,
     "ch_lesson_num": 4,
     "chapter": "មេរៀនទី ១ ៖ ចំនួនអសនិទាន",
     "chapter_code": "g9_l1",
@@ -15004,11 +16879,18 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ចំនួនអសនិទាន",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 248.7,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_5",
-    "num": 5,
+    "num": 206,
     "ch_lesson_num": 5,
     "chapter": "មេរៀនទី ១ ៖ ចំនួនអសនិទាន",
     "chapter_code": "g9_l1",
@@ -15088,11 +16970,18 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ចំនួនអសនិទាន",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 248.7,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_6",
-    "num": 6,
+    "num": 207,
     "ch_lesson_num": 6,
     "chapter": "មេរៀនទី ១ ៖ ចំនួនអសនិទាន",
     "chapter_code": "g9_l1",
@@ -15172,11 +17061,18 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ចំនួនអសនិទាន",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 248.7,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_7",
-    "num": 7,
+    "num": 208,
     "ch_lesson_num": 7,
     "chapter": "មេរៀនទី ១ ៖ ចំនួនអសនិទាន",
     "chapter_code": "g9_l1",
@@ -15257,11 +17153,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ចំនួនអសនិទាន",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 248.7,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_8",
-    "num": 8,
+    "num": 209,
     "ch_lesson_num": 8,
     "chapter": "មេរៀនទី ១ ៖ ចំនួនអសនិទាន",
     "chapter_code": "g9_l1",
@@ -15339,11 +17242,18 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ចំនួនអសនិទាន",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 248.7,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_9",
-    "num": 9,
+    "num": 210,
     "ch_lesson_num": 9,
     "chapter": "មេរៀនទី ១ ៖ ចំនួនអសនិទាន",
     "chapter_code": "g9_l1",
@@ -15428,11 +17338,18 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី១",
+    "cover_les_val": "ចំនួនអសនិទាន",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 248.7,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_10",
-    "num": 10,
+    "num": 211,
     "ch_lesson_num": 1,
     "chapter": "មេរៀនទី ២ ៖ សមាមាត្រ",
     "chapter_code": "g9_l2",
@@ -15512,11 +17429,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "សមាមាត្រ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 247.0,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_11",
-    "num": 11,
+    "num": 212,
     "ch_lesson_num": 2,
     "chapter": "មេរៀនទី ២ ៖ សមាមាត្រ",
     "chapter_code": "g9_l2",
@@ -15601,11 +17525,18 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "សមាមាត្រ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 247.4,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_12",
-    "num": 12,
+    "num": 213,
     "ch_lesson_num": 3,
     "chapter": "មេរៀនទី ២ ៖ សមាមាត្រ",
     "chapter_code": "g9_l2",
@@ -15689,11 +17620,18 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "សមាមាត្រ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 247.4,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_13",
-    "num": 13,
+    "num": 214,
     "ch_lesson_num": 4,
     "chapter": "មេរៀនទី ២ ៖ សមាមាត្រ",
     "chapter_code": "g9_l2",
@@ -15778,17 +17716,24 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី២",
+    "cover_les_val": "សមាមាត្រ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 247.4,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_14",
-    "num": 14,
+    "num": 215,
     "ch_lesson_num": 1,
-    "chapter": "មេរៀនទី ៣ ៖ កន្សោមពិជគណិត",
+    "chapter": "មេរៀនទី ៣ ៖ កន្សោមពីជគណិត",
     "chapter_code": "g9_l3",
     "grade": "ថ្នាក់ទី ៩",
     "class_name": "៩A",
-    "lesson_title": "កន្សោមពិជគណិត",
+    "lesson_title": "កន្សោមពីជគណិត",
     "topic": "១. ផលគុណនៃកន្សោមពិជគណិត · សកម្មភាពសិស្ស · ជំហានទី១",
     "duration": "១២០នាទី",
     "date": "2026-11-05",
@@ -15868,17 +17813,24 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "កន្សោមពីជគណិត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 245.9,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_15",
-    "num": 15,
+    "num": 216,
     "ch_lesson_num": 2,
-    "chapter": "មេរៀនទី ៣ ៖ កន្សោមពិជគណិត",
+    "chapter": "មេរៀនទី ៣ ៖ កន្សោមពីជគណិត",
     "chapter_code": "g9_l3",
     "grade": "ថ្នាក់ទី ៩",
     "class_name": "៩A",
-    "lesson_title": "កន្សោមពិជគណិត",
+    "lesson_title": "កន្សោមពីជគណិត",
     "topic": "២. ការដាក់កន្សោមពិជគណិតជាផលគុណនៃកត្តា · ២.១ ដាក់ជាកត្ដារួម · សកម្មភាពសិស្ស",
     "duration": "៦០នាទី",
     "date": "2026-11-06",
@@ -15958,17 +17910,24 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "កន្សោមពីជគណិត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 245.9,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_16",
-    "num": 16,
+    "num": 217,
     "ch_lesson_num": 3,
-    "chapter": "មេរៀនទី ៣ ៖ កន្សោមពិជគណិត",
+    "chapter": "មេរៀនទី ៣ ៖ កន្សោមពីជគណិត",
     "chapter_code": "g9_l3",
     "grade": "ថ្នាក់ទី ៩",
     "class_name": "៩A",
-    "lesson_title": "កន្សោមពិជគណិត",
+    "lesson_title": "កន្សោមពីជគណិត",
     "topic": "២. ការដាក់កន្សោមពិជគណិតជាផលគុណនៃកត្តា · ២.២ ប្រើរូបមន្ដសំខាន់ៗ · សកម្មភាពសិស្ស",
     "duration": "៦០នាទី",
     "date": "2026-11-09",
@@ -16042,17 +18001,24 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "កន្សោមពីជគណិត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 245.9,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_17",
-    "num": 17,
+    "num": 218,
     "ch_lesson_num": 4,
-    "chapter": "មេរៀនទី ៣ ៖ កន្សោមពិជគណិត",
+    "chapter": "មេរៀនទី ៣ ៖ កន្សោមពីជគណិត",
     "chapter_code": "g9_l3",
     "grade": "ថ្នាក់ទី ៩",
     "class_name": "៩A",
-    "lesson_title": "កន្សោមពិជគណិត",
+    "lesson_title": "កន្សោមពីជគណិត",
     "topic": "២. ការដាក់កន្សោមពិជគណិតជាផលគុណនៃកត្តា · ២.៣ វិធីគុណខ្វែង · សកម្មភាពសិស្ស",
     "duration": "៦០នាទី",
     "date": "2026-11-10",
@@ -16127,17 +18093,24 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "កន្សោមពីជគណិត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 245.9,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_18",
-    "num": 18,
+    "num": 219,
     "ch_lesson_num": 5,
-    "chapter": "មេរៀនទី ៣ ៖ កន្សោមពិជគណិត",
+    "chapter": "មេរៀនទី ៣ ៖ កន្សោមពីជគណិត",
     "chapter_code": "g9_l3",
     "grade": "ថ្នាក់ទី ៩",
     "class_name": "៩A",
-    "lesson_title": "កន្សោមពិជគណិត",
+    "lesson_title": "កន្សោមពីជគណិត",
     "topic": "២. ការដាក់កន្សោមពិជគណិតជាផលគុណនៃកត្តា · ២.៤ វិធីបំពេញ និងបន្ថយតួ · សកម្មភាពសិស្ស",
     "duration": "៦០នាទី",
     "date": "2026-11-11",
@@ -16215,17 +18188,24 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "កន្សោមពីជគណិត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 245.9,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_19",
-    "num": 19,
+    "num": 220,
     "ch_lesson_num": 6,
-    "chapter": "មេរៀនទី ៣ ៖ កន្សោមពិជគណិត",
+    "chapter": "មេរៀនទី ៣ ៖ កន្សោមពីជគណិត",
     "chapter_code": "g9_l3",
     "grade": "ថ្នាក់ទី ៩",
     "class_name": "៩A",
-    "lesson_title": "កន្សោមពិជគណិត",
+    "lesson_title": "កន្សោមពីជគណិត",
     "topic": "សកម្មភាពសិស្ស · ជំហានទី១ · រដ្ឋបាលថ្នាក់រៀន(០៣នាទី)",
     "duration": "៦០នាទី",
     "date": "2026-11-12",
@@ -16301,17 +18281,24 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "កន្សោមពីជគណិត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 245.9,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_20",
-    "num": 20,
+    "num": 221,
     "ch_lesson_num": 7,
-    "chapter": "មេរៀនទី ៣ ៖ កន្សោមពិជគណិត",
+    "chapter": "មេរៀនទី ៣ ៖ កន្សោមពីជគណិត",
     "chapter_code": "g9_l3",
     "grade": "ថ្នាក់ទី ៩",
     "class_name": "៩A",
-    "lesson_title": "កន្សោមពិជគណិត",
+    "lesson_title": "កន្សោមពីជគណិត",
     "topic": "សកម្មភាពសិស្ស · ជំហានទី១ · រដ្ឋបាលថ្នាក់រៀន(០៣នាទី)",
     "duration": "៦០នាទី",
     "date": "2026-11-13",
@@ -16386,11 +18373,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៣",
+    "cover_les_val": "កន្សោមពីជគណិត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 245.9,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_21",
-    "num": 21,
+    "num": 222,
     "ch_lesson_num": 1,
     "chapter": "មេរៀនទី ៤ ៖ សមីការដឺក្រេទីមួយមានមួយអញ្ញាត",
     "chapter_code": "g9_l4",
@@ -16472,11 +18466,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៤",
+    "cover_les_val": "សមីការដឺក្រេទីមួយមានមួយអញ្ញាត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 248.5,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_22",
-    "num": 22,
+    "num": 223,
     "ch_lesson_num": 2,
     "chapter": "មេរៀនទី ៤ ៖ សមីការដឺក្រេទីមួយមានមួយអញ្ញាត",
     "chapter_code": "g9_l4",
@@ -16558,11 +18559,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៤",
+    "cover_les_val": "សមីការដឺក្រេទីមួយមានមួយអញ្ញាត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 248.5,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_23",
-    "num": 23,
+    "num": 224,
     "ch_lesson_num": 3,
     "chapter": "មេរៀនទី ៤ ៖ សមីការដឺក្រេទីមួយមានមួយអញ្ញាត",
     "chapter_code": "g9_l4",
@@ -16642,11 +18650,18 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី៤",
+    "cover_les_val": "សមីការដឺក្រេទីមួយមានមួយអញ្ញាត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 248.5,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_24",
-    "num": 24,
+    "num": 225,
     "ch_lesson_num": 4,
     "chapter": "មេរៀនទី ៤ ៖ សមីការដឺក្រេទីមួយមានមួយអញ្ញាត",
     "chapter_code": "g9_l4",
@@ -16704,11 +18719,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៤",
+    "cover_les_val": "សមីការដឺក្រេទីមួយមានមួយអញ្ញាត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 248.5,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_25",
-    "num": 25,
+    "num": 226,
     "ch_lesson_num": 1,
     "chapter": "មេរៀនទី ៥ ៖ វិសមីការដឺក្រេទី១ មានមួយអញ្ញាត",
     "chapter_code": "g9_l5",
@@ -16794,11 +18816,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី៥",
+    "cover_les_val": "វិសមីការដឺក្រេទី១ មានមួយអញ្ញាត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 241.4,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_26",
-    "num": 26,
+    "num": 227,
     "ch_lesson_num": 2,
     "chapter": "មេរៀនទី ៥ ៖ វិសមីការដឺក្រេទី១ មានមួយអញ្ញាត",
     "chapter_code": "g9_l5",
@@ -16887,11 +18916,18 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី៥",
+    "cover_les_val": "វិសមីការដឺក្រេទី១ មានមួយអញ្ញាត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 229.9,
+    "les_x": 244.4,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_27",
-    "num": 27,
+    "num": 228,
     "ch_lesson_num": 3,
     "chapter": "មេរៀនទី ៥ ៖ វិសមីការដឺក្រេទី១ មានមួយអញ្ញាត",
     "chapter_code": "g9_l5",
@@ -16976,11 +19012,18 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី៥",
+    "cover_les_val": "វិសមីការដឺក្រេទី១ មានមួយអញ្ញាត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 247.7,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_28",
-    "num": 28,
+    "num": 229,
     "ch_lesson_num": 4,
     "chapter": "មេរៀនទី ៥ ៖ វិសមីការដឺក្រេទី១ មានមួយអញ្ញាត",
     "chapter_code": "g9_l5",
@@ -17069,11 +19112,18 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី៥",
+    "cover_les_val": "វិសមីការដឺក្រេទី១ មានមួយអញ្ញាត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 248.4,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_29",
-    "num": 29,
+    "num": 230,
     "ch_lesson_num": 1,
     "chapter": "មេរៀនទី ៦ ៖ បំណែងចែកប្រេកង់",
     "chapter_code": "g9_l6",
@@ -17163,11 +19213,18 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៦",
+    "cover_les_val": "បំណែងចែកប្រេកង់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 249.0,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_30",
-    "num": 30,
+    "num": 231,
     "ch_lesson_num": 2,
     "chapter": "មេរៀនទី ៦ ៖ បំណែងចែកប្រេកង់",
     "chapter_code": "g9_l6",
@@ -17257,11 +19314,18 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី៦",
+    "cover_les_val": "បំណែងចែកប្រេកង់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 231.3,
+    "les_x": 253.1,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_31",
-    "num": 31,
+    "num": 232,
     "ch_lesson_num": 3,
     "chapter": "មេរៀនទី ៦ ៖ បំណែងចែកប្រេកង់",
     "chapter_code": "g9_l6",
@@ -17351,11 +19415,18 @@ window.NGS_LESSON_PLANS_DATA = [
       6,
       7,
       8
-    ]
+    ],
+    "page_count": 10,
+    "cover_les_lbl": "មេរៀនទី៦",
+    "cover_les_val": "បំណែងចែកប្រេកង់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 249.8,
+    "les_y0": 103.6
   },
   {
     "id": "plan_g9_32",
-    "num": 32,
+    "num": 233,
     "ch_lesson_num": 1,
     "chapter": "មេរៀនទី ៧ ៖ មធ្យមស្ថិតិ",
     "chapter_code": "g9_l7",
@@ -17445,11 +19516,18 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី៧",
+    "cover_les_val": "មធ្យមស្ថិតិ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.8,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_33",
-    "num": 33,
+    "num": 234,
     "ch_lesson_num": 2,
     "chapter": "មេរៀនទី ៧ ៖ មធ្យមស្ថិតិ",
     "chapter_code": "g9_l7",
@@ -17530,11 +19608,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៧",
+    "cover_les_val": "មធ្យមស្ថិតិ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.8,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_34",
-    "num": 34,
+    "num": 235,
     "ch_lesson_num": 3,
     "chapter": "មេរៀនទី ៧ ៖ មធ្យមស្ថិតិ",
     "chapter_code": "g9_l7",
@@ -17623,11 +19708,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៧",
+    "cover_les_val": "មធ្យមស្ថិតិ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.8,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_35",
-    "num": 35,
+    "num": 236,
     "ch_lesson_num": 4,
     "chapter": "មេរៀនទី ៧ ៖ មធ្យមស្ថិតិ",
     "chapter_code": "g9_l7",
@@ -17717,11 +19809,18 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី៧",
+    "cover_les_val": "មធ្យមស្ថិតិ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 242.7,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_36",
-    "num": 36,
+    "num": 237,
     "ch_lesson_num": 1,
     "chapter": "មេរៀនទី ៨ ៖ ប្រូបាប",
     "chapter_code": "g9_l8",
@@ -17808,11 +19907,18 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 8,
+    "cover_les_lbl": "មេរៀនទី៨",
+    "cover_les_val": "ប្រូបាប",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.9,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_37",
-    "num": 37,
+    "num": 238,
     "ch_lesson_num": 2,
     "chapter": "មេរៀនទី ៨ ៖ ប្រូបាប",
     "chapter_code": "g9_l8",
@@ -17898,11 +20004,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៨",
+    "cover_les_val": "ប្រូបាប",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.9,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_38",
-    "num": 38,
+    "num": 239,
     "ch_lesson_num": 3,
     "chapter": "មេរៀនទី ៨ ៖ ប្រូបាប",
     "chapter_code": "g9_l8",
@@ -17990,11 +20103,18 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី៨",
+    "cover_les_val": "ប្រូបាប",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.9,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_39",
-    "num": 39,
+    "num": 240,
     "ch_lesson_num": 4,
     "chapter": "មេរៀនទី ៨ ៖ ប្រូបាប",
     "chapter_code": "g9_l8",
@@ -18081,11 +20201,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី៨",
+    "cover_les_val": "ប្រូបាប",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.9,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_40",
-    "num": 40,
+    "num": 241,
     "ch_lesson_num": 1,
     "chapter": "មេរៀនទី ៩ ៖ ចម្ងាយរវាងពីរចំណុច",
     "chapter_code": "g9_l9",
@@ -18175,11 +20302,18 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 11,
+    "cover_les_lbl": "មេរៀនទី៩",
+    "cover_les_val": "ចម្ងាយរវាងពីរចំណុច",
+    "les_lbl_x": 156.0,
+    "les_colon_x": 241.1,
+    "les_x": 269.5,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_41",
-    "num": 41,
+    "num": 242,
     "ch_lesson_num": 2,
     "chapter": "មេរៀនទី ៩ ៖ ចម្ងាយរវាងពីរចំណុច",
     "chapter_code": "g9_l9",
@@ -18271,11 +20405,18 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី៩",
+    "cover_les_val": "ចម្ងាយរវាងពីរចំណុច",
+    "les_lbl_x": 156.0,
+    "les_colon_x": 241.1,
+    "les_x": 269.5,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_42",
-    "num": 42,
+    "num": 243,
     "ch_lesson_num": 1,
     "chapter": "មេរៀនទី ១០ ៖ សមីការនៃបន្ទាត់",
     "chapter_code": "g9_l10",
@@ -18361,11 +20502,18 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 8,
+    "cover_les_lbl": "មេរៀនទី១០",
+    "cover_les_val": "សមីការនៃបន្ទាត់",
+    "les_lbl_x": 156.0,
+    "les_colon_x": 241.1,
+    "les_x": 287.0,
+    "les_y0": 119.1
   },
   {
     "id": "plan_g9_43",
-    "num": 43,
+    "num": 244,
     "ch_lesson_num": 2,
     "chapter": "មេរៀនទី ១០ ៖ សមីការនៃបន្ទាត់",
     "chapter_code": "g9_l10",
@@ -18452,11 +20600,18 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 11,
+    "cover_les_lbl": "មេរៀនទី១០",
+    "cover_les_val": "សមីការនៃបន្ទាត់",
+    "les_lbl_x": 156.0,
+    "les_colon_x": 241.1,
+    "les_x": 269.5,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_44",
-    "num": 44,
+    "num": 245,
     "ch_lesson_num": 3,
     "chapter": "មេរៀនទី ១០ ៖ សមីការនៃបន្ទាត់",
     "chapter_code": "g9_l10",
@@ -18546,11 +20701,18 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 12,
+    "cover_les_lbl": "មេរៀនទី១០",
+    "cover_les_val": "សមីការនៃបន្ទាត់",
+    "les_lbl_x": 156.0,
+    "les_colon_x": 241.1,
+    "les_x": 269.5,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_45",
-    "num": 45,
+    "num": 246,
     "ch_lesson_num": 4,
     "chapter": "មេរៀនទី ១០ ៖ សមីការនៃបន្ទាត់",
     "chapter_code": "g9_l10",
@@ -18633,11 +20795,18 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី១០",
+    "cover_les_val": "សមីការនៃបន្ទាត់",
+    "les_lbl_x": 156.0,
+    "les_colon_x": 241.1,
+    "les_x": 269.5,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_46",
-    "num": 46,
+    "num": 247,
     "ch_lesson_num": 1,
     "chapter": "មេរៀនទី ១១ ៖ ប្រព័ន្ធសមីការដឺក្រេទី១ មានពីរអញ្ញាត",
     "chapter_code": "g9_l11",
@@ -18728,11 +20897,18 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 10,
+    "cover_les_lbl": "មេរៀនទី១១",
+    "cover_les_val": "ប្រព័ន្ធសមីការដឺក្រេទី១ មានពីរអញ្ញាត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 241.9,
+    "les_y0": 103.6
   },
   {
     "id": "plan_g9_47",
-    "num": 47,
+    "num": 248,
     "ch_lesson_num": 2,
     "chapter": "មេរៀនទី ១១ ៖ ប្រព័ន្ធសមីការដឺក្រេទី១ មានពីរអញ្ញាត",
     "chapter_code": "g9_l11",
@@ -18816,11 +20992,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១១",
+    "cover_les_val": "ប្រព័ន្ធសមីការដឺក្រេទី១ មានពីរអញ្ញាត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 241.9,
+    "les_y0": 99.0
   },
   {
     "id": "plan_g9_48",
-    "num": 48,
+    "num": 249,
     "ch_lesson_num": 3,
     "chapter": "មេរៀនទី ១១ ៖ ប្រព័ន្ធសមីការដឺក្រេទី១ មានពីរអញ្ញាត",
     "chapter_code": "g9_l11",
@@ -18907,11 +21090,18 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 8,
+    "cover_les_lbl": "មេរៀនទី១១",
+    "cover_les_val": "ប្រព័ន្ធសមីការដឺក្រេទី១ មានពីរអញ្ញាត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 241.9,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_49",
-    "num": 49,
+    "num": 250,
     "ch_lesson_num": 4,
     "chapter": "មេរៀនទី ១១ ៖ ប្រព័ន្ធសមីការដឺក្រេទី១ មានពីរអញ្ញាត",
     "chapter_code": "g9_l11",
@@ -18999,11 +21189,18 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 8,
+    "cover_les_lbl": "មេរៀនទី១១",
+    "cover_les_val": "ប្រព័ន្ធសមីការដឺក្រេទី១ មានពីរអញ្ញាត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 241.9,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_50",
-    "num": 50,
+    "num": 251,
     "ch_lesson_num": 1,
     "chapter": "មេរៀនទី ១២ ៖ ទ្រឹស្ដីបទពីតាគ័រ",
     "chapter_code": "g9_l12",
@@ -19091,11 +21288,18 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 10,
+    "cover_les_lbl": "មេរៀនទី១២",
+    "cover_les_val": "ទ្រឹស្ដីបទពីតាគ័រ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.6,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_51",
-    "num": 51,
+    "num": 252,
     "ch_lesson_num": 2,
     "chapter": "មេរៀនទី ១២ ៖ ទ្រឹស្ដីបទពីតាគ័រ",
     "chapter_code": "g9_l12",
@@ -19186,11 +21390,18 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 8,
+    "cover_les_lbl": "មេរៀនទី១២",
+    "cover_les_val": "ទ្រឹស្ដីបទពីតាគ័រ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.6,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_52",
-    "num": 52,
+    "num": 253,
     "ch_lesson_num": 3,
     "chapter": "មេរៀនទី ១២ ៖ ទ្រឹស្ដីបទពីតាគ័រ",
     "chapter_code": "g9_l12",
@@ -19277,17 +21488,24 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 8,
+    "cover_les_lbl": "មេរៀនទី១២",
+    "cover_les_val": "ទ្រឹស្ដីបទពីតាគ័រ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.6,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_53",
-    "num": 53,
+    "num": 254,
     "ch_lesson_num": 1,
-    "chapter": "មេរៀនទី ១៣ ៖ រង្វង់និងបន្ទាត់",
+    "chapter": "មេរៀនទី ១៣ ៖ រង្វង់ និងបន្ទាត់",
     "chapter_code": "g9_l13",
     "grade": "ថ្នាក់ទី ៩",
     "class_name": "៩A",
-    "lesson_title": "រង្វង់និងបន្ទាត់",
+    "lesson_title": "រង្វង់ និងបន្ទាត់",
     "topic": "1. លក្ខណៈនៃអង្កត់ធ្នូ · 1.1. បន្ទាត់កែងទៅនឹងចំណុចកណ្តាលនៃអង្កត់ធ្នូ · សកម្មភាពសិស្ស",
     "duration": "១២០នាទី",
     "date": "2026-12-30",
@@ -19371,17 +21589,24 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 9,
+    "cover_les_lbl": "មេរៀនទី១៣",
+    "cover_les_val": "រង្វង់ និងបន្ទាត់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.9,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_54",
-    "num": 54,
+    "num": 255,
     "ch_lesson_num": 2,
-    "chapter": "មេរៀនទី ១៣ ៖ រង្វង់និងបន្ទាត់",
+    "chapter": "មេរៀនទី ១៣ ៖ រង្វង់ និងបន្ទាត់",
     "chapter_code": "g9_l13",
     "grade": "ថ្នាក់ទី ៩",
     "class_name": "៩A",
-    "lesson_title": "រង្វង់និងបន្ទាត់",
+    "lesson_title": "រង្វង់ និងបន្ទាត់",
     "topic": "1. លក្ខណៈនៃអង្កត់ធ្នូ · 1.2. អង្កត់ធ្នូស្មើគ្នា · សកម្មភាពសិស្ស",
     "duration": "៦០នាទី",
     "date": "2026-12-31",
@@ -19466,17 +21691,24 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 8,
+    "cover_les_lbl": "មេរៀនទី១៣",
+    "cover_les_val": "រង្វង់ និងបន្ទាត់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.9,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_55",
-    "num": 55,
+    "num": 256,
     "ch_lesson_num": 3,
-    "chapter": "មេរៀនទី ១៣ ៖ រង្វង់និងបន្ទាត់",
+    "chapter": "មេរៀនទី ១៣ ៖ រង្វង់ និងបន្ទាត់",
     "chapter_code": "g9_l13",
     "grade": "ថ្នាក់ទី ៩",
     "class_name": "៩A",
-    "lesson_title": "រង្វង់និងបន្ទាត់",
+    "lesson_title": "រង្វង់ និងបន្ទាត់",
     "topic": "2. បន្ទាត់ប៉ះ · សកម្មភាពសិស្ស · ជំហានទី១",
     "duration": "៦០នាទី",
     "date": "2027-01-01",
@@ -19559,17 +21791,24 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៣",
+    "cover_les_val": "រង្វង់ និងបន្ទាត់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.9,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_56",
-    "num": 56,
+    "num": 257,
     "ch_lesson_num": 4,
-    "chapter": "មេរៀនទី ១៣ ៖ រង្វង់និងបន្ទាត់",
+    "chapter": "មេរៀនទី ១៣ ៖ រង្វង់ និងបន្ទាត់",
     "chapter_code": "g9_l13",
     "grade": "ថ្នាក់ទី ៩",
     "class_name": "៩A",
-    "lesson_title": "រង្វង់និងបន្ទាត់",
+    "lesson_title": "រង្វង់ និងបន្ទាត់",
     "topic": "3. លក្ខណៈនៃបន្ទាត់ប៉ះ · សកម្មភាពសិស្ស · ជំហានទី១",
     "duration": "១២០នាទី",
     "date": "2027-01-04",
@@ -19654,17 +21893,24 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 8,
+    "cover_les_lbl": "មេរៀនទី១៣",
+    "cover_les_val": "រង្វង់ និងបន្ទាត់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.9,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_57",
-    "num": 57,
+    "num": 258,
     "ch_lesson_num": 5,
-    "chapter": "មេរៀនទី ១៣ ៖ រង្វង់និងបន្ទាត់",
+    "chapter": "មេរៀនទី ១៣ ៖ រង្វង់ និងបន្ទាត់",
     "chapter_code": "g9_l13",
     "grade": "ថ្នាក់ទី ៩",
     "class_name": "៩A",
-    "lesson_title": "រង្វង់និងបន្ទាត់",
+    "lesson_title": "រង្វង់ និងបន្ទាត់",
     "topic": "4. អនុវត្តន៍លក្ខណៈជ្រុងឈមនៃចតុកោណចារឹកក្រៅរង្វង់ · សកម្មភាពសិស្ស · ជំហានទី១",
     "duration": "១២០នាទី",
     "date": "2027-01-05",
@@ -19747,17 +21993,24 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៣",
+    "cover_les_val": "រង្វង់ និងបន្ទាត់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.9,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_58",
-    "num": 58,
+    "num": 259,
     "ch_lesson_num": 6,
-    "chapter": "មេរៀនទី ១៣ ៖ រង្វង់និងបន្ទាត់",
+    "chapter": "មេរៀនទី ១៣ ៖ រង្វង់ និងបន្ទាត់",
     "chapter_code": "g9_l13",
     "grade": "ថ្នាក់ទី ៩",
     "class_name": "៩A",
-    "lesson_title": "រង្វង់និងបន្ទាត់",
+    "lesson_title": "រង្វង់ និងបន្ទាត់",
     "topic": "5. ទីតាំងរង្វង់ · សកម្មភាពសិស្ស · ជំហានទី១",
     "duration": "១២០នាទី",
     "date": "2027-01-06",
@@ -19841,17 +22094,24 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 8,
+    "cover_les_lbl": "មេរៀនទី១៣",
+    "cover_les_val": "រង្វង់ និងបន្ទាត់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.9,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_59",
-    "num": 59,
+    "num": 260,
     "ch_lesson_num": 7,
-    "chapter": "មេរៀនទី ១៣ ៖ រង្វង់និងបន្ទាត់",
+    "chapter": "មេរៀនទី ១៣ ៖ រង្វង់ និងបន្ទាត់",
     "chapter_code": "g9_l13",
     "grade": "ថ្នាក់ទី ៩",
     "class_name": "៩A",
-    "lesson_title": "រង្វង់និងបន្ទាត់",
+    "lesson_title": "រង្វង់ និងបន្ទាត់",
     "topic": "6. បន្ទាត់ប៉ះរួម · សកម្មភាពសិស្ស · ជំហានទី១",
     "duration": "១២០នាទី",
     "date": "2027-01-07",
@@ -19936,11 +22196,18 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 8,
+    "cover_les_lbl": "មេរៀនទី១៣",
+    "cover_les_val": "រង្វង់ និងបន្ទាត់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 238.9,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_60",
-    "num": 60,
+    "num": 261,
     "ch_lesson_num": 1,
     "chapter": "មេរៀនទី ១៤ ៖ លក្ខណៈមុំនៃរង្វង់",
     "chapter_code": "g9_l14",
@@ -20028,11 +22295,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៤",
+    "cover_les_val": "លក្ខណៈមុំនៃរង្វង់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.7,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g9_61",
-    "num": 61,
+    "num": 262,
     "ch_lesson_num": 2,
     "chapter": "មេរៀនទី ១៤ ៖ លក្ខណៈមុំនៃរង្វង់",
     "chapter_code": "g9_l14",
@@ -20119,11 +22393,18 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 4,
+    "cover_les_lbl": "មេរៀនទី១៤",
+    "cover_les_val": "លក្ខណៈមុំនៃរង្វង់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.7,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_62",
-    "num": 62,
+    "num": 263,
     "ch_lesson_num": 3,
     "chapter": "មេរៀនទី ១៤ ៖ លក្ខណៈមុំនៃរង្វង់",
     "chapter_code": "g9_l14",
@@ -20211,11 +22492,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៤",
+    "cover_les_val": "លក្ខណៈមុំនៃរង្វង់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.7,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_63",
-    "num": 63,
+    "num": 264,
     "ch_lesson_num": 4,
     "chapter": "មេរៀនទី ១៤ ៖ លក្ខណៈមុំនៃរង្វង់",
     "chapter_code": "g9_l14",
@@ -20305,11 +22593,18 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី១៤",
+    "cover_les_val": "លក្ខណៈមុំនៃរង្វង់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.7,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_64",
-    "num": 64,
+    "num": 265,
     "ch_lesson_num": 5,
     "chapter": "មេរៀនទី ១៤ ៖ លក្ខណៈមុំនៃរង្វង់",
     "chapter_code": "g9_l14",
@@ -20400,11 +22695,18 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 8,
+    "cover_les_lbl": "មេរៀនទី១៤",
+    "cover_les_val": "លក្ខណៈមុំនៃរង្វង់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.7,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_65",
-    "num": 65,
+    "num": 266,
     "ch_lesson_num": 6,
     "chapter": "មេរៀនទី ១៤ ៖ លក្ខណៈមុំនៃរង្វង់",
     "chapter_code": "g9_l14",
@@ -20494,11 +22796,18 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី១៤",
+    "cover_les_val": "លក្ខណៈមុំនៃរង្វង់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.7,
+    "les_y0": 100.8
   },
   {
     "id": "plan_g9_66",
-    "num": 66,
+    "num": 267,
     "ch_lesson_num": 7,
     "chapter": "មេរៀនទី ១៤ ៖ លក្ខណៈមុំនៃរង្វង់",
     "chapter_code": "g9_l14",
@@ -20587,11 +22896,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៤",
+    "cover_les_val": "លក្ខណៈមុំនៃរង្វង់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.7,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_67",
-    "num": 67,
+    "num": 268,
     "ch_lesson_num": 8,
     "chapter": "មេរៀនទី ១៤ ៖ លក្ខណៈមុំនៃរង្វង់",
     "chapter_code": "g9_l14",
@@ -20682,11 +22998,18 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 8,
+    "cover_les_lbl": "មេរៀនទី១៤",
+    "cover_les_val": "លក្ខណៈមុំនៃរង្វង់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.7,
+    "les_y0": 101.8
   },
   {
     "id": "plan_g9_68",
-    "num": 68,
+    "num": 269,
     "ch_lesson_num": 9,
     "chapter": "មេរៀនទី ១៤ ៖ លក្ខណៈមុំនៃរង្វង់",
     "chapter_code": "g9_l14",
@@ -20776,11 +23099,18 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៤",
+    "cover_les_val": "លក្ខណៈមុំនៃរង្វង់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.7,
+    "les_y0": 99.5
   },
   {
     "id": "plan_g9_69",
-    "num": 69,
+    "num": 270,
     "ch_lesson_num": 10,
     "chapter": "មេរៀនទី ១៤ ៖ លក្ខណៈមុំនៃរង្វង់",
     "chapter_code": "g9_l14",
@@ -20870,11 +23200,18 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី១៤",
+    "cover_les_val": "លក្ខណៈមុំនៃរង្វង់",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 240.7,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_70",
-    "num": 70,
+    "num": 271,
     "ch_lesson_num": 1,
     "chapter": "មេរៀនទី ១៥ ៖ ទ្រឹស្ដីបទតាលែស",
     "chapter_code": "g9_l15",
@@ -20959,11 +23296,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី១៥",
+    "cover_les_val": "ទ្រឹស្ដីបទតាលែស",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 242.5,
+    "les_y0": 92.7
   },
   {
     "id": "plan_g9_71",
-    "num": 71,
+    "num": 272,
     "ch_lesson_num": 2,
     "chapter": "មេរៀនទី ១៥ ៖ ទ្រឹស្ដីបទតាលែស",
     "chapter_code": "g9_l15",
@@ -21048,11 +23392,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី១៥",
+    "cover_les_val": "ទ្រឹស្ដីបទតាលែស",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 242.5,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_72",
-    "num": 72,
+    "num": 273,
     "ch_lesson_num": 3,
     "chapter": "មេរៀនទី ១៥ ៖ ទ្រឹស្ដីបទតាលែស",
     "chapter_code": "g9_l15",
@@ -21140,11 +23491,18 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៥",
+    "cover_les_val": "ទ្រឹស្ដីបទតាលែស",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 242.5,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_73",
-    "num": 73,
+    "num": 274,
     "ch_lesson_num": 4,
     "chapter": "មេរៀនទី ១៥ ៖ ទ្រឹស្ដីបទតាលែស",
     "chapter_code": "g9_l15",
@@ -21230,11 +23588,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី១៥",
+    "cover_les_val": "ទ្រឹស្ដីបទតាលែស",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 242.5,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_74",
-    "num": 74,
+    "num": 275,
     "ch_lesson_num": 1,
     "chapter": "មេរៀនទី ១៦ ៖ ត្រីកោណដូចគ្នា",
     "chapter_code": "g9_l16",
@@ -21318,11 +23683,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៦",
+    "cover_les_val": "ត្រីកោណដូចគ្នា",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 242.7,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_75",
-    "num": 75,
+    "num": 276,
     "ch_lesson_num": 2,
     "chapter": "មេរៀនទី ១៦ ៖ ត្រីកោណដូចគ្នា",
     "chapter_code": "g9_l16",
@@ -21409,11 +23781,18 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី១៦",
+    "cover_les_val": "ត្រីកោណដូចគ្នា",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 242.7,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_76",
-    "num": 76,
+    "num": 277,
     "ch_lesson_num": 3,
     "chapter": "មេរៀនទី ១៦ ៖ ត្រីកោណដូចគ្នា",
     "chapter_code": "g9_l16",
@@ -21500,11 +23879,18 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 5,
+    "cover_les_lbl": "មេរៀនទី១៦",
+    "cover_les_val": "ត្រីកោណដូចគ្នា",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 242.7,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_77",
-    "num": 77,
+    "num": 278,
     "ch_lesson_num": 4,
     "chapter": "មេរៀនទី ១៦ ៖ ត្រីកោណដូចគ្នា",
     "chapter_code": "g9_l16",
@@ -21592,11 +23978,18 @@ window.NGS_LESSON_PLANS_DATA = [
       1,
       2,
       3
-    ]
+    ],
+    "page_count": 4,
+    "cover_les_lbl": "មេរៀនទី១៦",
+    "cover_les_val": "ត្រីកោណដូចគ្នា",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 242.7,
+    "les_y0": 98.1
   },
   {
     "id": "plan_g9_78",
-    "num": 78,
+    "num": 279,
     "ch_lesson_num": 1,
     "chapter": "មេរៀនទី ១៧ ៖ ពហុកោណ",
     "chapter_code": "g9_l17",
@@ -21685,11 +24078,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៧",
+    "cover_les_val": "ពហុកោណ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 249.0,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_79",
-    "num": 79,
+    "num": 280,
     "ch_lesson_num": 2,
     "chapter": "មេរៀនទី ១៧ ៖ ពហុកោណ",
     "chapter_code": "g9_l17",
@@ -21779,11 +24179,18 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 7,
+    "cover_les_lbl": "មេរៀនទី១៧",
+    "cover_les_val": "ពហុកោណ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 249.0,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_80",
-    "num": 80,
+    "num": 281,
     "ch_lesson_num": 3,
     "chapter": "មេរៀនទី ១៧ ៖ ពហុកោណ",
     "chapter_code": "g9_l17",
@@ -21873,11 +24280,18 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 8,
+    "cover_les_lbl": "មេរៀនទី១៧",
+    "cover_les_val": "ពហុកោណ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 249.0,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_81",
-    "num": 81,
+    "num": 282,
     "ch_lesson_num": 4,
     "chapter": "មេរៀនទី ១៧ ៖ ពហុកោណ",
     "chapter_code": "g9_l17",
@@ -21966,11 +24380,18 @@ window.NGS_LESSON_PLANS_DATA = [
       2,
       3,
       4
-    ]
+    ],
+    "page_count": 6,
+    "cover_les_lbl": "មេរៀនទី១៧",
+    "cover_les_val": "ពហុកោណ",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 249.0,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_82",
-    "num": 82,
+    "num": 283,
     "ch_lesson_num": 1,
     "chapter": "មេរៀនទី ១៨ ៖ សូលីត",
     "chapter_code": "g9_l18",
@@ -22063,11 +24484,18 @@ window.NGS_LESSON_PLANS_DATA = [
       6,
       7,
       8
-    ]
+    ],
+    "page_count": 12,
+    "cover_les_lbl": "មេរៀនទី១៨",
+    "cover_les_val": "សូលីត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 243.8,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_83",
-    "num": 83,
+    "num": 284,
     "ch_lesson_num": 2,
     "chapter": "មេរៀនទី ១៨ ៖ សូលីត",
     "chapter_code": "g9_l18",
@@ -22157,11 +24585,18 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 8,
+    "cover_les_lbl": "មេរៀនទី១៨",
+    "cover_les_val": "សូលីត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 243.8,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_84",
-    "num": 84,
+    "num": 285,
     "ch_lesson_num": 3,
     "chapter": "មេរៀនទី ១៨ ៖ សូលីត",
     "chapter_code": "g9_l18",
@@ -22251,11 +24686,18 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "page_count": 9,
+    "cover_les_lbl": "មេរៀនទី១៨",
+    "cover_les_val": "សូលីត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 243.8,
+    "les_y0": 99.9
   },
   {
     "id": "plan_g9_85",
-    "num": 85,
+    "num": 286,
     "ch_lesson_num": 4,
     "chapter": "មេរៀនទី ១៨ ៖ សូលីត",
     "chapter_code": "g9_l18",
@@ -22345,6 +24787,13 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "page_count": 8,
+    "cover_les_lbl": "មេរៀនទី១៨",
+    "cover_les_val": "សូលីត",
+    "les_lbl_x": 130.9,
+    "les_colon_x": 227.0,
+    "les_x": 243.8,
+    "les_y0": 99.9
   }
 ];

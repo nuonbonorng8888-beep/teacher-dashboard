@@ -58,7 +58,7 @@ def stamp_rects(plan, n_pages, sizes):
     out = []
     pid = plan.get("id", "")
     compact = g12 and (plan.get("header_type") == "compact"
-                       or re.match(r"^plan_g12_2_(4|5|6|7|8|9|10|11|12|13)$", pid)
+                       or re.match(r"^plan_g12_2_", pid)
                        or re.match(r"^plan_g12_4_", pid))
     for i in range(n_pages):
         W, H = sizes[i]
@@ -96,6 +96,25 @@ def stamp_rects(plan, n_pages, sizes):
             x = num(plan.get("teacher_x"), 215 if g11 else 238)
             y0 = num(plan.get("teacher_y0"), 161.1 if g8 else (217 if g11 else 170.1))
             out.append((ci, "cover-teacher", pymupdf.Rect(x, y0, x + 320, y0 + 20)))
+        if plan.get("cover_ch_lbl") and isinstance(plan.get("ch_y0"), (int, float)):
+            lx = num(plan.get("ch_lbl_x"), 130.9) - 1.5
+            cx = num(plan.get("ch_colon_x"), 226.0)
+            y0 = plan["ch_y0"]
+            out.append((ci, "cover-ch-lbl", pymupdf.Rect(lx, y0, max(lx + 40, cx - 0.8), y0 + 20)))
+        if plan.get("cover_ch_val") and isinstance(plan.get("ch_y0"), (int, float)):
+            vx = num(plan.get("ch_x"), 238.0) - 1.5
+            y0 = plan["ch_y0"]
+            out.append((ci, "cover-ch-val", pymupdf.Rect(vx, y0, vx + 320, y0 + 20)))
+        if plan.get("cover_les_lbl") and isinstance(plan.get("les_y0"), (int, float)):
+            lx = num(plan.get("les_lbl_x"), 130.9) - 1.5
+            cx = num(plan.get("les_colon_x"), 226.0)
+            y0 = plan["les_y0"]
+            end_x = (cx + 9.0) if not plan.get("cover_les_val") else max(lx + 40, cx - 0.8)
+            out.append((ci, "cover-les-lbl", pymupdf.Rect(lx, y0, end_x, y0 + 20)))
+        if plan.get("cover_les_val") and isinstance(plan.get("les_y0"), (int, float)):
+            vx = num(plan.get("les_x"), 238.0) - 1.5
+            y0 = plan["les_y0"]
+            out.append((ci, "cover-les-val", pymupdf.Rect(vx, y0, vx + 320, y0 + 20)))
 
     if plan.get("sig_page_index") is None and "sig_page_index" in plan or plan.get("has_signatures") is False:
         return out

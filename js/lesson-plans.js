@@ -849,7 +849,7 @@
         if (shouldStampHeader) {
           const isCompactG12 = isGrade12 && (
             plan.header_type === 'compact' ||
-            /^plan_g12_2_(4|5|6|7|8|9|10|11|12|13)$/.test(plan.id) ||
+            /^plan_g12_2_/.test(plan.id) ||
             /^plan_g12_4_/.test(plan.id)
           );
 
@@ -905,6 +905,9 @@
             }
             // Anti-Overlap Protection: Do not draw header separator line if page already begins with a table border!
             if (!hasHighTable) {
+              if (pIdx === 0 && typeof woFix.old_rule_y === 'number') {
+                p.drawRectangle({ x: 45.0, y: pageH - woFix.old_rule_y - 0.55, width: pageW - 90.0, height: 1.1, color: PDFLib.rgb(1, 1, 1) });
+              }
               p.drawLine({
                 start: { x: 65.0, y: pageH - 52.0 },
                 end: { x: pageW - 65.0, y: pageH - 52.0 },
@@ -1035,6 +1038,39 @@
           // Whiteout old dots after the colon (x >= 238.0)
           const teacherBox = whiteout(coverPage, coverIdx, 'cover-teacher', teacher_x, teacher_y_bottom, 320.0, teacher_h);
           drawTextInBox(coverPage, teacherImg, teacherBox);
+        }
+
+        // D. Chapter & Lesson Labels/Titles (Verified against official MoEYS textbooks)
+        const COVER_LBL_FONT = '30px "Khmer OS Muol Light", "Khmer OS Muol", "Khmer OS Siemreap", sans-serif';
+        const stampCoverField = async (zone, text, fontStr, x, yTop, w) => {
+          const yBot = pageH - yTop - 20.0;
+          const img = await makeTextImg(text, fontStr, '#000000', coverImgH);
+          const box = whiteout(coverPage, coverIdx, zone, x, yBot, w, 20.0);
+          drawTextInBox(coverPage, img, box);
+          return box;
+        };
+        if (plan.cover_ch_lbl && typeof plan.ch_y0 === 'number') {
+          const lx = (typeof plan.ch_lbl_x === 'number' ? plan.ch_lbl_x : 130.9) - 1.5;
+          const cx = typeof plan.ch_colon_x === 'number' ? plan.ch_colon_x : 226.0;
+          await stampCoverField('cover-ch-lbl', plan.cover_ch_lbl, COVER_LBL_FONT, lx, plan.ch_y0, Math.max(40, cx - lx - 0.8));
+        }
+        if (plan.cover_ch_val && typeof plan.ch_y0 === 'number') {
+          const vx = (typeof plan.ch_x === 'number' ? plan.ch_x : 238.0) - 1.5;
+          await stampCoverField('cover-ch-val', plan.cover_ch_val, COVER_FONT, vx, plan.ch_y0, 320.0);
+        }
+        if (plan.cover_les_lbl && typeof plan.les_y0 === 'number') {
+          const lx = (typeof plan.les_lbl_x === 'number' ? plan.les_lbl_x : 130.9) - 1.5;
+          const cx = typeof plan.les_colon_x === 'number' ? plan.les_colon_x : 226.0;
+          const w = !plan.cover_les_val ? (cx + 9.0 - lx) : Math.max(40, cx - lx - 0.8);
+          const lBox = await stampCoverField('cover-les-lbl', plan.cover_les_lbl, COVER_LBL_FONT, lx, plan.les_y0, w);
+          if (!plan.cover_les_val) {
+            const colonImg = await makeTextImg(':', COVER_FONT, '#000000', coverImgH);
+            drawTextInBox(coverPage, colonImg, { ...lBox, x: cx - 2.0, width: 12.0 });
+          }
+        }
+        if (plan.cover_les_val && typeof plan.les_y0 === 'number') {
+          const vx = (typeof plan.les_x === 'number' ? plan.les_x : 238.0) - 1.5;
+          await stampCoverField('cover-les-val', plan.cover_les_val, COVER_FONT, vx, plan.les_y0, 320.0);
         }
       }
 
@@ -1199,7 +1235,7 @@
         });
 
         // Clean up spillover text on secondary pages if present
-        if ((plan.id === 'plan_g12_3_1' || plan.id === 'plan_g12_3_3') && pages[2]) {
+        if ((plan.id === 'plan_g12_3_6' || plan.id === 'plan_g12_3_8') && pages[2]) {
           const p2 = pages[2];
           p2.drawRectangle({
             x: 28.0,

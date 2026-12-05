@@ -25,11 +25,14 @@ SIG_OVERRIDES = {k: v for k, v in json.loads(
     (ROOT / "scripts" / "signature_overrides.json").read_text(encoding="utf-8")).items() if not k.startswith("_")}
 # Signature is NOT auto-calibrated: several signature pages are scanned images (no text layer),
 # so its geometry must be reviewed visually (see audit report).
-WO_ZONES = {"header", "footer-wo", "cover-class", "cover-date", "cover-teacher"}
+WO_ZONES = {"header", "footer-wo", "cover-class", "cover-date", "cover-teacher",
+            "cover-ch-lbl", "cover-ch-val", "cover-les-lbl", "cover-les-val"}
 # Which edges a zone may move when it must avoid real content
 SHRINK_DIRS = {"header": ("bottom",), "footer-wo": ("top",),
                "cover-class": ("top", "bottom", "right"), "cover-date": ("top", "bottom", "right"),
-               "cover-teacher": ("top", "bottom", "right")}
+               "cover-teacher": ("top", "bottom", "right"),
+               "cover-ch-lbl": ("top", "bottom", "right"), "cover-ch-val": ("top", "bottom", "right"),
+               "cover-les-lbl": ("top", "bottom", "right"), "cover-les-val": ("top", "bottom", "right")}
 PAD = 0.6
 MAX_GROW = 8.0
 
@@ -87,12 +90,14 @@ def frac_inside(e, R):
     return i.get_area() / max(e.get_area(), 1e-6)
 
 
-def shrink_away(R, e, dirs=("top", "bottom", "left", "right")):
+def shrink_away(R, e, dirs=("top", "bottom", "left", "right"), zone=""):
     """Smallest-loss shrink of R (only along allowed edges) so it does not overlap e."""
     allc = {"top": pymupdf.Rect(R.x0, e.y1 + PAD, R.x1, R.y1),
             "bottom": pymupdf.Rect(R.x0, R.y0, R.x1, e.y0 - PAD),
             "left": pymupdf.Rect(e.x1 + PAD, R.y0, R.x1, R.y1),
             "right": pymupdf.Rect(R.x0, R.y0, e.x0 - PAD, R.y1)}
+    if zone.startswith("cover") and "right" in dirs and e.x0 > R.x0 + 100 and e.y0 < R.y1 - 3.0 and allc["right"].width > 20:
+        return allc["right"]
     cands = [allc[d] for d in dirs if allc[d].width > 1 and allc[d].height > 1]
     if not cands:
         return pymupdf.Rect(R.x0, R.y0, R.x0, R.y0)
@@ -136,7 +141,7 @@ def fit(R0, els, zone, page_w, drop_old_line=False):
         moved = False
         for e in keep:
             if touches(e, R):
-                R = shrink_away(R, e, SHRINK_DIRS.get(zone, ("top", "bottom", "left", "right"))); moved = True
+                R = shrink_away(R, e, SHRINK_DIRS.get(zone, ("top", "bottom", "left", "right")), zone); moved = True
         if not moved:
             break
     if zone == "header":
@@ -171,6 +176,10 @@ def calibrate(plan):
         # elsewhere the old separator line is the page's only line, so keep it.
         new_line_drawn = pi == 0 and 0 not in (plan.get("high_table_pages") or [])
         R = fit(R0, cache[pi], zone, sizes[pi][0], drop_old_line=new_line_drawn)
+        if zone == "header" and new_line_drawn and n == 0:
+            rem_rules = [e for kind, e in cache[pi] if kind == "line" and 58 < e.y0 < 67 and e.width > 0.5 * sizes[pi][0] and e.y0 > R.y1 - 0.2]
+            if rem_rules:
+                fixes["old_rule_y"] = round(min(e.y0 for e in rem_rules), 2)
         if all(abs(a - b) < 0.05 for a, b in zip(R, R0)):
             continue
         H = sizes[pi][1]
