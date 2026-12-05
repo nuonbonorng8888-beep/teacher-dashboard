@@ -668,35 +668,58 @@
       await this.makeRoomForHeader(doc, plan, hdr);
     }
 
-    // Grade 8/9 pages whose content starts too high for the header (tables near the page top): shrink the whole
-    // finished page by ~2% (scale per page in js/lesson-plans-whiteout.js -> header_scale) and draw the full-size
-    // header in the gap. Done last, so every stamp (cover, signature, footer) moves together with the content.
+    // Grades 8 and 9 (lesson plans exported from Word, no old header/footer): every page is scaled by the same
+    // fixed factor so the content always leaves a clear band at the top (header) and at the bottom (footer rule +
+    // teacher / page number / phone). Nothing inside the tables is touched - the finished page (with all stamps)
+    // is simply reduced as one picture, then the header and footer are drawn on the free bands.
+    //   page content area  [y=36 .. H]  ->  [y=54 .. H-30]   (top-down points, same factor horizontally)
     async makeRoomForHeader(doc, plan, hdr) {
-      const fx = (typeof window !== 'undefined' && window.NGS_WHITEOUT_FIX && window.NGS_WHITEOUT_FIX[plan.id]) || {};
-      const scales = fx.header_scale;
-      if (!scales || !hdr) return;
-      const idxs = Object.keys(scales).map(Number).sort((a, b) => a - b);
-      for (const i of idxs) {
+      const gradeKey9 = /_g(8|9)_/.test(plan.id || '');
+      if (!gradeKey9 || !hdr) return;
+      const K = 0.94;                         // fixed scale for Grades 8 and 9
+      const teacherFullName = this.getTeacherFullTitle(plan.teacher);
+      const teacherPhone = this.getTeacherPhone(plan.teacher);
+      const n = doc.getPageCount();
+      for (let i = 0; i < n; i++) {
         const old = doc.getPages()[i];
-        if (!old) continue;
         const { width: W, height: H } = old.getSize();
-        const k = scales[String(i)];
         const [emb] = await doc.embedPages([old]);
         const np = doc.insertPage(i, [W, H]);
-        np.drawPage(emb, { x: W * (1 - k) / 2, y: 0, xScale: k, yScale: k });
+        const dy = H - 54.0 - K * (H - 36.0);
+        np.drawPage(emb, { x: W * (1 - K) / 2, y: dy, xScale: K, yScale: K });
         doc.removePage(i + 1);
+
+        // header: logo + school name + rule (same as Grade 12)
         if (hdr.logoImg) {
           np.drawImage(hdr.logoImg, { x: 65.0, y: H - 36.0, width: 20.0, height: 20.0 });
         }
         if (hdr.headerTextImg) {
           np.drawImage(hdr.headerTextImg, { x: hdr.logoImg ? 92.0 : 65.0, y: H - 33.0, width: 15.0 * hdr.headerTextAspect, height: 15.0 });
         }
-        np.drawLine({
-          start: { x: 65.0, y: H - 43.5 },
-          end: { x: W - 65.0, y: H - 43.5 },
-          thickness: 0.6,
-          color: PDFLib.rgb(0, 0, 0),
-        });
+        np.drawLine({ start: { x: 65.0, y: H - 43.5 }, end: { x: W - 65.0, y: H - 43.5 }, thickness: 0.6, color: PDFLib.rgb(0, 0, 0) });
+
+        // footer: rule + teacher / page number / phone
+        np.drawLine({ start: { x: 65.0, y: 30.0 }, end: { x: W - 65.0, y: 30.0 }, thickness: 0.6, color: PDFLib.rgb(0, 0, 0) });
+        try {
+          const fCanvas = document.createElement('canvas');
+          fCanvas.width = 1446;
+          fCanvas.height = 48;
+          const fctx = fCanvas.getContext('2d');
+          fctx.clearRect(0, 0, fCanvas.width, fCanvas.height);
+          fctx.fillStyle = '#000000';
+          fctx.font = '24px "Khmer OS Siemreap", "Khmer OS", "Noto Sans Khmer", "Kantumruy Pro", sans-serif';
+          fctx.textBaseline = 'middle';
+          fctx.textAlign = 'left';
+          fctx.fillText(`បង្រៀនដោយ៖ ${teacherFullName}`, 15, 24);
+          fctx.textAlign = 'center';
+          fctx.fillText(`- ${toKhmerNum(i + 1)} -`, 723, 24);
+          fctx.textAlign = 'right';
+          fctx.fillText(`លេខទូរស័ព្ទ៖ ${teacherPhone}`, 1431, 24);
+          const footerImg = await doc.embedPng(b64ToUint8(fCanvas.toDataURL('image/png')));
+          np.drawImage(footerImg, { x: 65.0, y: 12.0, width: 482.0, height: 15.0 });
+        } catch (fErr) {
+          console.warn('Error stamping footer:', fErr);
+        }
       }
     }
 
@@ -831,7 +854,7 @@
         // Grades 8 and 9: same header as Grade 12 (logo + school name + rule). These PDFs have no old header,
         // so nothing is whited out - it is just drawn at the page top. Pages whose content starts too high are
         // listed in header_scale: they are shrunk slightly and get their header in makeRoomForHeader().
-        if (isGrade8 && !(woFix.header_scale && woFix.header_scale[String(pIdx)])) {
+        if (false) {   // Grades 8/9: header is drawn after the uniform scaling (makeRoomForHeader)
           if (logoImg) {
             p.drawImage(logoImg, { x: 65.0, y: pageH - 36.0, width: 20.0, height: 20.0 });
           }
@@ -918,7 +941,8 @@
           }
         }
 
-        // --- B. RUNNING FOOTER ---
+        // --- B. RUNNING FOOTER ---   (Grades 8/9: drawn after the uniform scaling, see makeRoomForHeader)
+        if (isGrade8) continue;
         const hasBottomOverflow = (plan.bottom_overflow_pages && plan.bottom_overflow_pages.includes(pIdx)) ||
                                   (plan.id === 'plan_g12_2_4' && pIdx === 1) || 
                                   (plan.id === 'plan_g12_10_7' && pIdx === 3) || 
@@ -1001,8 +1025,40 @@
         const COVER_FONT = '30px "Khmer OS Siemreap", "Noto Sans Khmer", sans-serif';
         const coverImgH = coverFontPt * 64 / 30;
 
+        // Grades 8/9: the whole info block is rebuilt on one clean grid (labels | colons | values line up).
+        const grid = isGrade8 ? woFix.cover_grid : null;
+        const useGrid = !!(grid && Array.isArray(grid.rows) && grid.rows.length === 5);
+        if (useGrid) {
+          const lessonNo = ((/_l(\d+)/.exec(plan.chapter_code || '') || [])[1]) || '';
+          const durText = (plan.duration || '').replace(/\s*នាទី\s*$/, ' នាទី');
+          const specs = [
+            ['ថ្នាក់ទី', plan.class_name || ''],
+            [plan.cover_les_lbl || ('មេរៀនទី' + toKhmerNum(lessonNo)), plan.cover_les_val || plan.lesson_title || ''],
+            ['រយៈពេល', durText],
+            ['កាលបរិច្ឆេទ', plan.date_khmer || ''],
+            ['បង្រៀនដោយ', teacherFullName],
+          ];
+          const lblFont = '30px "Khmer OS Muol Light", "Khmer OS Muol", "Khmer OS Siemreap", sans-serif';
+          for (let r = 0; r < 5; r++) {
+            const [y0, y1] = grid.rows[r];
+            const rowH = y1 - y0;
+            const rowY = pageH - y1;
+            const [lblText, valText] = specs[r];
+            const labImg = await makeTextImg(lblText, lblFont, '#000000', (grid.label_pt || 10) * 64 / 30);
+            const colImg = await makeTextImg(':', COVER_FONT, '#000000', coverImgH);
+            const valImg = valText ? await makeTextImg(valText, COVER_FONT, '#000000', coverImgH) : null;
+            const right = Math.max(grid.right, grid.vx + (valImg ? valImg.width : 0) + 4.0);
+            coverPage.drawRectangle({ x: grid.lx - 1.5, y: rowY - 0.5, width: right - grid.lx + 1.5, height: rowH + 1.0, color: PDFLib.rgb(1, 1, 1) });
+            drawTextInBox(coverPage, labImg, { x: grid.lx, y: rowY, width: grid.cx - grid.lx - 3.0, height: rowH });
+            drawTextInBox(coverPage, colImg, { x: grid.cx - 2.5, y: rowY, width: 12.0, height: rowH });
+            if (valImg) {
+              drawTextInBox(coverPage, valImg, { x: grid.vx - 2.5, y: rowY, width: right - grid.vx, height: rowH });
+            }
+          }
+        }
+
         // A. Class Name (Natural aspect ratio, zero font squishing)
-        if (plan.class_name) {
+        if (plan.class_name && !useGrid) {
           const class_h = 20.0;
           const classImg = await makeTextImg(plan.class_name, COVER_FONT, '#000000', coverImgH);
           const class_x = (typeof plan.class_x === 'number') ? plan.class_x : (isGrade11 ? 215.0 : 238.0);
@@ -1015,7 +1071,7 @@
         }
 
         // B. Date (Natural aspect ratio, zero font squishing)
-        if (plan.date_khmer) {
+        if (plan.date_khmer && !useGrid) {
           const date_h = 20.0;
           const dateImg = await makeTextImg(plan.date_khmer, COVER_FONT, '#000000', coverImgH);
           const date_x = (typeof plan.date_x === 'number') ? plan.date_x : (isGrade11 ? 215.0 : 238.0);
@@ -1028,7 +1084,7 @@
         }
 
         // C. Teacher Name (Natural aspect ratio, zero font squishing)
-        if (plan.teacher) {
+        if (plan.teacher && !useGrid) {
           const teacher_h = 20.0;
           const teacherImg = await makeTextImg(teacherFullName, COVER_FONT, '#000000', coverImgH);
           const teacher_x = (typeof plan.teacher_x === 'number') ? plan.teacher_x : (isGrade11 ? 215.0 : 238.0);
@@ -1049,16 +1105,16 @@
           drawTextInBox(coverPage, img, box);
           return box;
         };
-        if (plan.cover_ch_lbl && typeof plan.ch_y0 === 'number') {
+        if (!useGrid && plan.cover_ch_lbl && typeof plan.ch_y0 === 'number') {
           const lx = (typeof plan.ch_lbl_x === 'number' ? plan.ch_lbl_x : 130.9) - 1.5;
           const cx = typeof plan.ch_colon_x === 'number' ? plan.ch_colon_x : 226.0;
           await stampCoverField('cover-ch-lbl', plan.cover_ch_lbl, (plan.cover_lbl_plain ? COVER_FONT : COVER_LBL_FONT), lx, plan.ch_y0, Math.max(40, cx - lx - 0.8));
         }
-        if (plan.cover_ch_val && typeof plan.ch_y0 === 'number') {
+        if (!useGrid && plan.cover_ch_val && typeof plan.ch_y0 === 'number') {
           const vx = (typeof plan.ch_x === 'number' ? plan.ch_x : 238.0) - 1.5;
           await stampCoverField('cover-ch-val', plan.cover_ch_val, COVER_FONT, vx, plan.ch_y0, 320.0);
         }
-        if (plan.cover_les_lbl && typeof plan.les_y0 === 'number') {
+        if (!useGrid && plan.cover_les_lbl && typeof plan.les_y0 === 'number') {
           const lx = (typeof plan.les_lbl_x === 'number' ? plan.les_lbl_x : 130.9) - 1.5;
           const cx = typeof plan.les_colon_x === 'number' ? plan.les_colon_x : 226.0;
           const w = !plan.cover_les_val ? (cx + 9.0 - lx) : Math.max(40, cx - lx - 0.8);
@@ -1068,7 +1124,7 @@
             drawTextInBox(coverPage, colonImg, { ...lBox, x: cx - 2.0, width: 12.0 });
           }
         }
-        if (plan.cover_les_val && typeof plan.les_y0 === 'number') {
+        if (!useGrid && plan.cover_les_val && typeof plan.les_y0 === 'number') {
           const vx = (typeof plan.les_x === 'number' ? plan.les_x : 238.0) - 1.5;
           await stampCoverField('cover-les-val', plan.cover_les_val, COVER_FONT, vx, plan.les_y0, 320.0);
         }
