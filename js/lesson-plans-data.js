@@ -11175,7 +11175,11 @@ window.NGS_LESSON_PLANS_DATA = [
     "ch_lbl_x": 106.9,
     "ch_colon_x": 212.7,
     "ch_x": 220.9,
-    "ch_y0": 108.3
+    "ch_y0": 108.3,
+    "cover_les_lbl": "•    បង្រៀនដោយ",
+    "les_lbl_x": 88.9,
+    "les_colon_x": 212.7,
+    "les_y0": 163.1
   },
   {
     "id": "plan_g12_4_5",
