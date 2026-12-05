@@ -592,7 +592,11 @@ window.NGS_LESSON_PLANS_DATA = [
     "les_lbl_x": 112.7,
     "les_colon_x": 226.6,
     "les_x": 243.4,
-    "les_y0": 98.3
+    "les_y0": 98.3,
+    "cover_ch_lbl": "បង្រៀនដោយ",
+    "ch_lbl_x": 112.7,
+    "ch_colon_x": 227.0,
+    "ch_y0": 161.3
   },
   {
     "id": "plan_g8_l2_2",
@@ -669,7 +673,11 @@ window.NGS_LESSON_PLANS_DATA = [
     "les_lbl_x": 112.7,
     "les_colon_x": 226.6,
     "les_x": 243.3,
-    "les_y0": 98.3
+    "les_y0": 98.3,
+    "cover_ch_lbl": "បង្រៀនដោយ",
+    "ch_lbl_x": 112.7,
+    "ch_colon_x": 227.0,
+    "ch_y0": 161.3
   },
   {
     "id": "plan_g8_l2_3",
@@ -747,7 +755,11 @@ window.NGS_LESSON_PLANS_DATA = [
     "les_lbl_x": 112.7,
     "les_colon_x": 226.6,
     "les_x": 243.4,
-    "les_y0": 98.3
+    "les_y0": 98.3,
+    "cover_ch_lbl": "បង្រៀនដោយ",
+    "ch_lbl_x": 112.7,
+    "ch_colon_x": 227.0,
+    "ch_y0": 161.3
   },
   {
     "id": "plan_g8_l2_4",
@@ -823,7 +835,11 @@ window.NGS_LESSON_PLANS_DATA = [
     "les_lbl_x": 70.9,
     "les_colon_x": 184.8,
     "les_x": 201.6,
-    "les_y0": 85.6
+    "les_y0": 85.6,
+    "cover_ch_lbl": "បង្រៀនដោយ",
+    "ch_lbl_x": 70.9,
+    "ch_colon_x": 185.2,
+    "ch_y0": 148.6
   },
   {
     "id": "plan_g8_l2_5",
@@ -903,7 +919,11 @@ window.NGS_LESSON_PLANS_DATA = [
     "les_lbl_x": 112.7,
     "les_colon_x": 226.6,
     "les_x": 243.4,
-    "les_y0": 98.3
+    "les_y0": 98.3,
+    "cover_ch_lbl": "បង្រៀនដោយ",
+    "ch_lbl_x": 112.7,
+    "ch_colon_x": 226.2,
+    "ch_y0": 161.3
   },
   {
     "id": "plan_g8_l3_1",
