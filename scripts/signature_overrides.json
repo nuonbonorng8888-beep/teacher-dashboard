@@ -120,5 +120,35 @@
     "page": 4,
     "table_bottom": 134.5,
     "y0": 137.0
+  },
+  "plan_g8_l2_1": {
+    "page": 2,
+    "table_bottom": 483.2,
+    "y0": 519.5,
+    "bottom": 616.5
+  },
+  "plan_g8_l2_2": {
+    "page": 2,
+    "table_bottom": 641.0,
+    "y0": 651.0,
+    "bottom": 748.0
+  },
+  "plan_g8_l2_3": {
+    "page": 3,
+    "table_bottom": 303.0,
+    "y0": 313.5,
+    "bottom": 410.5
+  },
+  "plan_g8_l2_4": {
+    "page": 2,
+    "table_bottom": 556.1,
+    "y0": 573.0,
+    "bottom": 670.0
+  },
+  "plan_g8_l2_5": {
+    "page": 3,
+    "table_bottom": 348.3,
+    "y0": 363.5,
+    "bottom": 460.5
   }
 }

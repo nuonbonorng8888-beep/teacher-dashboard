@@ -568,7 +568,7 @@ window.NGS_LESSON_PLANS_DATA = [
     "cover_page_index": 0,
     "box_y0": 140.6,
     "class_y0": 77.6,
-    "sig_page_index": null,
+    "sig_page_index": 2,
     "sig_y0": 510.0,
     "sig_h": 128.2,
     "sig_date": "2026-10-12",
@@ -647,7 +647,7 @@ window.NGS_LESSON_PLANS_DATA = [
     "cover_page_index": 0,
     "box_y0": 140.6,
     "class_y0": 77.6,
-    "sig_page_index": null,
+    "sig_page_index": 2,
     "sig_y0": 625.0,
     "sig_h": 128.2,
     "sig_date": "2026-10-12",
@@ -724,7 +724,7 @@ window.NGS_LESSON_PLANS_DATA = [
     "cover_page_index": 0,
     "box_y0": 140.6,
     "class_y0": 77.6,
-    "sig_page_index": null,
+    "sig_page_index": 3,
     "sig_y0": 320.0,
     "sig_h": 128.2,
     "sig_date": "2026-10-12",
@@ -801,7 +801,7 @@ window.NGS_LESSON_PLANS_DATA = [
     "cover_page_index": 0,
     "box_y0": 127.9,
     "class_y0": 64.9,
-    "sig_page_index": null,
+    "sig_page_index": 2,
     "sig_y0": 570.0,
     "sig_h": 128.2,
     "sig_date": "2026-10-12",
@@ -880,7 +880,7 @@ window.NGS_LESSON_PLANS_DATA = [
     "cover_page_index": 0,
     "box_y0": 140.6,
     "class_y0": 77.6,
-    "sig_page_index": null,
+    "sig_page_index": 3,
     "sig_y0": 360.0,
     "sig_h": 128.2,
     "sig_date": "2026-10-12",
@@ -7653,7 +7653,12 @@ window.NGS_LESSON_PLANS_DATA = [
       6,
       7,
       8
-    ]
+    ],
+    "cover_lbl_plain": true,
+    "cover_ch_lbl": "ជំពូកទី១",
+    "ch_lbl_x": 124.9,
+    "ch_colon_x": 178.9,
+    "ch_y0": 132.1
   },
   {
     "id": "plan_g11_1_2",
@@ -7719,7 +7724,12 @@ window.NGS_LESSON_PLANS_DATA = [
       6,
       7,
       8
-    ]
+    ],
+    "cover_lbl_plain": true,
+    "cover_ch_lbl": "ជំពូកទី១",
+    "ch_lbl_x": 124.9,
+    "ch_colon_x": 178.9,
+    "ch_y0": 132.1
   },
   {
     "id": "plan_g11_1_3",
@@ -7785,7 +7795,12 @@ window.NGS_LESSON_PLANS_DATA = [
       6,
       7,
       8
-    ]
+    ],
+    "cover_lbl_plain": true,
+    "cover_ch_lbl": "ជំពូកទី១",
+    "ch_lbl_x": 124.9,
+    "ch_colon_x": 178.9,
+    "ch_y0": 132.1
   },
   {
     "id": "plan_g11_2_1",
@@ -7847,7 +7862,12 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "cover_lbl_plain": true,
+    "cover_ch_lbl": "ជំពូកទី១",
+    "ch_lbl_x": 124.9,
+    "ch_colon_x": 178.9,
+    "ch_y0": 132.1
   },
   {
     "id": "plan_g11_2_2",
@@ -7909,7 +7929,12 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "cover_lbl_plain": true,
+    "cover_ch_lbl": "ជំពូកទី១",
+    "ch_lbl_x": 124.9,
+    "ch_colon_x": 178.9,
+    "ch_y0": 132.1
   },
   {
     "id": "plan_g11_2_3",
@@ -7971,7 +7996,12 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "cover_lbl_plain": true,
+    "cover_ch_lbl": "ជំពូកទី១",
+    "ch_lbl_x": 124.9,
+    "ch_colon_x": 178.9,
+    "ch_y0": 132.1
   },
   {
     "id": "plan_g11_3_1",
@@ -8032,7 +8062,12 @@ window.NGS_LESSON_PLANS_DATA = [
       3,
       4,
       5
-    ]
+    ],
+    "cover_lbl_plain": true,
+    "cover_ch_lbl": "ជំពូកទី១",
+    "ch_lbl_x": 124.9,
+    "ch_colon_x": 178.9,
+    "ch_y0": 132.1
   },
   {
     "id": "plan_g11_3_2",
@@ -8094,7 +8129,12 @@ window.NGS_LESSON_PLANS_DATA = [
       4,
       5,
       6
-    ]
+    ],
+    "cover_lbl_plain": true,
+    "cover_ch_lbl": "ជំពូកទី១",
+    "ch_lbl_x": 124.9,
+    "ch_colon_x": 178.9,
+    "ch_y0": 132.1
   },
   {
     "id": "plan_g11_3_3",
@@ -8159,7 +8199,12 @@ window.NGS_LESSON_PLANS_DATA = [
     "cover_les_lbl": "មេរៀនទី៣",
     "les_lbl_x": 124.9,
     "les_colon_x": 178.9,
-    "les_y0": 152.5
+    "les_y0": 152.5,
+    "cover_lbl_plain": true,
+    "cover_ch_lbl": "ជំពូកទី១",
+    "ch_lbl_x": 124.9,
+    "ch_colon_x": 178.9,
+    "ch_y0": 132.1
   },
   {
     "id": "plan_g11_3_4",
@@ -8222,7 +8267,12 @@ window.NGS_LESSON_PLANS_DATA = [
       5,
       6,
       7
-    ]
+    ],
+    "cover_lbl_plain": true,
+    "cover_ch_lbl": "ជំពូកទី១",
+    "ch_lbl_x": 124.9,
+    "ch_colon_x": 178.9,
+    "ch_y0": 128.2
   },
   {
     "id": "plan_g12_1_1",

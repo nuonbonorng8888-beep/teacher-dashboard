@@ -1052,7 +1052,7 @@
         if (plan.cover_ch_lbl && typeof plan.ch_y0 === 'number') {
           const lx = (typeof plan.ch_lbl_x === 'number' ? plan.ch_lbl_x : 130.9) - 1.5;
           const cx = typeof plan.ch_colon_x === 'number' ? plan.ch_colon_x : 226.0;
-          await stampCoverField('cover-ch-lbl', plan.cover_ch_lbl, COVER_LBL_FONT, lx, plan.ch_y0, Math.max(40, cx - lx - 0.8));
+          await stampCoverField('cover-ch-lbl', plan.cover_ch_lbl, (plan.cover_lbl_plain ? COVER_FONT : COVER_LBL_FONT), lx, plan.ch_y0, Math.max(40, cx - lx - 0.8));
         }
         if (plan.cover_ch_val && typeof plan.ch_y0 === 'number') {
           const vx = (typeof plan.ch_x === 'number' ? plan.ch_x : 238.0) - 1.5;
@@ -1062,7 +1062,7 @@
           const lx = (typeof plan.les_lbl_x === 'number' ? plan.les_lbl_x : 130.9) - 1.5;
           const cx = typeof plan.les_colon_x === 'number' ? plan.les_colon_x : 226.0;
           const w = !plan.cover_les_val ? (cx + 9.0 - lx) : Math.max(40, cx - lx - 0.8);
-          const lBox = await stampCoverField('cover-les-lbl', plan.cover_les_lbl, COVER_LBL_FONT, lx, plan.les_y0, w);
+          const lBox = await stampCoverField('cover-les-lbl', plan.cover_les_lbl, (plan.cover_lbl_plain ? COVER_FONT : COVER_LBL_FONT), lx, plan.les_y0, w);
           if (!plan.cover_les_val) {
             const colonImg = await makeTextImg(':', COVER_FONT, '#000000', coverImgH);
             drawTextInBox(coverPage, colonImg, { ...lBox, x: cx - 2.0, width: 12.0 });
