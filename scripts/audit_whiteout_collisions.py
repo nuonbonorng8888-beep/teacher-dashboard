@@ -73,18 +73,20 @@ def stamp_rects(plan, n_pages, sizes):
             out += [(i, "header", R(H, 45, H - 57, W - 90, 57)),
                     (i, "header", R(H, 45, H - 61, 85, 4)),
                     (i, "header", R(H, 340, H - 60.5, W - 385, 3.5))]
+        f_scaled = str(i) in (plan.get("_footer_scale") or {})
         overflow = (i in (plan.get("bottom_overflow_pages") or [])) or \
-            (pid, i) in {("plan_g12_2_4", 1), ("plan_g12_10_7", 3), ("plan_g12_10_8", 2)}
+            (not f_scaled and (pid, i) in {("plan_g12_2_4", 1), ("plan_g12_10_7", 3), ("plan_g12_10_8", 2)})
         if latex_g11 and not overflow:
             out.append((i, "footer-wo", R(H, 45, 34, W - 90, 26)))
         elif g11 and not overflow:
             out.append((i, "footer-wo", R(H, 60, 60, 495, 38)))
-        if not overflow:
+        if not overflow and not f_scaled:
             out.append((i, "footer-line", R(H, 65, 29.7, W - 130, 0.6)))
         skip = (plan.get("_footer_skip") or {}).get(str(i), "")
-        for key, x0, x1 in (("L", 65, 260), ("C", 262, 335), ("R", 400, 547)):
-            if key not in skip:
-                out.append((i, "footer-text", R(H, x0, 12, x1 - x0, 15)))
+        if not f_scaled:
+            for key, x0, x1 in (("L", 65, 260), ("C", 262, 335), ("R", 400, 547)):
+                if key not in skip:
+                    out.append((i, "footer-text", R(H, x0, 12, x1 - x0, 15)))
 
     ci = plan.get("cover_page_index") or 0
     if ci < n_pages and not plan.get("no_cover"):
@@ -216,6 +218,8 @@ def audit_plan(plan):
     fx = FIXES.get(plan["id"], {})
     if fx.get("footer_skip"):
         plan = dict(plan, _footer_skip=fx["footer_skip"])
+    if fx.get("footer_scale"):
+        plan = dict(plan, _footer_scale=fx["footer_scale"])
     if fx.get("sig"):
         plan = dict(plan, _sig=fx["sig"])
     elif "sig_top" in fx:

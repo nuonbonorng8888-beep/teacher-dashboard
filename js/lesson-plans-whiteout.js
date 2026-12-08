@@ -5628,12 +5628,6 @@ window.NGS_WHITEOUT_FIX = {
    505.32,
    55.84
   ],
-  "0|cover-class|0": [
-   237.77,
-   744.82,
-   245.33,
-   20.0
-  ],
   "0|cover-date|0": [
    237.89,
    660.82,
@@ -5679,12 +5673,6 @@ window.NGS_WHITEOUT_FIX = {
    786.08,
    505.32,
    55.84
-  ],
-  "0|cover-class|0": [
-   237.77,
-   744.82,
-   245.33,
-   20.0
   ],
   "0|cover-date|0": [
    237.89,
@@ -5732,12 +5720,6 @@ window.NGS_WHITEOUT_FIX = {
    505.32,
    55.84
   ],
-  "0|cover-class|0": [
-   246.0,
-   744.82,
-   240.0,
-   6.5
-  ],
   "0|cover-date|0": [
    237.89,
    660.82,
@@ -5784,12 +5766,6 @@ window.NGS_WHITEOUT_FIX = {
    505.32,
    55.84
   ],
-  "0|cover-class|0": [
-   236.81,
-   744.92,
-   241.19,
-   20.0
-  ],
   "0|cover-date|0": [
    237.89,
    660.92,
@@ -5816,8 +5792,8 @@ window.NGS_WHITEOUT_FIX = {
   ],
   "sig_top": 628.5,
   "sig_bot": 785.9,
-  "footer_skip": {
-   "1": "LC"
+  "footer_scale": {
+   "1": 0.93
   }
  },
  "plan_g12_2_5": {
@@ -6328,9 +6304,9 @@ window.NGS_WHITEOUT_FIX = {
    5.63
   ],
   "0|cover-class|0": [
-   237.77,
+   236.0,
    678.86,
-   211.63,
+   213.4,
    20.94
   ],
   "0|cover-date|0": [
@@ -6440,9 +6416,9 @@ window.NGS_WHITEOUT_FIX = {
    5.63
   ],
   "0|cover-class|0": [
-   237.77,
+   236.0,
    668.9,
-   210.58,
+   212.35,
    21.4
   ],
   "0|cover-date|0": [
@@ -6528,9 +6504,9 @@ window.NGS_WHITEOUT_FIX = {
    5.63
   ],
   "0|cover-class|0": [
-   237.77,
+   236.0,
    677.1,
-   209.43,
+   211.2,
    20.0
   ],
   "0|cover-date|0": [
@@ -6616,9 +6592,9 @@ window.NGS_WHITEOUT_FIX = {
    5.63
   ],
   "0|cover-class|0": [
-   237.77,
+   236.0,
    676.34,
-   210.98,
+   212.75,
    20.76
   ],
   "0|cover-date|0": [
@@ -6704,9 +6680,9 @@ window.NGS_WHITEOUT_FIX = {
    5.63
   ],
   "0|cover-class|0": [
-   237.77,
+   236.0,
    675.98,
-   210.23,
+   212.0,
    21.12
   ],
   "0|cover-date|0": [
@@ -6810,9 +6786,9 @@ window.NGS_WHITEOUT_FIX = {
    5.63
   ],
   "0|cover-class|0": [
-   237.77,
+   236.0,
    678.4,
-   207.93,
+   209.7,
    20.0
   ],
   "0|cover-date|0": [
@@ -6938,9 +6914,9 @@ window.NGS_WHITEOUT_FIX = {
    5.63
   ],
   "0|cover-class|0": [
-   237.77,
+   236.0,
    678.4,
-   209.83,
+   211.6,
    20.0
   ],
   "0|cover-date|0": [
@@ -7027,9 +7003,9 @@ window.NGS_WHITEOUT_FIX = {
    5.63
   ],
   "0|cover-class|0": [
-   237.77,
+   236.0,
    678.4,
-   212.13,
+   213.9,
    20.0
   ],
   "0|cover-date|0": [
@@ -7113,9 +7089,9 @@ window.NGS_WHITEOUT_FIX = {
    5.63
   ],
   "0|cover-class|0": [
-   237.77,
+   236.0,
    679.6,
-   200.98,
+   202.75,
    18.8
   ],
   "0|cover-date|0": [
@@ -7202,10 +7178,10 @@ window.NGS_WHITEOUT_FIX = {
    5.63
   ],
   "0|cover-class|0": [
-   237.77,
-   680.5,
-   210.23,
-   17.9
+   236.0,
+   678.4,
+   212.0,
+   20.0
   ],
   "0|cover-date|0": [
    240.53,
@@ -7273,9 +7249,9 @@ window.NGS_WHITEOUT_FIX = {
    5.63
   ],
   "0|cover-class|0": [
-   237.77,
+   236.0,
    678.4,
-   226.93,
+   228.7,
    20.0
   ],
   "0|cover-date|0": [
@@ -10421,9 +10397,9 @@ window.NGS_WHITEOUT_FIX = {
    5.63
   ],
   "0|cover-class|0": [
-   236.81,
+   236.0,
    713.06,
-   208.44,
+   209.25,
    22.36
   ],
   "0|cover-date|0": [
@@ -10582,9 +10558,9 @@ window.NGS_WHITEOUT_FIX = {
    5.63
   ],
   "0|cover-class|0": [
-   236.81,
+   236.0,
    732.38,
-   211.19,
+   212.0,
    21.24
   ],
   "0|cover-date|0": [
@@ -10743,9 +10719,9 @@ window.NGS_WHITEOUT_FIX = {
    5.63
   ],
   "0|cover-class|0": [
-   236.81,
+   236.0,
    712.02,
-   209.84,
+   210.65,
    23.4
   ],
   "0|cover-date|0": [
@@ -10886,9 +10862,9 @@ window.NGS_WHITEOUT_FIX = {
    5.63
   ],
   "0|cover-class|0": [
-   236.81,
+   236.0,
    712.02,
-   211.19,
+   212.0,
    23.4
   ],
   "0|cover-date|0": [
@@ -11047,9 +11023,9 @@ window.NGS_WHITEOUT_FIX = {
    5.63
   ],
   "0|cover-class|0": [
-   236.81,
+   236.0,
    732.26,
-   211.19,
+   212.0,
    21.36
   ],
   "0|cover-date|0": [
@@ -11189,12 +11165,6 @@ window.NGS_WHITEOUT_FIX = {
    0,
    5.63
   ],
-  "0|cover-class|0": [
-   236.81,
-   715.42,
-   241.19,
-   20.0
-  ],
   "0|cover-teacher|0": [
    238.0,
    614.02,
@@ -11287,12 +11257,6 @@ window.NGS_WHITEOUT_FIX = {
    0,
    5.63
   ],
-  "0|cover-class|0": [
-   236.81,
-   733.62,
-   241.19,
-   20.0
-  ],
   "0|cover-teacher|0": [
    238.0,
    635.02,
@@ -11384,12 +11348,6 @@ window.NGS_WHITEOUT_FIX = {
    779.29,
    0,
    5.63
-  ],
-  "0|cover-class|0": [
-   236.81,
-   660.62,
-   241.19,
-   20.0
   ],
   "0|cover-date|0": [
    238.0,
@@ -15619,8 +15577,8 @@ window.NGS_WHITEOUT_FIX = {
    "y0": 100.7,
    "bottom": 245.5
   },
-  "footer_skip": {
-   "3": "LC"
+  "footer_scale": {
+   "3": 0.93
   },
   "cover_font_pt": 10.0
  },
@@ -15765,10 +15723,10 @@ window.NGS_WHITEOUT_FIX = {
   ],
   "sig_top": 592.0,
   "sig_bot": 739.2,
-  "footer_skip": {
-   "1": "LC",
-   "2": "LC",
-   "3": "L"
+  "footer_scale": {
+   "1": 0.93,
+   "2": 0.93,
+   "3": 0.93
   },
   "cover_font_pt": 10.0
  },

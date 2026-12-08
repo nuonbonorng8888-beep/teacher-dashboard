@@ -210,6 +210,10 @@ def calibrate(plan):
         else:
             COVER_GRID_PROBLEMS.append(plan["id"])
     skip = footer_skip(doc)
+    fscale = g12_footer_scales(plan, doc)
+    if fscale:
+        fixes["footer_scale"] = fscale
+        skip = {k: v for k, v in skip.items() if k not in fscale}
     if skip:
         fixes["footer_skip"] = skip
     if not isinstance(plan.get("cover_font_pt"), (int, float)):
@@ -257,6 +261,22 @@ def header_scales(doc):
         if top is None or top >= 47:
             continue
         out[str(i)] = round((H - 51.0) / (H - top), 4)
+    return out
+
+
+def g12_footer_scales(plan, doc):
+    """{page_index: K} for Grade 12 pages whose content reaches/crosses the footer band (y > H - 32)."""
+    if not plan.get("id", "").startswith("plan_g12_"):
+        return {}
+    out = {}
+    for i, pg in enumerate(doc):
+        H = pg.rect.height
+        low_w = [w for w in pg.get_text("words", clip=pymupdf.INFINITE_RECT())
+                 if w[3] > H - 32 and w[1] > 65]
+        low_d = [d["rect"] for d in pg.get_drawings()
+                 if H - 32 < d["rect"].y1 < H + 60 and d["rect"].y0 > 65]
+        if low_w or low_d:
+            out[str(i)] = 0.93
     return out
 
 

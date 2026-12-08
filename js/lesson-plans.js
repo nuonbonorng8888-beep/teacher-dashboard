@@ -676,35 +676,50 @@
       await this.makeRoomForHeader(doc, plan, hdr);
     }
 
-    // Grades 8 and 9 (lesson plans exported from Word, no old header/footer): every page is scaled by the same
-    // fixed factor so the content always leaves a clear band at the top (header) and at the bottom (footer rule +
-    // teacher / page number / phone). Nothing inside the tables is touched - the finished page (with all stamps)
-    // is simply reduced as one picture, then the header and footer are drawn on the free bands.
-    //   page content area  [y=36 .. H]  ->  [y=54 .. H-30]   (top-down points, same factor horizontally)
+    // Grades 8 & 9: scale every page (K=0.94) to leave clear top/bottom bands for header/footer.
+    // Grade 12 bottom-overflow pages (woFix.footer_scale[i]): scale only that overflowing page (K=0.93)
+    // so diagrams/boxes reaching the bottom lift cleanly above the footer rule & text.
     async makeRoomForHeader(doc, plan, hdr) {
+      if (!hdr) return;
       const gradeKey9 = /_g(8|9)_/.test(plan.id || '');
-      if (!gradeKey9 || !hdr) return;
-      const K = 0.94;                         // fixed scale for Grades 8 and 9
+      const woFix = (typeof window !== 'undefined' && window.NGS_WHITEOUT_FIX && window.NGS_WHITEOUT_FIX[plan.id]) || {};
+      const fScales = woFix.footer_scale || null;
+      if (!gradeKey9 && !fScales) return;
+
+      const isCompactG12 = !gradeKey9 && (
+        plan.header_type === 'compact' ||
+        /^plan_g12_2_/.test(plan.id) ||
+        /^plan_g12_4_/.test(plan.id)
+      );
       const teacherFullName = this.getTeacherFullTitle(plan.teacher);
       const teacherPhone = this.getTeacherPhone(plan.teacher);
       const n = doc.getPageCount();
       for (let i = 0; i < n; i++) {
+        const fK = fScales && fScales[String(i)];
+        if (!gradeKey9 && !fK) continue;
+        const K = gradeKey9 ? 0.94 : fK;
+        const oldTop = gradeKey9 ? 36.0 : (isCompactG12 ? 44.0 : 60.0);
+        const newTop = gradeKey9 ? 54.0 : (isCompactG12 ? 48.0 : 64.0);
+        const hdrLineY = (gradeKey9 || isCompactG12) ? 43.5 : 52.0;
+        const logoY = (gradeKey9 || isCompactG12) ? 36.0 : 42.0;
+        const textY = (gradeKey9 || isCompactG12) ? 33.0 : 39.0;
+
         const old = doc.getPages()[i];
         const { width: W, height: H } = old.getSize();
         const [emb] = await doc.embedPages([old]);
         const np = doc.insertPage(i, [W, H]);
-        const dy = H - 54.0 - K * (H - 36.0);
+        const dy = H - newTop - K * (H - oldTop);
         np.drawPage(emb, { x: W * (1 - K) / 2, y: dy, xScale: K, yScale: K });
         doc.removePage(i + 1);
 
-        // header: logo + school name + rule (same as Grade 12)
+        // header: logo + school name + rule
         if (hdr.logoImg) {
-          np.drawImage(hdr.logoImg, { x: 65.0, y: H - 36.0, width: 20.0, height: 20.0 });
+          np.drawImage(hdr.logoImg, { x: 65.0, y: H - logoY, width: 20.0, height: 20.0 });
         }
         if (hdr.headerTextImg) {
-          np.drawImage(hdr.headerTextImg, { x: hdr.logoImg ? 92.0 : 65.0, y: H - 33.0, width: 15.0 * hdr.headerTextAspect, height: 15.0 });
+          np.drawImage(hdr.headerTextImg, { x: hdr.logoImg ? 92.0 : 65.0, y: H - textY, width: 15.0 * hdr.headerTextAspect, height: 15.0 });
         }
-        np.drawLine({ start: { x: 65.0, y: H - 43.5 }, end: { x: W - 65.0, y: H - 43.5 }, thickness: 0.6, color: PDFLib.rgb(0, 0, 0) });
+        np.drawLine({ start: { x: 65.0, y: H - hdrLineY }, end: { x: W - 65.0, y: H - hdrLineY }, thickness: 0.6, color: PDFLib.rgb(0, 0, 0) });
 
         // footer: rule + teacher / page number / phone
         np.drawLine({ start: { x: 65.0, y: 30.0 }, end: { x: W - 65.0, y: 30.0 }, thickness: 0.6, color: PDFLib.rgb(0, 0, 0) });
@@ -756,6 +771,7 @@
       const isGrade8 = gradeKey === 8 || gradeKey === 9;
       const isGrade11 = gradeKey === 11;
       const isGrade12 = gradeKey === 12;
+      const isLatexG11 = isGrade11 && plan.header_type === 'g11_latex';
       const teacherFullName = this.getTeacherFullTitle(plan.teacher);
       const teacherPhone = this.getTeacherPhone(plan.teacher);
 
@@ -883,43 +899,47 @@
             /^plan_g12_2_/.test(plan.id) ||
             /^plan_g12_4_/.test(plan.id)
           );
+          const isFooterScaled = Boolean(woFix.footer_scale && woFix.footer_scale[String(pIdx)]);
 
-          const isLatexG11 = isGrade11 && plan.header_type === 'g11_latex';
           const hasHighTable = (plan.high_table_pages && plan.high_table_pages.includes(pIdx)) || (!isLatexG11 && pIdx > 0);
           if (isGrade11) {
             // Grade 11: g11_latex orange rule ends at y=73.1 (body >=85.4); older Sisowath header ends at y=69.86
             const hdrH = isLatexG11 ? 76.0 : 71.0;
             whiteout(p, pIdx, 'header', 45.0, pageH - hdrH, pageW - 90.0, hdrH);
-            if (logoImg) {
-              p.drawImage(logoImg, { x: 65.0, y: pageH - 52.0, width: 22.0, height: 22.0 });
-            }
-            if (headerTextImg) {
-              p.drawImage(headerTextImg, { x: logoImg ? 95.0 : 65.0, y: pageH - 49.0, width: 16.0 * headerTextAspect, height: 16.0 });
-            }
-            if (!hasHighTable) {
-              p.drawLine({
-                start: { x: 65.0, y: pageH - 65.0 },
-                end: { x: pageW - 65.0, y: pageH - 65.0 },
-                thickness: 0.6,
-                color: PDFLib.rgb(0, 0, 0),
-              });
+            if (!isFooterScaled) {
+              if (logoImg) {
+                p.drawImage(logoImg, { x: 65.0, y: pageH - 52.0, width: 22.0, height: 22.0 });
+              }
+              if (headerTextImg) {
+                p.drawImage(headerTextImg, { x: logoImg ? 95.0 : 65.0, y: pageH - 49.0, width: 16.0 * headerTextAspect, height: 16.0 });
+              }
+              if (!hasHighTable) {
+                p.drawLine({
+                  start: { x: 65.0, y: pageH - 65.0 },
+                  end: { x: pageW - 65.0, y: pageH - 65.0 },
+                  thickness: 0.6,
+                  color: PDFLib.rgb(0, 0, 0),
+                });
+              }
             }
           } else if (isCompactG12) {
             // Grade 12 Type 1 (Compact Header - Chapters 2 & 4): logo 11.2..44.2pt, line 47.3pt, content >= 55.5pt
             whiteout(p, pIdx, 'header', 45.0, pageH - 49.0, pageW - 90.0, 49.0);
-            if (logoImg) {
-              p.drawImage(logoImg, { x: 65.0, y: pageH - 36.0, width: 20.0, height: 20.0 });
-            }
-            if (headerTextImg) {
-              p.drawImage(headerTextImg, { x: logoImg ? 92.0 : 65.0, y: pageH - 33.0, width: 15.0 * headerTextAspect, height: 15.0 });
-            }
-            if (!hasHighTable) {
-              p.drawLine({
-                start: { x: 65.0, y: pageH - 43.5 },
-                end: { x: pageW - 65.0, y: pageH - 43.5 },
-                thickness: 0.6,
-                color: PDFLib.rgb(0, 0, 0),
-              });
+            if (!isFooterScaled) {
+              if (logoImg) {
+                p.drawImage(logoImg, { x: 65.0, y: pageH - 36.0, width: 20.0, height: 20.0 });
+              }
+              if (headerTextImg) {
+                p.drawImage(headerTextImg, { x: logoImg ? 92.0 : 65.0, y: pageH - 33.0, width: 15.0 * headerTextAspect, height: 15.0 });
+              }
+              if (!hasHighTable) {
+                p.drawLine({
+                  start: { x: 65.0, y: pageH - 43.5 },
+                  end: { x: pageW - 65.0, y: pageH - 43.5 },
+                  thickness: 0.6,
+                  color: PDFLib.rgb(0, 0, 0),
+                });
+              }
             }
           } else {
             // Grade 12 Type 2 (Standard Header - 88 plans): 3-Zone Smart Whiteout
@@ -930,36 +950,38 @@
             // Zone 3: Right column extension covering Facebook text (x=340..pageW-45) down to y0=60.5pt
             whiteout(p, pIdx, 'header', 340.0, pageH - 60.5, pageW - 385.0, 3.5);
 
-            if (logoImg) {
-              p.drawImage(logoImg, { x: 65.0, y: pageH - 42.0, width: 20.0, height: 20.0 });
-            }
-            if (headerTextImg) {
-              p.drawImage(headerTextImg, { x: logoImg ? 92.0 : 65.0, y: pageH - 39.0, width: 15.0 * headerTextAspect, height: 15.0 });
-            }
-            // Anti-Overlap Protection: Do not draw header separator line if page already begins with a table border!
-            if (!hasHighTable) {
-              if (pIdx === 0 && typeof woFix.old_rule_y === 'number') {
-                p.drawRectangle({ x: 45.0, y: pageH - woFix.old_rule_y - 0.55, width: pageW - 90.0, height: 1.1, color: PDFLib.rgb(1, 1, 1) });
+            if (!isFooterScaled) {
+              if (logoImg) {
+                p.drawImage(logoImg, { x: 65.0, y: pageH - 42.0, width: 20.0, height: 20.0 });
               }
-              p.drawLine({
-                start: { x: 65.0, y: pageH - 52.0 },
-                end: { x: pageW - 65.0, y: pageH - 52.0 },
-                thickness: 0.6,
-                color: PDFLib.rgb(0, 0, 0),
-              });
+              if (headerTextImg) {
+                p.drawImage(headerTextImg, { x: logoImg ? 92.0 : 65.0, y: pageH - 39.0, width: 15.0 * headerTextAspect, height: 15.0 });
+              }
+              // Anti-Overlap Protection: Do not draw header separator line if page already begins with a table border!
+              if (!hasHighTable) {
+                if (pIdx === 0 && typeof woFix.old_rule_y === 'number') {
+                  p.drawRectangle({ x: 45.0, y: pageH - woFix.old_rule_y - 0.55, width: pageW - 90.0, height: 1.1, color: PDFLib.rgb(1, 1, 1) });
+                }
+                p.drawLine({
+                  start: { x: 65.0, y: pageH - 52.0 },
+                  end: { x: pageW - 65.0, y: pageH - 52.0 },
+                  thickness: 0.6,
+                  color: PDFLib.rgb(0, 0, 0),
+                });
+              }
             }
           }
         }
 
-        // --- B. RUNNING FOOTER ---   (Grades 8/9: drawn after the uniform scaling, see makeRoomForHeader)
-        if (isGrade8) continue;
+        // --- B. RUNNING FOOTER ---   (Grades 8/9 & footer_scale pages: drawn after scaling in makeRoomForHeader)
+        const isFooterScaledB = Boolean(woFix.footer_scale && woFix.footer_scale[String(pIdx)]);
+        if (isGrade8 || isFooterScaledB) continue;
         const hasBottomOverflow = (plan.bottom_overflow_pages && plan.bottom_overflow_pages.includes(pIdx)) ||
                                   (plan.id === 'plan_g12_2_4' && pIdx === 1) || 
                                   (plan.id === 'plan_g12_10_7' && pIdx === 3) || 
                                   (plan.id === 'plan_g12_10_8' && pIdx === 2);
 
         // In Grade 11, only redact old Sisowath footer/teacher line if page does NOT have content/table reaching bottom!
-        const isLatexG11 = isGrade11 && plan.header_type === 'g11_latex';
         if (isLatexG11 && !hasBottomOverflow) {
           whiteout(p, pIdx, 'footer-wo', 45.0, 34.0, pageW - 90.0, 26.0);
         } else if (isGrade11 && !hasBottomOverflow) {
