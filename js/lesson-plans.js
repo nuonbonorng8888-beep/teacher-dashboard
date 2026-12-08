@@ -71,6 +71,7 @@
     constructor() {
       this.selectedGrade = localStorage.getItem('ngs_lp_active_grade') || 'ថ្នាក់ទី ៨';
       this.activeChapter = 'all';
+      this.step = 'grades';          // drill-down: grades -> chapters -> plans
       this.searchQuery = '';
       this.plans = [];
       this.storageKey = 'ngs_custom_lesson_plans_v8_2';
@@ -209,6 +210,7 @@
         this.savedClass = grade.replace('ថ្នាក់ទី ', '') + 'A';
       }
 
+      this.step = 'chapters';
       this.render();
       if (window.showToast) {
         window.showToast(`បានប្តូរទៅកាន់៖ ${grade}`, 'info');
@@ -1576,7 +1578,180 @@
       }
     }
 
+    // ------------------------------------------------------------------------------------------------
+    // Drill-down navigation (like the Worksheet.Kh app): grades -> chapters/lessons -> hours (plans)
+    // ------------------------------------------------------------------------------------------------
+    ensureStyles() {
+      if (document.getElementById('lp-style')) return;
+      const st = document.createElement('style');
+      st.id = 'lp-style';
+      // The detailed plan list / batch editor were designed with tiny type; scale it up for easy reading.
+      st.textContent = `
+        #tab-lessonplans .lp-zoom { zoom: 1.3; }
+        #lessonPlanModal > div, #printLessonPlansModal > div { zoom: 1.2; }
+        #tab-lessonplans .lp-tile { transition: transform .15s ease, box-shadow .15s ease; }
+        #tab-lessonplans .lp-tile:not([disabled]):hover { transform: translateY(-3px); }
+      `;
+      document.head.appendChild(st);
+    }
+
+    scrollToTop() {
+      const c = document.getElementById('tab-lessonplans');
+      if (c && c.scrollIntoView) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    openGrade(grade) {
+      this.step = 'chapters';
+      this.setGrade(grade);
+      this.scrollToTop();
+    }
+
+    openChapter(code, keepSettings = false) {
+      this.lpSettingsOpen = !!keepSettings;
+      this.activeChapter = code;
+      this.searchQuery = '';
+      this.step = 'plans';
+      this.render();
+      this.scrollToTop();
+    }
+
+    openAllPlans() {
+      this.openChapter('all');
+    }
+
+    openSettings() {
+      this.openChapter('all', true);
+      setTimeout(() => {
+        const b = document.getElementById('lpBatchBlock');
+        if (b && b.scrollIntoView) b.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
+    }
+
+    openSearch(q) {
+      const text = (q || '').trim();
+      if (!text) return;
+      this.activeChapter = 'all';
+      this.searchQuery = text.toLowerCase();
+      this.step = 'plans';
+      this.render();
+      this.scrollToTop();
+    }
+
+    backToGrades() {
+      this.step = 'grades';
+      this.render();
+      this.scrollToTop();
+    }
+
+    backToChapters() {
+      this.step = 'chapters';
+      this.activeChapter = 'all';
+      this.searchQuery = '';
+      this.render();
+      this.scrollToTop();
+    }
+
+    renderStepHtml(currentGrade, gradesList, gradeChapters, totalGradePlans, unitLabel) {
+      const COLORS = {
+        'ថ្នាក់ទី ៧': ['#1e3a8a', '#1d4ed8'], 'ថ្នាក់ទី ៨': ['#1d4ed8', '#3b82f6'], 'ថ្នាក់ទី ៩': ['#0f766e', '#14b8a6'],
+        'ថ្នាក់ទី ១០': ['#5b3fa8', '#8b5cf6'], 'ថ្នាក់ទី ១១': ['#b45309', '#f59e0b'], 'ថ្នាក់ទី ១២': ['#0f1f4d', '#1e3a8a'],
+      };
+      const color = (g) => COLORS[g] || ['#475569', '#64748b'];
+      const unitOf = (g) => (g === 'ថ្នាក់ទី ១២' ? 'ជំពូក' : 'មេរៀន');
+      const mgr = 'window.lessonPlansManager';
+
+      // ---------------------------------------------------------------- step 1: choose the grade
+      if (this.step === 'grades') {
+        const cards = gradesList.map(g => {
+          const [c1, c2] = color(g.id);
+          const has = g.count > 0;
+          const units = new Set(this.plans.filter(p => p.grade === g.id).map(p => p.chapter_code)).size;
+          return `
+            <button ${has ? `onclick="${mgr}.openGrade('${g.id}')"` : 'disabled'}
+              class="lp-tile relative overflow-hidden text-left rounded-3xl p-7 text-white shadow-lg ${has ? 'hover:shadow-2xl' : 'opacity-45 cursor-not-allowed'}"
+              style="background:linear-gradient(135deg,${c1},${c2}); min-height:220px">
+              <div class="absolute -right-6 -bottom-10 text-[9rem] font-black opacity-15 leading-none select-none">${g.id.replace('ថ្នាក់ទី ', '')}</div>
+              <div class="relative">
+                <div class="text-4xl font-black mb-3">${g.label}</div>
+                <div class="text-xl font-bold opacity-95">${has ? `${toKhmerNum(units)} ${unitOf(g.id)}` : 'ឆាប់ៗនេះ'}</div>
+                <div class="text-lg opacity-90 mt-1">${has ? `${toKhmerNum(g.count)} កិច្ចតែងការ (ម៉ោងបង្រៀន)` : 'កំពុងរៀបចំ'}</div>
+                ${has ? `<div class="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-2xl bg-white text-xl font-black" style="color:${c1}">ចូលមើល <span>→</span></div>` : ''}
+              </div>
+            </button>`;
+        }).join('');
+        return `
+          <div class="space-y-6">
+            <div>
+              <h2 class="text-4xl font-black text-slate-900 dark:text-white">កិច្ចតែងការបង្រៀនគណិតវិទ្យា</h2>
+              <p class="text-xl text-slate-600 dark:text-slate-300 mt-2">ជ្រើសរើសកម្រិតថ្នាក់ ដើម្បីចូលមើលកិច្ចតែងការ</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">${cards}</div>
+          </div>`;
+      }
+
+      // ---------------------------------------------------------------- step 2: choose the chapter / lesson
+      const [g1, g2] = color(currentGrade);
+      const unit = unitLabel;
+      const chapterCards = gradeChapters.map(ch => {
+        const parts = (ch.title || '').split(' ៖ ');
+        const label = parts.length > 1 ? parts[0] : unit;
+        const name = parts.length > 1 ? parts.slice(1).join(' ៖ ') : ch.title;
+        const m = /[០-៩0-9]+/.exec(label);
+        const no = m ? m[0] : '•';
+        return `
+          <button onclick="${mgr}.openChapter('${ch.code}')"
+            class="lp-tile w-full text-left flex items-center gap-5 bg-white dark:bg-slate-800 rounded-3xl border-2 border-slate-200 dark:border-slate-700 hover:shadow-xl p-6"
+            style="--c:${g1}">
+            <div class="w-20 h-20 rounded-2xl text-white text-4xl font-black flex items-center justify-center shrink-0" style="background:linear-gradient(135deg,${g1},${g2})">${no}</div>
+            <div class="flex-1 min-w-0">
+              <div class="text-lg font-bold text-slate-500 dark:text-slate-400">${label}</div>
+              <div class="text-2xl font-extrabold text-slate-900 dark:text-white leading-snug">${name}</div>
+              <div class="text-lg text-slate-600 dark:text-slate-300 mt-1">⏱ ${toKhmerNum(ch.count)} កិច្ចតែងការ (ម៉ោងបង្រៀន)</div>
+            </div>
+            <div class="text-4xl font-black shrink-0" style="color:${g1}">›</div>
+          </button>`;
+      }).join('');
+      return `
+        <div class="space-y-6">
+          <nav class="flex flex-wrap items-center gap-3 text-xl">
+            <button onclick="${mgr}.backToGrades()" class="px-5 py-3 rounded-2xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 font-bold text-slate-800 dark:text-slate-100">← ថ្នាក់ទាំងអស់</button>
+            <span class="text-slate-400">›</span>
+            <span class="px-5 py-3 rounded-2xl text-white font-black" style="background:linear-gradient(135deg,${g1},${g2})">${currentGrade}</span>
+          </nav>
+
+          <div class="rounded-3xl p-8 text-white shadow-lg" style="background:linear-gradient(135deg,${g1},${g2})">
+            <div class="text-lg font-bold opacity-90">វិទ្យាល័យព្រះយុគន្ធរ · សាលារៀនជំនាន់ថ្មី (NGS)</div>
+            <h2 class="text-4xl font-black mt-1">កិច្ចតែងការគណិតវិទ្យា ${currentGrade}</h2>
+            <div class="flex flex-wrap gap-4 mt-5 text-xl font-bold">
+              <span class="px-5 py-2 rounded-2xl bg-white/20">${toKhmerNum(gradeChapters.length)} ${unit}</span>
+              <span class="px-5 py-2 rounded-2xl bg-white/20">${toKhmerNum(totalGradePlans)} កិច្ចតែងការ</span>
+              <span class="px-5 py-2 rounded-2xl bg-white/20">គ្រូ៖ ${this.savedTeacher.includes('សុភារី') ? 'អ្នកគ្រូ ថោង សុភារី' : 'លោកគ្រូ នួន បូណង'}</span>
+              <span class="px-5 py-2 rounded-2xl bg-white/20">ថ្នាក់៖ ${this.savedClass || ''}</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-4">
+            <button onclick="${mgr}.openPrintHub()" class="lp-tile px-7 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xl font-black shadow-md">🖨️ បោះពុម្ព & Save PDF</button>
+            <button onclick="${mgr}.openSettings()" class="lp-tile px-7 py-4 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white text-xl font-black shadow-md">📅 កំណត់កាលវិភាគ គ្រូ និងថ្នាក់</button>
+            <button onclick="${mgr}.openAllPlans()" class="lp-tile px-7 py-4 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white text-xl font-black shadow-md">📚 មើលទាំងអស់ (${toKhmerNum(totalGradePlans)})</button>
+          </div>
+
+          <div class="flex items-center gap-3 bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-2xl px-5 py-3">
+            <span class="text-2xl">🔎</span>
+            <input id="lpStepSearch" type="text" placeholder="ស្វែងរកកិច្ចតែងការ (ចំណងជើង ឬមេរៀន) ហើយចុច Enter…"
+              onkeydown="if(event.key==='Enter'){${mgr}.openSearch(this.value)}"
+              class="flex-1 bg-transparent text-xl outline-none text-slate-900 dark:text-white">
+          </div>
+
+          <div>
+            <h3 class="text-2xl font-black text-slate-800 dark:text-white mb-4">ជ្រើសរើស${unit}</h3>
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">${chapterCards}</div>
+          </div>
+        </div>`;
+    }
+
     render() {
+      this.ensureStyles();
       const container = document.getElementById('tab-lessonplans');
       if (!container) return;
 
@@ -1624,44 +1799,86 @@
         : isGrade9 ? ['៩A', '៩B', '៩A & ៩B']
         : (isGrade11 ? ['11NGS_P1', '11NGS_C2', '11NGS_P1 & 11NGS_C2', '១១A', '១១B'] : ['១២A', '១២B', '១២A & ១២B', '12NGS_1', '12NGS_2']);
 
-      container.innerHTML = `
-        <!-- Grade Navigation Selector Bar -->
-        <div class="card-soft p-3 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md shadow-sm border border-slate-200/80 dark:border-slate-700/80">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-black uppercase tracking-wider text-purple-700 dark:text-purple-300 flex items-center gap-1.5">
-                <i class="fa-solid fa-layer-group text-purple-600"></i> កម្រិតថ្នាក់បង្រៀន៖
-              </span>
+      const modalsHtml = `
+        <!-- Print & Save PDF Hub Modal -->
+        <div id="printLessonPlansModal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden flex items-center justify-center p-3 md:p-6 overflow-y-auto">
+          <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <!-- Modal Header -->
+            <div class="p-4 md:p-5 bg-gradient-to-r from-emerald-700 via-teal-700 to-indigo-800 text-white flex items-center justify-between shrink-0">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-lg shadow-inner">
+                  🖨️
+                </div>
+                <div>
+                  <h3 class="font-extrabold text-sm md:text-base leading-tight">បោះពុម្ព & Save PDF Hub</h3>
+                  <p class="text-xs text-emerald-200">ម្តង ១ មេរៀន · លើសពី ១ មេរៀន · ១ កម្រិតថ្នាក់ទាំងមូល</p>
+                </div>
+              </div>
+              <button onclick="window.lessonPlansManager.closePrintHub()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-sm transition">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
             </div>
 
-            <!-- Grade Pills -->
-            <div class="flex flex-wrap items-center gap-1.5 w-full sm:w-auto">
-              ${gradesList.map(g => {
-                const isSelected = currentGrade === g.id;
-                const hasPlans = g.count > 0;
-                return `
-                  <button onclick="window.lessonPlansManager.setGrade('${g.id}')"
-                    class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 ${
-                      isSelected
-                        ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md shadow-purple-500/25 scale-105'
-                        : hasPlans
-                          ? 'bg-purple-50 dark:bg-slate-700 hover:bg-purple-100 dark:hover:bg-slate-600 text-purple-800 dark:text-purple-200 border border-purple-200 dark:border-slate-600'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-200 border border-transparent'
-                    }">
-                    <span>${g.label}</span>
-                    ${hasPlans
-                      ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] ${isSelected ? 'bg-white/30 text-white' : 'bg-purple-200 dark:bg-purple-900/60 text-purple-800 dark:text-purple-200'}">${toKhmerNum(g.count)}</span>`
-                      : `<span class="px-1.5 py-0.2 rounded-full text-[9px] bg-slate-200 dark:bg-slate-700 text-slate-500">ឆាប់ៗ</span>`
-                    }
-                  </button>
-                `;
-              }).join('')}
+            <!-- Modal Content (Dynamically Populated) -->
+            <div id="printHubModalContent" class="p-5 overflow-y-auto space-y-4 text-slate-800 dark:text-slate-200">
             </div>
           </div>
         </div>
 
+        <!-- Modal Viewer for Lesson Plan -->
+        <div id="lessonPlanModal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden flex items-center justify-center p-3 md:p-6 overflow-y-auto">
+          <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+            <!-- Modal Header -->
+            <div class="p-4 md:p-5 bg-gradient-to-r from-purple-800 via-indigo-800 to-sky-800 text-white flex items-center justify-between shrink-0">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 shadow">
+                  <img src="images/yukunthor-logo.jpg" alt="Logo" class="w-full h-full object-contain rounded-lg">
+                </div>
+                <div>
+                  <h3 id="modalPlanTitle" class="font-extrabold text-sm md:text-base leading-tight">កិច្ចតែងការបង្រៀន</h3>
+                  <p id="modalPlanSubtitle" class="text-xs text-purple-200">វិទ្យាល័យព្រះយុគន្ធរ សាលារៀនជំនាន់ថ្មី (NGS)</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="modalBtnCustomPdf" onclick="window.lessonPlansManager.downloadCurrentModalPdf()" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs transition flex items-center gap-1.5 shadow">
+                  <i class="fa-solid fa-file-arrow-down"></i> ទាញយក PDF
+                </button>
+                <button id="modalBtnPrint" onclick="window.lessonPlansManager.printCurrentPlan()" class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-xs transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-print"></i> បោះពុម្ព
+                </button>
+                <button onclick="document.getElementById('lessonPlanModal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-sm transition">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Modal Body (Printable Lesson Plan Layout) -->
+            <div id="modalPlanBody" class="p-6 pb-12 overflow-y-auto space-y-6 text-slate-800 dark:text-slate-200">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Steps 1 and 2 (choose grade / choose chapter) are separate big-type screens; step 3 is the plan list.
+      if (this.step !== 'plans') {
+        container.innerHTML = this.renderStepHtml(currentGrade, gradesList, gradeChapters, totalGradePlans, unitLabel) + modalsHtml;
+        return;
+      }
+
+      container.innerHTML = `
+        <!-- Breadcrumb: back to the grade / chapter steps -->
+        <nav class="flex flex-wrap items-center gap-3 text-xl">
+          <button onclick="window.lessonPlansManager.backToGrades()" class="px-5 py-3 rounded-2xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 font-bold text-slate-800 dark:text-slate-100">🏠 ថ្នាក់ទាំងអស់</button>
+          <span class="text-slate-400">›</span>
+          <button onclick="window.lessonPlansManager.backToChapters()" class="px-5 py-3 rounded-2xl bg-purple-100 dark:bg-slate-700 hover:bg-purple-200 font-bold text-purple-900 dark:text-purple-200">${currentGrade}</button>
+          <span class="text-slate-400">›</span>
+          <span class="px-5 py-3 rounded-2xl bg-purple-600 text-white font-black">${this.activeChapter === 'all' ? ('ទាំងអស់' + (this.searchQuery ? ' · ស្វែងរក៖ ' + this.searchQuery : '')) : ((gradeChapters.find(c => c.code === this.activeChapter) || {}).title || '').split(' ៖ ')[0]}</span>
+        </nav>
+
+        <div class="lp-zoom space-y-6">
         <!-- Top Banner: School & Co-Teaching Profiles -->
-        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-900 via-indigo-900 to-sky-900 p-6 md:p-8 text-white shadow-xl">
+        <div class="hidden relative overflow-hidden rounded-3xl bg-gradient-to-r from-purple-900 via-indigo-900 to-sky-900 p-6 md:p-8 text-white shadow-xl">
           <div class="absolute -right-12 -bottom-12 w-64 h-64 rounded-full bg-white/10 blur-2xl pointer-events-none"></div>
           <div class="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div class="flex items-start gap-4">
@@ -1727,7 +1944,7 @@
         ` : `
           <!-- Chapter Filter Tabs & Download Hub -->
           <div class="card-soft p-4 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2 max-w-4xl">
+            <div class="hidden flex-wrap items-center gap-2 max-w-4xl">
               <button onclick="window.lessonPlansManager.setChapterFilter('all')" data-chapter="all"
                 class="chapter-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-2 ${this.activeChapter === 'all' ? 'bg-purple-600 text-white shadow-purple-500/30' : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-purple-100'}">
                 <span>🌟 ទាំងអស់</span>
@@ -1799,7 +2016,9 @@
           </div>
 
           <!-- Interactive Batch Editor & Schedule Toolbar -->
-          <div class="card-soft p-5 bg-gradient-to-r from-purple-50/70 via-indigo-50/50 to-pink-50/60 dark:from-slate-800 dark:to-slate-800/80 border-purple-200 dark:border-slate-700 space-y-4">
+          <details id="lpBatchDetails" class="rounded-3xl border-2 border-purple-200 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70" ${this.lpSettingsOpen ? 'open' : ''}>
+            <summary class="cursor-pointer select-none px-6 py-4 text-xl font-black text-purple-800 dark:text-purple-200">📅 កំណត់កាលវិភាគ គ្រូបង្រៀន និងថ្នាក់ (ចុចដើម្បីបើក/បិទ)</summary>
+          <div id="lpBatchBlock" class="card-soft p-5 bg-gradient-to-r from-purple-50/70 via-indigo-50/50 to-pink-50/60 dark:from-slate-800 dark:to-slate-800/80 border-purple-200 dark:border-slate-700 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-2">
                 <span class="text-sm font-extrabold text-purple-900 dark:text-purple-300 flex items-center gap-2">
@@ -1988,6 +2207,8 @@
             </div>
           </div>
 
+          </details>
+
           <!-- Search Bar -->
           <div class="relative">
             <input type="text"
@@ -2003,64 +2224,8 @@
           </div>
         `}
 
-        <!-- Print & Save PDF Hub Modal -->
-        <div id="printLessonPlansModal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden flex items-center justify-center p-3 md:p-6 overflow-y-auto">
-          <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <!-- Modal Header -->
-            <div class="p-4 md:p-5 bg-gradient-to-r from-emerald-700 via-teal-700 to-indigo-800 text-white flex items-center justify-between shrink-0">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-lg shadow-inner">
-                  🖨️
-                </div>
-                <div>
-                  <h3 class="font-extrabold text-sm md:text-base leading-tight">បោះពុម្ព & Save PDF Hub</h3>
-                  <p class="text-xs text-emerald-200">ម្តង ១ មេរៀន · លើសពី ១ មេរៀន · ១ កម្រិតថ្នាក់ទាំងមូល</p>
-                </div>
-              </div>
-              <button onclick="window.lessonPlansManager.closePrintHub()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-sm transition">
-                <i class="fa-solid fa-xmark"></i>
-              </button>
-            </div>
-
-            <!-- Modal Content (Dynamically Populated) -->
-            <div id="printHubModalContent" class="p-5 overflow-y-auto space-y-4 text-slate-800 dark:text-slate-200">
-            </div>
-          </div>
         </div>
-
-        <!-- Modal Viewer for Lesson Plan -->
-        <div id="lessonPlanModal" class="fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm hidden flex items-center justify-center p-3 md:p-6 overflow-y-auto">
-          <div class="bg-white dark:bg-slate-800 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-700 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
-            <!-- Modal Header -->
-            <div class="p-4 md:p-5 bg-gradient-to-r from-purple-800 via-indigo-800 to-sky-800 text-white flex items-center justify-between shrink-0">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shrink-0 shadow">
-                  <img src="images/yukunthor-logo.jpg" alt="Logo" class="w-full h-full object-contain rounded-lg">
-                </div>
-                <div>
-                  <h3 id="modalPlanTitle" class="font-extrabold text-sm md:text-base leading-tight">កិច្ចតែងការបង្រៀន</h3>
-                  <p id="modalPlanSubtitle" class="text-xs text-purple-200">វិទ្យាល័យព្រះយុគន្ធរ សាលារៀនជំនាន់ថ្មី (NGS)</p>
-                </div>
-              </div>
-              <div class="flex items-center gap-2">
-                <button id="modalBtnCustomPdf" onclick="window.lessonPlansManager.downloadCurrentModalPdf()" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs transition flex items-center gap-1.5 shadow">
-                  <i class="fa-solid fa-file-arrow-down"></i> ទាញយក PDF
-                </button>
-                <button id="modalBtnPrint" onclick="window.lessonPlansManager.printCurrentPlan()" class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white font-bold text-xs transition flex items-center gap-1.5">
-                  <i class="fa-solid fa-print"></i> បោះពុម្ព
-                </button>
-                <button onclick="document.getElementById('lessonPlanModal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center text-sm transition">
-                  <i class="fa-solid fa-xmark"></i>
-                </button>
-              </div>
-            </div>
-
-            <!-- Modal Body (Printable Lesson Plan Layout) -->
-            <div id="modalPlanBody" class="p-6 pb-12 overflow-y-auto space-y-6 text-slate-800 dark:text-slate-200">
-              <!-- Dynamically populated -->
-            </div>
-          </div>
-        </div>
+        ${modalsHtml}
       `;
 
       if (totalGradePlans > 0) {
