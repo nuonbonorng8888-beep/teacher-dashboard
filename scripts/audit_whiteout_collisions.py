@@ -73,9 +73,9 @@ def stamp_rects(plan, n_pages, sizes):
             out += [(i, "header", R(H, 45, H - 57, W - 90, 57)),
                     (i, "header", R(H, 45, H - 61, 85, 4)),
                     (i, "header", R(H, 340, H - 60.5, W - 385, 3.5))]
-        f_scaled = str(i) in (plan.get("_footer_scale") or {})
+        f_scaled = str(i) in (plan.get("_footer_scale") or {}) or (pid == "plan_g12_2_4" and i == 1)
         overflow = (i in (plan.get("bottom_overflow_pages") or [])) or \
-            (not f_scaled and (pid, i) in {("plan_g12_2_4", 1), ("plan_g12_10_7", 3), ("plan_g12_10_8", 2)})
+            (not f_scaled and (pid, i) in {("plan_g12_10_7", 3), ("plan_g12_10_8", 2)})
         if latex_g11 and not overflow:
             out.append((i, "footer-wo", R(H, 45, 34, W - 90, 26)))
         elif g11 and not overflow:

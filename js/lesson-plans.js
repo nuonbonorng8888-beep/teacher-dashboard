@@ -977,9 +977,69 @@
         const isFooterScaledB = Boolean(woFix.footer_scale && woFix.footer_scale[String(pIdx)]);
         if (isGrade8 || isFooterScaledB) continue;
         const hasBottomOverflow = (plan.bottom_overflow_pages && plan.bottom_overflow_pages.includes(pIdx)) ||
-                                  (plan.id === 'plan_g12_2_4' && pIdx === 1) || 
                                   (plan.id === 'plan_g12_10_7' && pIdx === 3) || 
                                   (plan.id === 'plan_g12_10_8' && pIdx === 2);
+
+        // Fix clipped green rule box on plan_g12_2_4 page 2 (original Word PDF clipped text below y=841.9pt)
+        if (plan.id === 'plan_g12_2_4' && pIdx === 1) {
+          p.drawRectangle({ x: 207.2, y: 0.0, width: 177.5, height: 80.0, color: PDFLib.rgb(1, 1, 1) });
+          p.drawLine({
+            start: { x: 206.2, y: pageH - 781.2 },
+            end: { x: 389.7, y: pageH - 781.2 },
+            thickness: 0.48,
+            color: PDFLib.rgb(0, 0, 0),
+          });
+          try {
+            const boxW = 175.0, boxH = 86.0, sc = 3;
+            const bCanvas = document.createElement('canvas');
+            bCanvas.width = Math.round(boxW * sc);
+            bCanvas.height = Math.round(boxH * sc);
+            const bctx = bCanvas.getContext('2d');
+            bctx.scale(sc, sc);
+            const rad = 11.0;
+            bctx.beginPath();
+            bctx.moveTo(rad, 1);
+            bctx.lineTo(boxW - rad, 1);
+            bctx.quadraticCurveTo(boxW - 1, 1, boxW - 1, rad);
+            bctx.lineTo(boxW - 1, boxH - rad);
+            bctx.quadraticCurveTo(boxW - 1, boxH - 1, boxW - rad, boxH - 1);
+            bctx.lineTo(rad, boxH - 1);
+            bctx.quadraticCurveTo(1, boxH - 1, 1, boxH - rad);
+            bctx.lineTo(1, rad);
+            bctx.quadraticCurveTo(1, 1, rad, 1);
+            bctx.closePath();
+            bctx.fillStyle = '#ffffff';
+            bctx.fill();
+            bctx.lineWidth = 1.1;
+            bctx.strokeStyle = '#70AD47';
+            bctx.stroke();
+
+            bctx.fillStyle = '#000000';
+            bctx.textBaseline = 'top';
+            bctx.font = 'bold 9.5px "Khmer OS Siemreap", "Noto Sans Khmer", sans-serif';
+            const titleTxt = 'វិធានៈ';
+            bctx.fillText(titleTxt, 11, 5.5);
+            const tw = bctx.measureText(titleTxt).width;
+            bctx.fillRect(11, 18.0, tw, 0.7);
+
+            bctx.font = '8.5px "Khmer OS Siemreap", "Noto Sans Khmer", sans-serif';
+            bctx.fillText('ដើម្បីគណនាលីមីតរាងមិនកំណត់', 11, 26);
+            bctx.font = '7.5px serif';
+            bctx.fillText('∞', 143.5, 22);
+            bctx.fillRect(142.5, 30.5, 7.5, 0.6);
+            bctx.fillText('∞', 143.5, 31.5);
+
+            bctx.font = '8.5px "Khmer OS Siemreap", "Noto Sans Khmer", sans-serif';
+            bctx.fillText('គេត្រូវដាក់តួដែលមានដឺក្រេធំជាងគេ', 11, 42);
+            bctx.fillText('នៅភាគយក និងភាគបែងជាកត្តារួម', 11, 56);
+            bctx.fillText('រួចសម្រួលកត្តារួមចោល។', 11, 70);
+
+            const boxImg = await doc.embedPng(b64ToUint8(bCanvas.toDataURL('image/png')));
+            p.drawImage(boxImg, { x: 208.2, y: pageH - 806.0, width: boxW, height: boxH });
+          } catch (boxErr) {
+            console.warn('Error redrawing g12_2_4 box:', boxErr);
+          }
+        }
 
         // In Grade 11, only redact old Sisowath footer/teacher line if page does NOT have content/table reaching bottom!
         if (isLatexG11 && !hasBottomOverflow) {

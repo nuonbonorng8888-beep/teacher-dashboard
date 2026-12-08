@@ -214,6 +214,8 @@ def calibrate(plan):
     if fscale:
         fixes["footer_scale"] = fscale
         skip = {k: v for k, v in skip.items() if k not in fscale}
+    if plan.get("id") == "plan_g12_2_4" and "1" in skip:
+        del skip["1"]
     if skip:
         fixes["footer_skip"] = skip
     if not isinstance(plan.get("cover_font_pt"), (int, float)):
@@ -270,6 +272,8 @@ def g12_footer_scales(plan, doc):
         return {}
     out = {}
     for i, pg in enumerate(doc):
+        if plan.get("id") == "plan_g12_2_4" and i == 1:
+            continue  # green rule box on p1 is cleanly replaced inside applyPdfCustomStampsCore
         H = pg.rect.height
         low_w = [w for w in pg.get_text("words", clip=pymupdf.INFINITE_RECT())
                  if w[3] > H - 32 and w[1] > 65]
