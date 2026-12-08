@@ -980,23 +980,23 @@
                                   (plan.id === 'plan_g12_10_7' && pIdx === 3) || 
                                   (plan.id === 'plan_g12_10_8' && pIdx === 2);
 
-        // Fix clipped green rule box on plan_g12_2_4 page 2 (original Word PDF clipped text below y=841.9pt)
+        // Fix clipped green rule box on plan_g12_2_4 page 2: fit completely inside Column 2 above table bottom (y=781.2)
         if (plan.id === 'plan_g12_2_4' && pIdx === 1) {
           p.drawRectangle({ x: 206.5, y: -25.0, width: 179.0, height: 105.0, color: PDFLib.rgb(1, 1, 1) });
           p.drawLine({
-            start: { x: 206.2, y: pageH - 781.2 },
-            end: { x: 389.7, y: pageH - 781.2 },
+            start: { x: 205.7, y: pageH - 781.2 },
+            end: { x: 390.2, y: pageH - 781.2 },
             thickness: 0.48,
             color: PDFLib.rgb(0, 0, 0),
           });
           try {
-            const boxW = 175.0, boxH = 86.0, sc = 3;
+            const boxW = 178.0, boxH = 61.0, sc = 3;
             const bCanvas = document.createElement('canvas');
             bCanvas.width = Math.round(boxW * sc);
             bCanvas.height = Math.round(boxH * sc);
             const bctx = bCanvas.getContext('2d');
             bctx.scale(sc, sc);
-            const rad = 11.0;
+            const rad = 9.0;
             bctx.beginPath();
             bctx.moveTo(rad, 1);
             bctx.lineTo(boxW - rad, 1);
@@ -1016,26 +1016,40 @@
 
             bctx.fillStyle = '#000000';
             bctx.textBaseline = 'top';
-            bctx.font = 'bold 9.5px "Khmer OS Siemreap", "Noto Sans Khmer", sans-serif';
+            bctx.font = 'bold 8.5px "Khmer OS Siemreap", "Noto Sans Khmer", sans-serif';
             const titleTxt = 'វិធានៈ';
-            bctx.fillText(titleTxt, 11, 5.5);
+            bctx.fillText(titleTxt, 9, 4.0);
             const tw = bctx.measureText(titleTxt).width;
-            bctx.fillRect(11, 18.0, tw, 0.7);
+            bctx.fillRect(9, 15.0, tw, 0.7);
 
-            bctx.font = '8.5px "Khmer OS Siemreap", "Noto Sans Khmer", sans-serif';
-            bctx.fillText('ដើម្បីគណនាលីមីតរាងមិនកំណត់', 11, 26);
-            bctx.font = '7.5px serif';
-            bctx.fillText('∞', 143.5, 22);
-            bctx.fillRect(142.5, 30.5, 7.5, 0.6);
-            bctx.fillText('∞', 143.5, 31.5);
+            const drawLineFit = (txt, x, y, maxW) => {
+              bctx.font = '7.6px "Khmer OS Siemreap", "Noto Sans Khmer", sans-serif';
+              const w = bctx.measureText(txt).width;
+              if (w > maxW) {
+                bctx.save();
+                bctx.translate(x, y);
+                bctx.scale(maxW / w, 1);
+                bctx.fillText(txt, 0, 0);
+                bctx.restore();
+                return maxW;
+              }
+              bctx.fillText(txt, x, y);
+              return w;
+            };
 
-            bctx.font = '8.5px "Khmer OS Siemreap", "Noto Sans Khmer", sans-serif';
-            bctx.fillText('គេត្រូវដាក់តួដែលមានដឺក្រេធំជាងគេ', 11, 42);
-            bctx.fillText('នៅភាគយក និងភាគបែងជាកត្តារួម', 11, 56);
-            bctx.fillText('រួចសម្រួលកត្តារួមចោល។', 11, 70);
+            const line1Txt = 'ដើម្បីគណនាលីមីតរាងមិនកំណត់';
+            const w1 = drawLineFit(line1Txt, 9, 18.5, boxW - 30);
+            const fx = 9 + w1 + 4.5;
+            bctx.font = '7.0px serif';
+            bctx.fillText('∞', fx + 1.0, 15.5);
+            bctx.fillRect(fx, 23.0, 7.0, 0.6);
+            bctx.fillText('∞', fx + 1.0, 23.8);
+
+            drawLineFit('គេត្រូវដាក់តួដែលមានដឺក្រេធំជាងគេនៅ', 9, 31.8, boxW - 18);
+            drawLineFit('ភាគយក និងភាគបែងជាកត្តា រួចសម្រួលកត្តារួមចោល។', 9, 44.2, boxW - 18);
 
             const boxImg = await doc.embedPng(b64ToUint8(bCanvas.toDataURL('image/png')));
-            p.drawImage(boxImg, { x: 208.2, y: pageH - 806.0, width: boxW, height: boxH });
+            p.drawImage(boxImg, { x: 208.5, y: pageH - 779.0, width: boxW, height: boxH });
           } catch (boxErr) {
             console.warn('Error redrawing g12_2_4 box:', boxErr);
           }
