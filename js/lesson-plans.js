@@ -116,8 +116,8 @@
         this.savedCadence = localStorage.getItem('ngs_custom_cadence') || 'auto_fit_range';
 
         const saved = localStorage.getItem(this.storageKey);
-        if (saved) {
-          const customMap = JSON.parse(saved);
+        const customMap = saved ? JSON.parse(saved) : null;
+        if (customMap) {
           this.plans.forEach(p => {
             if (customMap[p.id]) {
               if (customMap[p.id].date) {
@@ -146,6 +146,7 @@
 
         // Sync default grade classes if not customized
         const savedG8Class = localStorage.getItem('ngs_custom_class_g8');
+        const savedG11Class = localStorage.getItem('ngs_custom_class_g11');
         const savedG12Class = localStorage.getItem('ngs_custom_class_g12');
         const savedG9Class = localStorage.getItem('ngs_custom_class_g9');
         this.plans.forEach(p => {
@@ -157,6 +158,10 @@
             if (!customMap || !customMap[p.id] || !customMap[p.id].class_name) {
               p.class_name = savedG9Class;
             }
+          } else if (p.grade === 'ថ្នាក់ទី ១១' && savedG11Class) {
+            if (!customMap || !customMap[p.id] || !customMap[p.id].class_name) {
+              p.class_name = savedG11Class;
+            }
           } else if (p.grade === 'ថ្នាក់ទី ១២' && savedG12Class) {
             if (!customMap || !customMap[p.id] || !customMap[p.id].class_name) {
               p.class_name = savedG12Class;
@@ -167,6 +172,8 @@
         console.warn('Failed to load saved lesson plan customizations:', err);
       }
 
+      const sbCount = document.getElementById('sidebarLessonPlanCount');
+      if (sbCount) sbCount.textContent = String(this.plans.length);
       this.render();
       this.bindEvents();
     }
@@ -187,6 +194,7 @@
       } catch (e) {}
       this.activeChapter = 'all';
       this.searchQuery = '';
+      this.printHubSelectedChapters.clear();
       
       // Update default class based on grade
       if (grade === 'ថ្នាក់ទី ៨') {
@@ -756,15 +764,15 @@
       // shrinks away from content that must stay. Key: "pageIdx|zone|n".
       const woFix = (typeof window !== 'undefined' && window.NGS_WHITEOUT_FIX && window.NGS_WHITEOUT_FIX[plan.id]) || {};
       const woCount = {};
-      // Draw a whiteout box; returns the box actually used {x, y, width, height}.
-      const whiteout = (page, pIdx, zone, x, y, width, height) => {
+      // Draw a whiteout box (or tinted fillRgb to match shaded cover boxes); returns {x, y, width, height}.
+      const whiteout = (page, pIdx, zone, x, y, width, height, fillRgb = [1, 1, 1]) => {
         const k = `${pIdx}|${zone}`;
         const n = woCount[k] || 0;
         woCount[k] = n + 1;
         const fx = woFix[`${k}|${n}`];
         const box = fx ? { x: fx[0], y: fx[1], width: fx[2], height: fx[3] } : { x, y, width, height };
         if (box.width > 0.5 && box.height > 0.5) {
-          page.drawRectangle({ ...box, color: PDFLib.rgb(1, 1, 1) });
+          page.drawRectangle({ ...box, color: PDFLib.rgb(fillRgb[0], fillRgb[1], fillRgb[2]) });
         }
         return box;
       };
@@ -876,10 +884,12 @@
             /^plan_g12_4_/.test(plan.id)
           );
 
-          const hasHighTable = (plan.high_table_pages && plan.high_table_pages.includes(pIdx)) || (pIdx > 0);
+          const isLatexG11 = isGrade11 && plan.header_type === 'g11_latex';
+          const hasHighTable = (plan.high_table_pages && plan.high_table_pages.includes(pIdx)) || (!isLatexG11 && pIdx > 0);
           if (isGrade11) {
-            // Grade 11: Sisowath header extends down to y0=69.86pt; content starts at y0>=72.3pt
-            whiteout(p, pIdx, 'header', 45.0, pageH - 71.0, pageW - 90.0, 71.0);
+            // Grade 11: g11_latex orange rule ends at y=73.1 (body >=85.4); older Sisowath header ends at y=69.86
+            const hdrH = isLatexG11 ? 76.0 : 71.0;
+            whiteout(p, pIdx, 'header', 45.0, pageH - hdrH, pageW - 90.0, hdrH);
             if (logoImg) {
               p.drawImage(logoImg, { x: 65.0, y: pageH - 52.0, width: 22.0, height: 22.0 });
             }
@@ -948,8 +958,11 @@
                                   (plan.id === 'plan_g12_10_7' && pIdx === 3) || 
                                   (plan.id === 'plan_g12_10_8' && pIdx === 2);
 
-        // In Grade 11, only redact old Sisowath teacher line if page does NOT have content/table reaching bottom!
-        if (isGrade11 && !hasBottomOverflow) {
+        // In Grade 11, only redact old Sisowath footer/teacher line if page does NOT have content/table reaching bottom!
+        const isLatexG11 = isGrade11 && plan.header_type === 'g11_latex';
+        if (isLatexG11 && !hasBottomOverflow) {
+          whiteout(p, pIdx, 'footer-wo', 45.0, 34.0, pageW - 90.0, 26.0);
+        } else if (isGrade11 && !hasBottomOverflow) {
           whiteout(p, pIdx, 'footer-wo', 60.0, 60.0, 495.0, 38.0);
         }
 
@@ -1021,7 +1034,9 @@
         // Match the original document: same font (Khmer OS Siemreap, regular) and same point size
         // as the cover-page values, measured per PDF by scripts/calibrate_whiteouts.py.
         // Canvas renders 30px text in a 64px-high image, so image height = 64/30 x font size (pt).
-        const coverFontPt = (typeof woFix.cover_font_pt === 'number') ? woFix.cover_font_pt : (isGrade11 ? 11.0 : 10.0);
+        const coverFontPt = (typeof plan.cover_font_pt === 'number') ? plan.cover_font_pt : ((typeof woFix.cover_font_pt === 'number') ? woFix.cover_font_pt : (isGrade11 ? 11.0 : 10.0));
+        const coverRowH = (typeof plan.cover_row_h === 'number') ? plan.cover_row_h : 20.0;
+        const coverBgRgb = (Array.isArray(plan.cover_bg_rgb) && plan.cover_bg_rgb.length === 3) ? plan.cover_bg_rgb : [1, 1, 1];
         const COVER_FONT = '30px "Khmer OS Siemreap", "Noto Sans Khmer", sans-serif';
         const coverImgH = coverFontPt * 64 / 30;
 
@@ -1059,40 +1074,40 @@
 
         // A. Class Name (Natural aspect ratio, zero font squishing)
         if (plan.class_name && !useGrid) {
-          const class_h = 20.0;
+          const class_h = coverRowH;
           const classImg = await makeTextImg(plan.class_name, COVER_FONT, '#000000', coverImgH);
           const class_x = (typeof plan.class_x === 'number') ? plan.class_x : (isGrade11 ? 215.0 : 238.0);
           const class_y_top = (typeof plan.class_y0 === 'number') ? plan.class_y0 : (isGrade8 ? 77.1 : (isGrade11 ? 195.0 : 78.7));
           const class_y_bottom = pageH - class_y_top - class_h;
 
           // Whiteout only the value slot after the colon
-          const classBox = whiteout(coverPage, coverIdx, 'cover-class', class_x, class_y_bottom, 240.0, class_h);
+          const classBox = whiteout(coverPage, coverIdx, 'cover-class', class_x, class_y_bottom, 240.0, class_h, coverBgRgb);
           drawTextInBox(coverPage, classImg, classBox);
         }
 
         // B. Date (Natural aspect ratio, zero font squishing)
         if (plan.date_khmer && !useGrid) {
-          const date_h = 20.0;
+          const date_h = coverRowH;
           const dateImg = await makeTextImg(plan.date_khmer, COVER_FONT, '#000000', coverImgH);
           const date_x = (typeof plan.date_x === 'number') ? plan.date_x : (isGrade11 ? 215.0 : 238.0);
           const date_y_top = (typeof plan.box_y0 === 'number') ? plan.box_y0 : (isGrade8 ? 140.1 : (isGrade11 ? 239.0 : 151.8));
           const date_y_bottom = pageH - date_y_top - date_h;
 
           // Whiteout old date dots after the colon
-          const dateBox = whiteout(coverPage, coverIdx, 'cover-date', date_x, date_y_bottom, 320.0, date_h);
+          const dateBox = whiteout(coverPage, coverIdx, 'cover-date', date_x, date_y_bottom, 320.0, date_h, coverBgRgb);
           drawTextInBox(coverPage, dateImg, dateBox);
         }
 
         // C. Teacher Name (Natural aspect ratio, zero font squishing)
         if (plan.teacher && !useGrid) {
-          const teacher_h = 20.0;
+          const teacher_h = coverRowH;
           const teacherImg = await makeTextImg(teacherFullName, COVER_FONT, '#000000', coverImgH);
           const teacher_x = (typeof plan.teacher_x === 'number') ? plan.teacher_x : (isGrade11 ? 215.0 : 238.0);
           const teacher_y_top = (typeof plan.teacher_y0 === 'number') ? plan.teacher_y0 : (isGrade8 ? 161.1 : (isGrade11 ? 217.0 : 170.1));
           const teacher_y_bottom = pageH - teacher_y_top - teacher_h;
 
           // Whiteout old dots after the colon (x >= 238.0)
-          const teacherBox = whiteout(coverPage, coverIdx, 'cover-teacher', teacher_x, teacher_y_bottom, 320.0, teacher_h);
+          const teacherBox = whiteout(coverPage, coverIdx, 'cover-teacher', teacher_x, teacher_y_bottom, 320.0, teacher_h, coverBgRgb);
           drawTextInBox(coverPage, teacherImg, teacherBox);
         }
 

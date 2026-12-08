@@ -111,6 +111,8 @@ def fit(R0, els, zone, page_w, drop_old_line=False):
     keep, remove = [], []
     for kind, e in els:
         e = thick(e)
+        if kind == "fill" and e.contains(R0):
+            continue
         old_header_line = (drop_old_line and zone == "header" and kind == "line" and e.height < 2.5
                            and e.width > 0.6 * page_w and e.y1 < R0.y1 + MAX_GROW)
         if old_header_line:
@@ -134,6 +136,8 @@ def fit(R0, els, zone, page_w, drop_old_line=False):
     # elements newly touched by growth are re-classified as keep unless fully covered
     for kind, e in els:
         e = thick(e)
+        if kind == "fill" and e.contains(R):
+            continue
         if any(e == r for r in remove) or not touches(e, R) or touches(e, R0):
             continue
         if not R.contains(e):
@@ -173,9 +177,9 @@ def calibrate(plan):
             continue
         if pi not in cache:
             cache[pi] = elements(doc[pi])
-        # JS draws a NEW header line only where hasHighTable is false (page 0, unless listed);
+        # JS draws a NEW header line only where hasHighTable is false (page 0, or every page for g11_latex, unless listed);
         # elsewhere the old separator line is the page's only line, so keep it.
-        new_line_drawn = pi == 0 and 0 not in (plan.get("high_table_pages") or [])
+        new_line_drawn = (pi == 0 or plan.get("header_type") == "g11_latex") and pi not in (plan.get("high_table_pages") or [])
         R = fit(R0, cache[pi], zone, sizes[pi][0], drop_old_line=new_line_drawn)
         if zone == "header" and new_line_drawn and n == 0:
             rem_rules = [e for kind, e in cache[pi] if kind == "line" and 58 < e.y0 < 67 and e.width > 0.5 * sizes[pi][0] and e.y0 > R.y1 - 0.2]
@@ -208,9 +212,10 @@ def calibrate(plan):
     skip = footer_skip(doc)
     if skip:
         fixes["footer_skip"] = skip
-    pt = cover_font_pt(plan, doc)
-    if pt:
-        fixes["cover_font_pt"] = pt
+    if not isinstance(plan.get("cover_font_pt"), (int, float)):
+        pt = cover_font_pt(plan, doc)
+        if pt:
+            fixes["cover_font_pt"] = pt
     return fixes, notes
 
 

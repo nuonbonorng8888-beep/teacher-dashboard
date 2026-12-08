@@ -60,9 +60,12 @@ def stamp_rects(plan, n_pages, sizes):
     compact = g12 and (plan.get("header_type") == "compact"
                        or re.match(r"^plan_g12_2_", pid)
                        or re.match(r"^plan_g12_4_", pid))
+    latex_g11 = g11 and plan.get("header_type") == "g11_latex"
     for i in range(n_pages):
         W, H = sizes[i]
-        if g11:
+        if latex_g11:
+            out.append((i, "header", R(H, 45, H - 76, W - 90, 76)))
+        elif g11:
             out.append((i, "header", R(H, 45, H - 71, W - 90, 71)))
         elif g12 and compact:
             out.append((i, "header", R(H, 45, H - 49, W - 90, 49)))
@@ -72,7 +75,9 @@ def stamp_rects(plan, n_pages, sizes):
                     (i, "header", R(H, 340, H - 60.5, W - 385, 3.5))]
         overflow = (i in (plan.get("bottom_overflow_pages") or [])) or \
             (pid, i) in {("plan_g12_2_4", 1), ("plan_g12_10_7", 3), ("plan_g12_10_8", 2)}
-        if g11 and not overflow:
+        if latex_g11 and not overflow:
+            out.append((i, "footer-wo", R(H, 45, 34, W - 90, 26)))
+        elif g11 and not overflow:
             out.append((i, "footer-wo", R(H, 60, 60, 495, 38)))
         if not overflow:
             out.append((i, "footer-line", R(H, 65, 29.7, W - 130, 0.6)))
@@ -84,18 +89,19 @@ def stamp_rects(plan, n_pages, sizes):
     ci = plan.get("cover_page_index") or 0
     if ci < n_pages and not plan.get("no_cover"):
         W, H = sizes[ci]
+        row_h = num(plan.get("cover_row_h"), 20)
         if plan.get("class_name"):
             x = num(plan.get("class_x"), 215 if g11 else 238)
             y0 = num(plan.get("class_y0"), 77.1 if g8 else (195 if g11 else 78.7))
-            out.append((ci, "cover-class", pymupdf.Rect(x, y0, x + 240, y0 + 20)))
+            out.append((ci, "cover-class", pymupdf.Rect(x, y0, x + 240, y0 + row_h)))
         if plan.get("date_khmer"):
             x = num(plan.get("date_x"), 215 if g11 else 238)
             y0 = num(plan.get("box_y0"), 140.1 if g8 else (239 if g11 else 151.8))
-            out.append((ci, "cover-date", pymupdf.Rect(x, y0, x + 320, y0 + 20)))
+            out.append((ci, "cover-date", pymupdf.Rect(x, y0, x + 320, y0 + row_h)))
         if plan.get("teacher"):
             x = num(plan.get("teacher_x"), 215 if g11 else 238)
             y0 = num(plan.get("teacher_y0"), 161.1 if g8 else (217 if g11 else 170.1))
-            out.append((ci, "cover-teacher", pymupdf.Rect(x, y0, x + 320, y0 + 20)))
+            out.append((ci, "cover-teacher", pymupdf.Rect(x, y0, x + 320, y0 + row_h)))
         if plan.get("cover_ch_lbl") and isinstance(plan.get("ch_y0"), (int, float)):
             lx = num(plan.get("ch_lbl_x"), 130.9) - 1.5
             cx = num(plan.get("ch_colon_x"), 226.0)
