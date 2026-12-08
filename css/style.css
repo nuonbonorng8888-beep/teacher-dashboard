@@ -630,3 +630,30 @@ div:where(.swal2-container) button.swal2-styled.swal2-cancel {
 .dark .cal-day-muted {
   color: #475569;
 }
+
+/* ---------------------------------------------------------------------------------------------
+   Standard App Typography & Readable Scale ("អក្សរមិនតូចពេក"):
+   Keep html root at 16px so Tailwind layout spacing stays crisp without overflowing cards,
+   while ensuring Khmer UI text has a comfortable minimum readable font size across all controls.
+   --------------------------------------------------------------------------------------------- */
+:root { --ui-scale: 1.05; }
+html { font-size: 16px; }
+body { font-size: calc(15px * var(--ui-scale)); line-height: 1.65; }
+.text-xs { font-size: calc(13.5px * var(--ui-scale)) !important; line-height: 1.5 !important; }
+.text-sm { font-size: calc(15px * var(--ui-scale)) !important; line-height: 1.55 !important; }
+[class*="text-[8px]"]  { font-size: calc(11px * var(--ui-scale)) !important; }
+[class*="text-[9px]"]  { font-size: calc(11.5px * var(--ui-scale)) !important; }
+[class*="text-[10px]"] { font-size: calc(12px * var(--ui-scale)) !important; }
+[class*="text-[11px]"] { font-size: calc(13px * var(--ui-scale)) !important; }
+[class*="text-[12px]"] { font-size: calc(13.5px * var(--ui-scale)) !important; }
+[class*="text-[13px]"] { font-size: calc(14px * var(--ui-scale)) !important; }
+[class*="text-[14px]"] { font-size: calc(15px * var(--ui-scale)) !important; }
+
+/* Sidebar collapsed rail mode on desktop */
+aside.sidebar-collapsed { width: 5.25rem !important; }
+aside.sidebar-collapsed .sidebar-label,
+aside.sidebar-collapsed .sidebar-badge,
+aside.sidebar-collapsed .sidebar-brand-text,
+aside.sidebar-collapsed .sidebar-profile-text,
+aside.sidebar-collapsed .sidebar-footer-card { display: none !important; }
+aside.sidebar-collapsed .nav-link { justify-content: center !important; padding-left: 0.75rem !important; padding-right: 0.75rem !important; }

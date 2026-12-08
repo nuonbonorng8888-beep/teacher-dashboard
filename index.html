@@ -50,139 +50,134 @@
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
   <!-- Custom Styles -->
-  <link rel="stylesheet" href="css/style.css?v=8.0">
+  <link rel="stylesheet" href="css/style.css?v=8.2">
+  <script src="js/ui-scale.js?v=2"></script>
 </head>
 <body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col md:flex-row antialiased">
 
-  <!-- ==================== LEFT SIDEBAR (TASKLY PASTEL FLOATING STYLE) ==================== -->
-  <aside id="tasklySidebar" class="w-full md:w-64 bg-white dark:bg-slate-800 m-2 md:m-4 md:mr-0 rounded-[28px] border border-slate-200/80 dark:border-slate-700/80 shrink-0 flex flex-col z-30 transition-all duration-300 shadow-sm relative">
+  <!-- Mobile Drawer Backdrop -->
+  <div id="mobileSidebarBackdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 hidden md:hidden transition-opacity"></div>
+
+  <!-- ==================== LEFT SIDEBAR / MOBILE APP DRAWER ==================== -->
+  <aside id="tasklySidebar" class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full md:translate-x-0 md:static md:w-64 lg:w-72 bg-white dark:bg-slate-800 m-0 md:m-4 md:mr-0 rounded-r-3xl md:rounded-[28px] border border-slate-200/80 dark:border-slate-700/80 shrink-0 flex flex-col transition-all duration-300 shadow-xl md:shadow-sm">
     
-    <!-- Taskly App Brand Header -->
+    <!-- App Brand Header -->
     <div class="p-5 pb-3 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <!-- 3D Soft Purple Checkbox Icon -->
-        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#7B70F5] to-[#5C4EE5] shadow-lg shadow-purple-500/25 flex items-center justify-center text-white text-base">
-          <i class="fa-solid fa-check stroke-[3]"></i>
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#7B70F5] to-[#5C4EE5] shadow-lg shadow-purple-500/25 flex items-center justify-center text-white text-lg shrink-0">
+          <i class="fa-solid fa-graduation-cap"></i>
         </div>
-        <div>
+        <div class="sidebar-brand-text min-w-0">
           <div class="flex items-center gap-1.5">
-            <h2 class="font-extrabold text-xl tracking-tight text-slate-800 dark:text-white font-poppins">Taskly</h2>
-            <span class="px-1.5 py-0.5 text-[9px] font-black tracking-wider uppercase rounded-md bg-[#EEEDFE] dark:bg-purple-950 text-[#7065F0] dark:text-purple-300">NGS</span>
+            <h2 class="font-extrabold text-lg tracking-tight text-slate-800 dark:text-white truncate">NGS App</h2>
+            <span class="px-2 py-0.5 text-xs font-extrabold uppercase rounded-md bg-[#EEEDFE] dark:bg-purple-950 text-[#7065F0] dark:text-purple-300">2026</span>
           </div>
-          <p class="text-[11px] text-slate-400 font-medium">Math Dashboard</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 font-medium truncate">ប្រព័ន្ធគ្រប់គ្រងគ្រូបង្រៀន</p>
         </div>
       </div>
       <!-- Mobile Close Button -->
-      <button id="btnMobileSidebarClose" class="md:hidden text-slate-400 hover:text-slate-600 p-1">
+      <button id="btnMobileSidebarClose" type="button" class="md:hidden w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-200 hover:bg-slate-200 flex items-center justify-center shrink-0">
         <i class="fa-solid fa-xmark text-lg"></i>
       </button>
     </div>
 
     <!-- Teacher Identity Chip (Sidebar) -->
     <div class="px-4 py-2">
-      <div class="flex items-center gap-2.5 p-2 bg-[#F8F7FD] dark:bg-slate-700/50 rounded-2xl border border-purple-100/60 dark:border-slate-700/50">
+      <div onclick="window.switchTab && window.switchTab('settings')" class="flex items-center gap-3 p-2.5 bg-[#F8F7FD] dark:bg-slate-700/50 rounded-2xl border border-purple-100/60 dark:border-slate-700/50 cursor-pointer hover:border-purple-300 transition">
         <div class="relative shrink-0">
-          <img id="userAvatar" src="teacher-profile.jpg?v=1.0" alt="Avatar" class="w-9 h-9 rounded-xl bg-purple-100 dark:bg-purple-900 border border-purple-300 dark:border-purple-600 object-cover shadow-sm">
-          <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 bg-emerald-500 border-2 border-white dark:border-slate-800 rounded-full"></span>
+          <img id="userAvatar" src="teacher-profile.jpg?v=1.0" alt="Avatar" class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900 border border-purple-300 dark:border-purple-600 object-cover shadow-sm">
+          <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald-500 border-2 border-white dark:border-slate-800 rounded-full"></span>
         </div>
-        <div class="overflow-hidden min-w-0">
-          <h3 id="userDisplayName" class="font-bold text-xs text-slate-800 dark:text-white truncate">នួន បូណង</h3>
-          <p id="userRole" class="text-[10px] text-purple-600 dark:text-purple-400 font-medium truncate">គ្រូបង្រៀនគណិតវិទ្យា NGS</p>
+        <div class="sidebar-profile-text overflow-hidden min-w-0">
+          <h3 id="userDisplayName" class="font-bold text-sm text-slate-800 dark:text-white truncate">លោកគ្រូ នួន បូណង</h3>
+          <p id="userRole" class="text-xs text-purple-600 dark:text-purple-400 font-medium truncate">គ្រូបង្រៀនគណិតវិទ្យា NGS</p>
         </div>
       </div>
     </div>
 
     <!-- Navigation Menu Items -->
     <div class="flex-1 overflow-y-auto px-3 py-2 space-y-1">
-      <button data-tab="dashboard" class="nav-link nav-active w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl font-semibold text-sm transition">
-        <i class="fa-solid fa-house w-4 text-center"></i>
-        <span>Dashboard (ផ្ទាំងដើម)</span>
+      <button data-tab="dashboard" class="nav-link nav-active w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition whitespace-nowrap">
+        <i class="fa-solid fa-house w-5 text-center shrink-0"></i>
+        <span class="sidebar-label truncate">ផ្ទាំងដើម (Home)</span>
       </button>
-      <button data-tab="lessonplans" class="nav-link w-full flex items-center justify-between px-4 py-3 rounded-2xl font-medium text-sm text-slate-600 dark:text-slate-300 hover:bg-[#F8F7FD] dark:hover:bg-slate-700/50 transition">
-        <div class="flex items-center gap-3.5">
-          <i class="fa-regular fa-clipboard w-4 text-center text-[#7065F0]"></i>
-          <span>Tasks (កិច្ចតែងការ)</span>
+      <button data-tab="lessonplans" class="nav-link w-full flex items-center justify-between gap-2 px-4 py-3 rounded-2xl font-semibold text-sm text-slate-700 dark:text-slate-200 hover:bg-[#F8F7FD] dark:hover:bg-slate-700/50 transition whitespace-nowrap">
+        <div class="flex items-center gap-3 min-w-0">
+          <i class="fa-regular fa-clipboard w-5 text-center text-[#7065F0] shrink-0"></i>
+          <span class="sidebar-label truncate">កិច្ចតែងការ</span>
         </div>
-        <span id="sidebarLessonPlanCount" class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-[#EEEDFE] text-[#7065F0] dark:bg-purple-950 dark:text-purple-300">298</span>
+        <span id="sidebarLessonPlanCount" class="sidebar-badge px-2.5 py-0.5 text-xs font-bold rounded-full bg-[#EEEDFE] text-[#7065F0] dark:bg-purple-950 dark:text-purple-300 shrink-0">298</span>
       </button>
-      <button data-tab="schedule" class="nav-link w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl font-medium text-sm text-slate-600 dark:text-slate-300 hover:bg-[#F8F7FD] dark:hover:bg-slate-700/50 transition">
-        <i class="fa-regular fa-calendar-days w-4 text-center text-[#7065F0]"></i>
-        <span>Calendar (កាលវិភាគ)</span>
-      </button>
-      <button data-tab="portfolio" class="nav-link w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl font-medium text-sm text-slate-600 dark:text-slate-300 hover:bg-[#F8F7FD] dark:hover:bg-slate-700/50 transition">
-        <i class="fa-regular fa-folder-open w-4 text-center text-[#7065F0]"></i>
-        <span>Projects (ស្នាដៃ)</span>
-      </button>
-      <button data-tab="attendance" class="nav-link w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl font-medium text-sm text-slate-600 dark:text-slate-300 hover:bg-[#F8F7FD] dark:hover:bg-slate-700/50 transition">
-        <i class="fa-solid fa-user-group w-4 text-center text-[#7065F0]"></i>
-        <span>Team (វត្តមានសិស្ស)</span>
-      </button>
-      <button data-tab="grades" class="nav-link w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl font-medium text-sm text-slate-600 dark:text-slate-300 hover:bg-[#F8F7FD] dark:hover:bg-slate-700/50 transition">
-        <i class="fa-solid fa-chart-simple w-4 text-center text-[#7065F0]"></i>
-        <span>Reports (ពិន្ទុ & របាយការណ៍)</span>
-      </button>
-      <button data-tab="questionbank" class="nav-link w-full flex items-center justify-between px-4 py-3 rounded-2xl font-medium text-sm text-slate-600 dark:text-slate-300 hover:bg-[#F8F7FD] dark:hover:bg-slate-700/50 transition">
-        <div class="flex items-center gap-3.5">
-          <i class="fa-solid fa-book-open-reader w-4 text-center text-[#7065F0]"></i>
-          <span>ធនាគារសំណួរ</span>
+      <button data-tab="questionbank" class="nav-link w-full flex items-center justify-between gap-2 px-4 py-3 rounded-2xl font-semibold text-sm text-slate-700 dark:text-slate-200 hover:bg-[#F8F7FD] dark:hover:bg-slate-700/50 transition whitespace-nowrap">
+        <div class="flex items-center gap-3 min-w-0">
+          <i class="fa-solid fa-book-open-reader w-5 text-center text-[#7065F0] shrink-0"></i>
+          <span class="sidebar-label truncate">ធនាគារសំណួរ</span>
         </div>
-        <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">5.4K</span>
+        <span class="sidebar-badge px-2.5 py-0.5 text-xs font-bold rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 shrink-0">5.4K</span>
       </button>
-      <button data-tab="slides" class="nav-link w-full flex items-center justify-between px-4 py-3 rounded-2xl font-medium text-sm text-slate-600 dark:text-slate-300 hover:bg-[#F8F7FD] dark:hover:bg-slate-700/50 transition">
-        <div class="flex items-center gap-3.5">
-          <i class="fa-solid fa-person-chalkboard w-4 text-center text-[#7065F0]"></i>
-          <span>ស្លាយបង្រៀន PPTX</span>
+      <button data-tab="slides" class="nav-link w-full flex items-center justify-between gap-2 px-4 py-3 rounded-2xl font-semibold text-sm text-slate-700 dark:text-slate-200 hover:bg-[#F8F7FD] dark:hover:bg-slate-700/50 transition whitespace-nowrap">
+        <div class="flex items-center gap-3 min-w-0">
+          <i class="fa-solid fa-person-chalkboard w-5 text-center text-[#7065F0] shrink-0"></i>
+          <span class="sidebar-label truncate">ស្លាយបង្រៀន PPTX</span>
         </div>
-        <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300">១២</span>
+        <span class="sidebar-badge px-2.5 py-0.5 text-xs font-bold rounded-full bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 shrink-0">១២</span>
       </button>
-      <button data-tab="mathgames" class="nav-link w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl font-medium text-sm text-slate-600 dark:text-slate-300 hover:bg-[#F8F7FD] dark:hover:bg-slate-700/50 transition">
-        <i class="fa-solid fa-gamepad w-4 text-center text-[#7065F0]"></i>
-        <span>ល្បែងសិក្សា 🎮</span>
+      <button data-tab="schedule" class="nav-link w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-sm text-slate-700 dark:text-slate-200 hover:bg-[#F8F7FD] dark:hover:bg-slate-700/50 transition whitespace-nowrap">
+        <i class="fa-regular fa-calendar-days w-5 text-center text-[#7065F0] shrink-0"></i>
+        <span class="sidebar-label truncate">កាលវិភាគបង្រៀន</span>
       </button>
-      <button data-tab="tools" class="nav-link w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl font-medium text-sm text-slate-600 dark:text-slate-300 hover:bg-[#F8F7FD] dark:hover:bg-slate-700/50 transition">
-        <i class="fa-solid fa-toolbox w-4 text-center text-[#7065F0]"></i>
-        <span>ឧបករណ៍បង្រៀន</span>
+      <button data-tab="attendance" class="nav-link w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-sm text-slate-700 dark:text-slate-200 hover:bg-[#F8F7FD] dark:hover:bg-slate-700/50 transition whitespace-nowrap">
+        <i class="fa-solid fa-user-group w-5 text-center text-[#7065F0] shrink-0"></i>
+        <span class="sidebar-label truncate">វត្តមានសិស្ស</span>
       </button>
-      <button data-tab="settings" class="nav-link w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl font-medium text-sm text-slate-600 dark:text-slate-300 hover:bg-[#F8F7FD] dark:hover:bg-slate-700/50 transition">
-        <i class="fa-solid fa-gear w-4 text-center text-[#7065F0]"></i>
-        <span>Settings (ការកំណត់)</span>
+      <button data-tab="grades" class="nav-link w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-sm text-slate-700 dark:text-slate-200 hover:bg-[#F8F7FD] dark:hover:bg-slate-700/50 transition whitespace-nowrap">
+        <i class="fa-solid fa-chart-simple w-5 text-center text-[#7065F0] shrink-0"></i>
+        <span class="sidebar-label truncate">ពិន្ទុ & របាយការណ៍</span>
+      </button>
+      <button data-tab="mathgames" class="nav-link w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-sm text-slate-700 dark:text-slate-200 hover:bg-[#F8F7FD] dark:hover:bg-slate-700/50 transition whitespace-nowrap">
+        <i class="fa-solid fa-gamepad w-5 text-center text-[#7065F0] shrink-0"></i>
+        <span class="sidebar-label truncate">ល្បែងសិក្សា 🎮</span>
+      </button>
+      <button data-tab="tools" class="nav-link w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-sm text-slate-700 dark:text-slate-200 hover:bg-[#F8F7FD] dark:hover:bg-slate-700/50 transition whitespace-nowrap">
+        <i class="fa-solid fa-toolbox w-5 text-center text-[#7065F0] shrink-0"></i>
+        <span class="sidebar-label truncate">ឧបករណ៍បង្រៀន</span>
+      </button>
+      <button data-tab="portfolio" class="nav-link w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-sm text-slate-700 dark:text-slate-200 hover:bg-[#F8F7FD] dark:hover:bg-slate-700/50 transition whitespace-nowrap">
+        <i class="fa-regular fa-folder-open w-5 text-center text-[#7065F0] shrink-0"></i>
+        <span class="sidebar-label truncate">ស្នាដៃ & គម្រោង</span>
+      </button>
+      <button data-tab="settings" class="nav-link w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-semibold text-sm text-slate-700 dark:text-slate-200 hover:bg-[#F8F7FD] dark:hover:bg-slate-700/50 transition whitespace-nowrap">
+        <i class="fa-solid fa-gear w-5 text-center text-[#7065F0] shrink-0"></i>
+        <span class="sidebar-label truncate">ការកំណត់ប្រព័ន្ធ</span>
       </button>
     </div>
 
-    <!-- Bottom Promo Card (Exact Pinterest Style with 3D Yellow Star) -->
-    <div class="p-3">
-      <div class="p-4 rounded-3xl bg-gradient-to-br from-[#EEEDFE] to-[#F7F6FE] dark:from-[#1E1F38] dark:to-[#17182C] border border-[#E0DEFB] dark:border-purple-900/40 text-center relative overflow-hidden shadow-sm">
-        <!-- 3D Yellow Star Badge -->
-        <div class="w-12 h-12 mx-auto mb-2 rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 shadow-md shadow-amber-500/30 flex items-center justify-center text-white text-2xl transform hover:rotate-12 transition">
-          ⭐
-        </div>
-        <h4 class="font-extrabold text-xs text-slate-800 dark:text-white">Upgrade to Pro</h4>
-        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-snug">
-          Unlock more features and boost productivity.
-        </p>
-        <button onclick="document.querySelector('[data-tab=\'lessonplans\']').click()" class="mt-3 w-full py-2 px-3 rounded-xl bg-[#7065F0] hover:bg-[#5E52E2] text-white font-bold text-xs shadow-md shadow-purple-500/25 transition">
-          Upgrade Now
-        </button>
+    <!-- Bottom School Quick Card -->
+    <div class="sidebar-footer-card p-3">
+      <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#EEEDFE] to-[#F7F6FE] dark:from-[#1E1F38] dark:to-[#17182C] border border-[#E0DEFB] dark:border-purple-900/40 text-center shadow-xs">
+        <div class="font-extrabold text-xs text-[#5C4EE5] dark:text-purple-300">វិទ្យាល័យព្រះយុគន្ធរ (NGS)</div>
+        <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">ឆ្នាំសិក្សា ២០២៦-២០២៧</p>
       </div>
     </div>
 
     <!-- Collapse Toggle Footer -->
-    <div class="px-5 py-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-400">
-      <button id="btnSidebarCollapse" class="hover:text-purple-600 flex items-center gap-2 font-medium transition">
-        <i class="fa-solid fa-angles-left text-[11px]"></i>
-        <span>Collapse</span>
+    <div class="px-5 py-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500">
+      <button id="btnSidebarCollapse" type="button" class="hidden md:flex hover:text-purple-600 items-center gap-2 font-semibold transition">
+        <i class="fa-solid fa-angles-left"></i>
+        <span class="sidebar-label">បង្រួមម៉ឺនុយ</span>
       </button>
-      <button onclick="window.showStandardDialog({ title: 'កំណត់ទិន្នន័យឡើងវិញ', text: 'តើលោកគ្រូចង់កំណត់ទិន្នន័យឡើងវិញមែនទេ? ទិន្នន័យគំរូដើមនឹងត្រូវបានផ្ទុកឡើងវិញ។', icon: 'warning', showCancel: true, confirmText: 'កំណត់ឡើងវិញ', cancelText: 'បោះបង់', onConfirm: () => { window.appStore.reset(); location.reload(); } })" title="Reset Data" class="hover:text-red-500 transition">
+      <button onclick="window.showStandardDialog({ title: 'កំណត់ទិន្នន័យឡើងវិញ', text: 'តើលោកគ្រូចង់កំណត់ទិន្នន័យឡើងវិញមែនទេ? ទិន្នន័យគំរូដើមនឹងត្រូវបានផ្ទុកឡើងវិញ។', icon: 'warning', showCancel: true, confirmText: 'កំណត់ឡើងវិញ', cancelText: 'បោះបង់', onConfirm: () => { window.appStore.reset(); location.reload(); } })" title="កំណត់ទិន្នន័យឡើងវិញ" class="hover:text-red-500 flex items-center gap-1.5 font-semibold transition ml-auto">
         <i class="fa-solid fa-rotate-right"></i>
+        <span class="md:hidden">កំណត់ឡើងវិញ</span>
       </button>
     </div>
   </aside>
 
   <!-- ==================== MAIN CONTENT AREA ==================== -->
-  <div class="flex-1 flex flex-col min-h-screen overflow-x-hidden">
+  <div class="flex-1 flex flex-col min-h-screen min-w-0 overflow-x-hidden">
     
-    <!-- Top Header Bar -->
-    <header class="bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-700/80 px-4 md:px-8 py-3.5 flex items-center justify-between gap-4 sticky top-0 z-20 transition-colors">
+    <!-- Top App Header Bar -->
+    <header class="bg-white/95 dark:bg-slate-800/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-700/80 px-3 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3 sticky top-0 z-30 transition-colors">
       
       <!-- School Info (Preserved for compatibility) -->
       <div class="hidden">
@@ -190,74 +185,85 @@
         <p id="academicYear">ឆ្នាំសិក្សា ២០២៦-២០២៧</p>
       </div>
 
-      <!-- Left: Floating Pill Search Bar -->
-      <div class="relative flex-1 max-w-md hidden sm:block">
-        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-        <input id="tasklyHeaderSearch" type="text" placeholder="Search tasks, projects, lesson plans..." class="w-full pl-10 pr-4 py-2.5 rounded-full bg-[#F8F7FD] dark:bg-slate-700/60 border border-slate-200/80 dark:border-slate-700 text-xs focus:outline-none focus:border-[#7065F0] focus:bg-white dark:focus:bg-slate-800 transition shadow-xs placeholder:text-slate-400">
-      </div>
-
-      <!-- Center (Mobile Toggle) -->
-      <div class="sm:hidden flex items-center gap-2">
-        <button id="btnMobileSidebarOpen" class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100">
-          <i class="fa-solid fa-bars text-lg"></i>
+      <!-- Left: Mobile Drawer Toggle + Back Home + Active Section Title + Search -->
+      <div class="flex items-center gap-2.5 min-w-0 flex-1">
+        <button id="btnMobileSidebarOpen" type="button" class="md:hidden w-10 h-10 rounded-xl bg-[#F8F7FD] dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-purple-100 flex items-center justify-center shrink-0 border border-slate-200/70 dark:border-slate-600">
+          <i class="fa-solid fa-bars text-base"></i>
         </button>
-        <span class="font-extrabold text-base text-slate-800 dark:text-white">Taskly</span>
-      </div>
 
-      <!-- Right Actions: Notification Bell, Live Clock, Backup, Print, Theme, Profile -->
-      <div class="flex items-center gap-3 ml-auto">
-        <!-- Live Clock -->
-        <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#F8F7FD] dark:bg-slate-700/60 text-xs text-slate-600 dark:text-slate-300 font-medium border border-slate-200/60 dark:border-slate-700/60">
-          <i class="fa-regular fa-clock text-[#7065F0]"></i>
-          <span id="liveClock">ម៉ោង ០៦:១៣ ល្ងាច</span>
+        <button id="btnBackToHome" type="button" onclick="window.switchTab && window.switchTab('dashboard')" class="hidden px-3 py-2 rounded-xl bg-[#EEEDFE] dark:bg-purple-950/70 text-[#5C4EE5] dark:text-purple-300 hover:bg-purple-200/70 text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>ផ្ទាំងដើម</span>
+        </button>
+
+        <div class="min-w-0">
+          <h2 id="headerSectionTitle" class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white whitespace-nowrap truncate">ផ្ទាំងដើម (Home)</h2>
         </div>
 
-        <!-- Notification Bell (Exact Pinterest style with Pink Badge '3') -->
-        <div class="relative">
-          <button id="btnNotificationBell" title="ការជូនដំណឹង" class="w-10 h-10 rounded-2xl bg-white dark:bg-slate-700 border border-slate-200/80 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:border-purple-300 hover:text-[#7065F0] flex items-center justify-center transition shadow-xs">
-            <i class="fa-regular fa-bell text-sm"></i>
+        <div class="relative flex-1 max-w-xs hidden 2xl:block ml-3">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input id="tasklyHeaderSearch" type="text" placeholder="ស្វែងរកកិច្ចតែងការ..." class="w-full pl-9 pr-4 py-2 rounded-full bg-[#F8F7FD] dark:bg-slate-700/60 border border-slate-200/80 dark:border-slate-700 text-xs focus:outline-none focus:border-[#7065F0] focus:bg-white dark:focus:bg-slate-800 transition placeholder:text-slate-400">
+        </div>
+      </div>
+
+      <!-- Right Actions: A-/A+, Clock, Bell, Backup, Print, Theme, Profile -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Text size (A- / A+) -->
+        <div class="flex items-center gap-1 px-1.5 py-1 rounded-full bg-[#F8F7FD] dark:bg-slate-700/60 border border-slate-200/60 dark:border-slate-700/60 shrink-0" title="ទំហំអក្សរ">
+          <button id="btnTextSmaller" type="button" onclick="window.ngsUiScale.step(-1)" class="w-7 h-7 rounded-full hover:bg-white dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 font-black text-xs disabled:opacity-30" title="បង្រួមអក្សរ">A−</button>
+          <span id="uiScaleLabel" class="min-w-[2.5rem] text-center text-xs font-bold text-slate-600 dark:text-slate-300 hidden sm:inline whitespace-nowrap">105%</span>
+          <button id="btnTextLarger" type="button" onclick="window.ngsUiScale.step(1)" class="w-7 h-7 rounded-full bg-[#7065F0] hover:bg-[#5e52e2] text-white font-black text-sm disabled:opacity-30" title="ពង្រីកអក្សរ">A+</button>
+        </div>
+
+        <!-- Live Clock -->
+        <div class="hidden 2xl:flex items-center gap-2 px-3 py-2 rounded-full bg-[#F8F7FD] dark:bg-slate-700/60 text-xs text-slate-600 dark:text-slate-300 font-semibold border border-slate-200/60 dark:border-slate-700/60 whitespace-nowrap shrink-0">
+          <i class="fa-regular fa-clock text-[#7065F0]"></i>
+          <span id="liveClock">ម៉ោង ១២:០០ ព្រឹក</span>
+        </div>
+
+        <!-- Notification Bell -->
+        <div class="relative shrink-0 hidden sm:block">
+          <button id="btnNotificationBell" title="ការជូនដំណឹង" class="w-10 h-10 rounded-xl bg-white dark:bg-slate-700 border border-slate-200/80 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:border-purple-300 hover:text-[#7065F0] flex items-center justify-center transition">
+            <i class="fa-regular fa-bell"></i>
           </button>
-          <span class="absolute -top-1 -right-1 w-4 h-4 bg-[#F43F5E] text-white rounded-full text-[10px] font-black flex items-center justify-center shadow-xs">3</span>
+          <span class="absolute -top-1 -right-1 w-4 h-4 bg-[#F43F5E] text-white rounded-full text-[10px] font-black flex items-center justify-center">3</span>
         </div>
 
         <!-- Backup Button -->
-        <button id="btnBackupJSON" title="ទាញយកឯកសារបម្រុងទុក (Backup)" class="p-2 md:px-3 md:py-2 rounded-2xl border border-slate-200/80 dark:border-slate-600 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-[#F8F7FD] hover:border-purple-300 flex items-center gap-1.5 transition shadow-xs">
+        <button id="btnBackupJSON" title="បម្រុងទុកទិន្នន័យ (Backup)" class="hidden sm:flex px-3 py-2 rounded-xl border border-slate-200/80 dark:border-slate-600 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-[#F8F7FD] hover:border-purple-300 items-center gap-1.5 whitespace-nowrap shrink-0 transition">
           <i class="fa-solid fa-floppy-disk text-[#7065F0]"></i>
-          <span class="hidden xl:inline">បម្រុងទុក</span>
+          <span class="hidden lg:inline">បម្រុងទុក</span>
         </button>
 
         <!-- Print Button -->
-        <button id="btnPrintReport" title="បោះពុម្ពរបាយការណ៍ (Print)" class="p-2 md:px-3 md:py-2 rounded-2xl border border-slate-200/80 dark:border-slate-600 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-[#F8F7FD] hover:border-purple-300 flex items-center gap-1.5 transition shadow-xs">
+        <button id="btnPrintReport" title="បោះពុម្ព (Print)" class="hidden sm:flex px-3 py-2 rounded-xl border border-slate-200/80 dark:border-slate-600 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-[#F8F7FD] hover:border-purple-300 items-center gap-1.5 whitespace-nowrap shrink-0 transition">
           <i class="fa-solid fa-print text-[#7065F0]"></i>
-          <span class="hidden xl:inline">បោះពុម្ព</span>
+          <span class="hidden lg:inline">បោះពុម្ព</span>
         </button>
 
         <!-- Dark/Light Mode Toggle -->
-        <button id="btnToggleTheme" title="ផ្លាស់ប្ដូរពន្លឺ / ងងឹត" class="p-2 md:px-3 md:py-2 rounded-2xl border border-slate-200/80 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:bg-[#F8F7FD] text-xs font-semibold flex items-center gap-1.5 transition shadow-xs">
+        <button id="btnToggleTheme" title="ពន្លឺ / ងងឹត" class="px-2.5 sm:px-3 py-2 rounded-xl border border-slate-200/80 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-[#F8F7FD] text-xs font-bold flex items-center gap-1.5 whitespace-nowrap shrink-0 transition">
           <i class="fa-solid fa-circle-half-stroke text-amber-500"></i>
           <span class="hidden md:inline">ពណ៌ផ្ទៃ</span>
         </button>
 
-        <!-- Profile Chip (Exact Pinterest Right Header Profile) -->
-        <div class="flex items-center gap-2.5 pl-2 border-l border-slate-200/80 dark:border-slate-700">
-          <div class="relative shrink-0">
-            <img id="headerAvatar" src="teacher-profile.jpg?v=1.0" alt="Avatar" class="w-10 h-10 rounded-2xl border border-purple-200 dark:border-purple-800 shadow-xs object-cover bg-purple-50">
-          </div>
-          <div class="hidden sm:block text-left leading-tight">
+        <!-- Profile Chip -->
+        <div onclick="window.switchTab && window.switchTab('settings')" class="flex items-center gap-2 pl-2 border-l border-slate-200/80 dark:border-slate-700 cursor-pointer shrink-0">
+          <img id="headerAvatar" src="teacher-profile.jpg?v=1.0" alt="Avatar" class="w-9 h-9 rounded-xl border border-purple-200 dark:border-purple-800 object-cover bg-purple-50 shrink-0">
+          <div class="hidden xl:block text-left leading-tight whitespace-nowrap">
             <h4 class="text-xs font-bold text-slate-800 dark:text-white flex items-center gap-1">
-              <span id="headerTeacherName">Alex Smith</span>
-              <i class="fa-solid fa-chevron-down text-[9px] text-slate-400 ml-0.5"></i>
+              <span id="headerTeacherName">លោកគ្រូ នួន បូណង</span>
             </h4>
-            <p id="headerTeacherRole" class="text-[10px] text-slate-400 font-medium">Product Designer</p>
+            <p id="headerTeacherRole" class="text-[11px] text-slate-500 dark:text-slate-400 font-medium">គណិតវិទ្យា NGS</p>
           </div>
         </div>
       </div>
     </header>
 
     <!-- Content Pages Container -->
-    <main class="flex-1 p-4 md:p-8 space-y-6">
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 pb-24 md:pb-8 space-y-6">
 
-      <!-- ==================== TAB: DASHBOARD (TASKLY PASTEL REDESIGN) ==================== -->
+      <!-- ==================== TAB: DASHBOARD (STANDARD APP HOME) ==================== -->
       <section id="tab-dashboard" class="tab-content space-y-6">
         
         <!-- Hidden Compatibility Elements for existing JS references -->
@@ -275,312 +281,361 @@
         <!-- Top Greeting Row -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 id="greetingText" class="text-2xl md:text-3xl font-extrabold text-slate-800 dark:text-white tracking-tight flex items-center gap-2">
-              Good morning, Alex! <span class="inline-block text-2xl">👋</span>
+            <h2 id="greetingText" class="text-xl sm:text-2xl font-extrabold text-slate-800 dark:text-white tracking-tight flex items-center gap-2">
+              សួស្តី លោកគ្រូ នួន បូណង! 👋
             </h2>
-            <p class="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1">
-              Here's what's happening with your tasks today.
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+              សូមជ្រើសរើសផ្នែកការងារខាងក្រោម ដើម្បីចូលប្រើប្រាស់មុខងារនីមួយៗបានរហ័ស។
             </p>
           </div>
 
-          <div class="flex items-center gap-3">
-            <button id="btnTasklyNewTask" class="px-5 py-2.5 rounded-2xl bg-[#7065F0] hover:bg-[#5E52E2] text-white font-bold text-xs shadow-lg shadow-purple-500/25 flex items-center gap-2 transition transform hover:-translate-y-0.5 active:translate-y-0">
-              <i class="fa-solid fa-plus text-xs"></i>
-              <span>+ New Task</span>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <button id="btnTasklyNewTask" class="px-4 py-2.5 rounded-2xl bg-[#7065F0] hover:bg-[#5E52E2] text-white font-bold text-sm shadow-lg shadow-purple-500/25 flex items-center gap-2 whitespace-nowrap transition">
+              <i class="fa-solid fa-plus"></i>
+              <span>បន្ថែមកិច្ចការ</span>
             </button>
           </div>
         </div>
 
-        <!-- 4 Top Pastel Metric Cards (Exact Pinterest Style) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-          
-          <!-- Card 1: Total Tasks (Pastel Lavender) -->
-          <div class="card-taskly card-pastel-purple p-5 flex items-center gap-4 cursor-pointer hover:scale-[1.02] transition" onclick="document.querySelector('[data-tab=\'lessonplans\']').click()">
+        <!-- ==================== STANDARD APP SECTIONS LAUNCHER (ចុចចូលតាមផ្នែកបាន) ==================== -->
+        <div class="card-taskly bg-white dark:bg-slate-800 p-4 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="font-extrabold text-base sm:text-lg text-slate-800 dark:text-white flex items-center gap-2">
+              <i class="fa-solid fa-grid-2 text-[#7065F0]"></i>
+              <span>ចុចចូលតាមផ្នែក (App Modules)</span>
+            </h3>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold text-slate-500 dark:text-slate-400">ចូលកិច្ចតែងការរហ័ស៖</span>
+              <button type="button" onclick="window.openGradeLessonPlans && window.openGradeLessonPlans('ថ្នាក់ទី ៨')" class="px-3 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 hover:bg-purple-600 hover:text-white text-xs font-bold transition">ថ្នាក់ទី ៨</button>
+              <button type="button" onclick="window.openGradeLessonPlans && window.openGradeLessonPlans('ថ្នាក់ទី ៩')" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-600 hover:text-white text-xs font-bold transition">ថ្នាក់ទី ៩</button>
+              <button type="button" onclick="window.openGradeLessonPlans && window.openGradeLessonPlans('ថ្នាក់ទី ១១')" class="px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 hover:bg-amber-500 hover:text-white text-xs font-bold transition">ថ្នាក់ទី ១១</button>
+              <button type="button" onclick="window.openGradeLessonPlans && window.openGradeLessonPlans('ថ្នាក់ទី ១២')" class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-600 hover:text-white text-xs font-bold transition">ថ្នាក់ទី ១២</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+            <button type="button" onclick="window.switchTab('lessonplans')" class="text-left p-4 rounded-2xl bg-[#F5F3FF] dark:bg-purple-950/40 border border-purple-200/70 dark:border-purple-800/50 hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between gap-3 group">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-11 h-11 rounded-2xl bg-[#7065F0] text-white flex items-center justify-center text-lg shadow-sm"><i class="fa-regular fa-clipboard"></i></span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-800 text-[#7065F0] font-extrabold text-xs shadow-2xs">២៩៨</span>
+              </div>
+              <div>
+                <div class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white group-hover:text-[#7065F0] transition">កិច្ចតែងការ</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ថ្នាក់ ៨, ៩, ១១, ១២ • PDF</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="window.switchTab('questionbank')" class="text-left p-4 rounded-2xl bg-[#ECFDF5] dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/50 hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between gap-3 group">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-lg shadow-sm"><i class="fa-solid fa-book-open-reader"></i></span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-800 text-emerald-700 font-extrabold text-xs shadow-2xs">5.4K</span>
+              </div>
+              <div>
+                <div class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white group-hover:text-emerald-600 transition">ធនាគារសំណួរ</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ប្រឡង & វិញ្ញាសាគណិត</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="window.switchTab('slides')" class="text-left p-4 rounded-2xl bg-[#FDF4FF] dark:bg-fuchsia-950/40 border border-fuchsia-200/70 dark:border-fuchsia-800/50 hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between gap-3 group">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-11 h-11 rounded-2xl bg-fuchsia-600 text-white flex items-center justify-center text-lg shadow-sm"><i class="fa-solid fa-person-chalkboard"></i></span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-800 text-fuchsia-700 font-extrabold text-xs shadow-2xs">១២</span>
+              </div>
+              <div>
+                <div class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white group-hover:text-fuchsia-600 transition">ស្លាយបង្រៀន</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">បទបង្ហាញ PPTX & PDF</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="window.switchTab('schedule')" class="text-left p-4 rounded-2xl bg-[#EFF6FF] dark:bg-sky-950/40 border border-sky-200/70 dark:border-sky-800/50 hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between gap-3 group">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-11 h-11 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-lg shadow-sm"><i class="fa-regular fa-calendar-days"></i></span>
+                <i class="fa-solid fa-arrow-right text-xs text-sky-600"></i>
+              </div>
+              <div>
+                <div class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white group-hover:text-sky-600 transition">កាលវិភាគ</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ម៉ោងបង្រៀនប្រចាំសប្តាហ៍</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="window.switchTab('attendance')" class="text-left p-4 rounded-2xl bg-[#FFFBEB] dark:bg-amber-950/40 border border-amber-200/70 dark:border-amber-800/50 hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between gap-3 group">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-11 h-11 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-lg shadow-sm"><i class="fa-solid fa-user-group"></i></span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-800 text-amber-700 font-extrabold text-xs shadow-2xs">៣៦</span>
+              </div>
+              <div>
+                <div class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white group-hover:text-amber-600 transition">វត្តមានសិស្ស</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">កត់ត្រាវត្តមានប្រចាំថ្ងៃ</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="window.switchTab('grades')" class="text-left p-4 rounded-2xl bg-[#FFF1F2] dark:bg-rose-950/40 border border-rose-200/70 dark:border-rose-800/50 hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between gap-3 group">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-11 h-11 rounded-2xl bg-rose-500 text-white flex items-center justify-center text-lg shadow-sm"><i class="fa-solid fa-chart-simple"></i></span>
+                <i class="fa-solid fa-arrow-right text-xs text-rose-500"></i>
+              </div>
+              <div>
+                <div class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white group-hover:text-rose-500 transition">ពិន្ទុ & របាយការណ៍</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">តារាងពិន្ទុសិស្ស & Excel</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="window.switchTab('mathgames')" class="text-left p-4 rounded-2xl bg-[#EEF2FF] dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-800/50 hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between gap-3 group">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-lg shadow-sm"><i class="fa-solid fa-gamepad"></i></span>
+                <i class="fa-solid fa-arrow-right text-xs text-indigo-600"></i>
+              </div>
+              <div>
+                <div class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white group-hover:text-indigo-600 transition">ល្បែងសិក្សា</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ហ្គេមគណិតវិទ្យាប្រកួត</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="window.switchTab('tools')" class="text-left p-4 rounded-2xl bg-[#ECFEFF] dark:bg-cyan-950/40 border border-cyan-200/70 dark:border-cyan-800/50 hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between gap-3 group">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-11 h-11 rounded-2xl bg-cyan-600 text-white flex items-center justify-center text-lg shadow-sm"><i class="fa-solid fa-toolbox"></i></span>
+                <i class="fa-solid fa-arrow-right text-xs text-cyan-600"></i>
+              </div>
+              <div>
+                <div class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white group-hover:text-cyan-600 transition">ឧបករណ៍បង្រៀន</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ចាប់ឈ្មោះ • Timer • ក្រុម</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="window.switchTab('portfolio')" class="text-left p-4 rounded-2xl bg-[#F0FDF4] dark:bg-teal-950/40 border border-teal-200/70 dark:border-teal-800/50 hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between gap-3 group">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-11 h-11 rounded-2xl bg-teal-600 text-white flex items-center justify-center text-lg shadow-sm"><i class="fa-regular fa-folder-open"></i></span>
+                <i class="fa-solid fa-arrow-right text-xs text-teal-600"></i>
+              </div>
+              <div>
+                <div class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white group-hover:text-teal-600 transition">ស្នាដៃ & គម្រោង</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">សកម្មភាព & ផលប័ត្រ</div>
+              </div>
+            </button>
+
+            <button type="button" onclick="window.switchTab('settings')" class="text-left p-4 rounded-2xl bg-slate-100/90 dark:bg-slate-700/60 border border-slate-200 dark:border-slate-600 hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between gap-3 group">
+              <div class="flex items-center justify-between w-full">
+                <span class="w-11 h-11 rounded-2xl bg-slate-700 text-white flex items-center justify-center text-lg shadow-sm"><i class="fa-solid fa-gear"></i></span>
+                <i class="fa-solid fa-arrow-right text-xs text-slate-600 dark:text-slate-300"></i>
+              </div>
+              <div>
+                <div class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white group-hover:text-[#7065F0] transition">ការកំណត់</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">ព័ត៌មានគ្រូ & ទិន្នន័យ</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Top Pastel Metric Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="card-taskly card-pastel-purple p-5 flex items-center gap-4 cursor-pointer hover:scale-[1.02] transition" onclick="window.switchTab('lessonplans')">
             <div class="icon-clay-box icon-clay-purple shrink-0">
               <i class="fa-solid fa-clipboard-list text-xl"></i>
             </div>
-            <div>
-              <p class="text-xs font-semibold text-purple-700/80 dark:text-purple-300">Total Tasks</p>
-              <h3 id="tasklyTotalTasks" class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white mt-0.5">24</h3>
-              <p class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mt-0.5 flex items-center gap-1">
-                <span>↑ 12%</span> <span class="font-normal text-slate-400">from last week</span>
-              </p>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-purple-700/90 dark:text-purple-300">កិច្ចតែងការសរុប</p>
+              <h3 id="tasklyTotalTasks" class="text-2xl font-black text-slate-900 dark:text-white mt-0.5">298</h3>
+              <p class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">ថ្នាក់ ៨, ៩, ១១, ១២</p>
             </div>
           </div>
 
-          <!-- Card 2: Completed (Pastel Mint Green) -->
-          <div class="card-taskly card-pastel-green p-5 flex items-center gap-4 cursor-pointer hover:scale-[1.02] transition" onclick="document.querySelector('[data-tab=\'lessonplans\']').click()">
+          <div class="card-taskly card-pastel-green p-5 flex items-center gap-4 cursor-pointer hover:scale-[1.02] transition" onclick="window.switchTab('attendance')">
             <div class="icon-clay-box icon-clay-green shrink-0">
               <i class="fa-solid fa-circle-check text-xl"></i>
             </div>
-            <div>
-              <p class="text-xs font-semibold text-emerald-700/80 dark:text-emerald-300">Completed</p>
-              <h3 id="tasklyCompletedTasks" class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white mt-0.5">16</h3>
-              <p class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mt-0.5 flex items-center gap-1">
-                <span>↑ 8%</span> <span class="font-normal text-slate-400">from last week</span>
-              </p>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-emerald-700/90 dark:text-emerald-300">កិច្ចការបានបញ្ចប់</p>
+              <h3 id="tasklyCompletedTasks" class="text-2xl font-black text-slate-900 dark:text-white mt-0.5">185</h3>
+              <p class="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">ចូលពិនិត្យវត្តមាន →</p>
             </div>
           </div>
 
-          <!-- Card 3: In Progress (Pastel Warm Peach/Yellow) -->
-          <div class="card-taskly card-pastel-yellow p-5 flex items-center gap-4 cursor-pointer hover:scale-[1.02] transition" onclick="document.querySelector('[data-tab=\'lessonplans\']').click()">
+          <div class="card-taskly card-pastel-yellow p-5 flex items-center gap-4 cursor-pointer hover:scale-[1.02] transition" onclick="window.switchTab('questionbank')">
             <div class="icon-clay-box icon-clay-yellow shrink-0">
-              <i class="fa-solid fa-hourglass-half text-xl"></i>
+              <i class="fa-solid fa-book-open-reader text-xl"></i>
             </div>
-            <div>
-              <p class="text-xs font-semibold text-amber-700/80 dark:text-amber-300">In Progress</p>
-              <h3 id="tasklyInProgressTasks" class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white mt-0.5">5</h3>
-              <p class="text-[11px] font-bold text-amber-600 dark:text-amber-400 mt-0.5 flex items-center gap-1">
-                <span>→ Same</span> <span class="font-normal text-slate-400">as last week</span>
-              </p>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-amber-800/90 dark:text-amber-300">កំពុងដំណើរការ</p>
+              <h3 id="tasklyInProgressTasks" class="text-2xl font-black text-slate-900 dark:text-white mt-0.5">12</h3>
+              <p class="text-xs font-semibold text-amber-700 dark:text-amber-400 mt-0.5 whitespace-nowrap">ធនាគារសំណួរ →</p>
             </div>
           </div>
 
-          <!-- Card 4: Overdue (Pastel Blush Rose) -->
-          <div class="card-taskly card-pastel-pink p-5 flex items-center gap-4 cursor-pointer hover:scale-[1.02] transition" onclick="document.querySelector('[data-tab=\'lessonplans\']').click()">
+          <div class="card-taskly card-pastel-pink p-5 flex items-center gap-4 cursor-pointer hover:scale-[1.02] transition" onclick="window.switchTab('slides')">
             <div class="icon-clay-box icon-clay-pink shrink-0">
-              <i class="fa-solid fa-flag text-xl"></i>
+              <i class="fa-solid fa-person-chalkboard text-xl"></i>
             </div>
-            <div>
-              <p class="text-xs font-semibold text-rose-700/80 dark:text-rose-300">Overdue</p>
-              <h3 id="tasklyOverdueTasks" class="text-2xl md:text-3xl font-black text-slate-900 dark:text-white mt-0.5">3</h3>
-              <p class="text-[11px] font-bold text-rose-600 dark:text-rose-400 mt-0.5 flex items-center gap-1">
-                <span>↓ 25%</span> <span class="font-normal text-slate-400">from last week</span>
-              </p>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-rose-700/90 dark:text-rose-300">ត្រូវបញ្ចប់បន្ទាន់</p>
+              <h3 id="tasklyOverdueTasks" class="text-2xl font-black text-slate-900 dark:text-white mt-0.5">4</h3>
+              <p class="text-xs font-semibold text-rose-600 dark:text-rose-400 mt-0.5">ស្លាយបង្រៀន ១២ →</p>
             </div>
           </div>
-
         </div>
 
         <!-- Main 2-Column Section (8 cols Left + 4 cols Right on lg) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
           <!-- ==================== LEFT COLUMN (8 COLS) ==================== -->
-          <div class="lg:col-span-8 space-y-6">
+          <div class="lg:col-span-8 space-y-6 min-w-0">
 
-            <!-- Main Tasks Card: "My Tasks" -->
-            <div class="card-taskly bg-white dark:bg-slate-800 p-6">
-              
-              <!-- Tasks Header & Controls -->
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-700/60">
-                
-                <!-- Title & Filter Tabs -->
-                <div>
-                  <h3 class="font-extrabold text-base text-slate-800 dark:text-white mb-2">My Tasks</h3>
-                  <div class="flex items-center gap-3 md:gap-4 text-xs font-semibold overflow-x-auto pb-1" id="taskFilterTabs">
-                    <button data-filter="all" class="task-filter-tab pb-1 border-b-2 border-[#7065F0] text-[#7065F0] whitespace-nowrap transition">All</button>
-                    <button data-filter="todo" class="task-filter-tab pb-1 border-b-2 border-transparent text-slate-400 hover:text-slate-600 whitespace-nowrap transition">To Do</button>
-                    <button data-filter="inprogress" class="task-filter-tab pb-1 border-b-2 border-transparent text-slate-400 hover:text-slate-600 whitespace-nowrap transition">In Progress</button>
-                    <button data-filter="done" class="task-filter-tab pb-1 border-b-2 border-transparent text-slate-400 hover:text-slate-600 whitespace-nowrap transition">Done</button>
-                    <button data-filter="g12" class="task-filter-tab pb-1 border-b-2 border-transparent text-slate-400 hover:text-slate-600 whitespace-nowrap transition">ថ្នាក់ទី ១២</button>
-                    <button data-filter="g11" class="task-filter-tab pb-1 border-b-2 border-transparent text-slate-400 hover:text-slate-600 whitespace-nowrap transition">ថ្នាក់ទី ១១</button>
-                    <button data-filter="g8" class="task-filter-tab pb-1 border-b-2 border-transparent text-slate-400 hover:text-slate-600 whitespace-nowrap transition">ថ្នាក់ទី ៨</button>
+            <!-- Main Tasks Card -->
+            <div class="card-taskly bg-white dark:bg-slate-800 p-5 sm:p-6 overflow-hidden">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-700/60">
+                <div class="min-w-0">
+                  <h3 class="font-extrabold text-base sm:text-lg text-slate-800 dark:text-white mb-2">កិច្ចការប្រចាំថ្ងៃ (My Tasks)</h3>
+                  <div class="flex items-center gap-3 md:gap-4 text-xs sm:text-sm font-semibold overflow-x-auto pb-1" id="taskFilterTabs">
+                    <button data-filter="all" class="task-filter-tab pb-1 border-b-2 border-[#7065F0] text-[#7065F0] whitespace-nowrap transition">ទាំងអស់</button>
+                    <button data-filter="todo" class="task-filter-tab pb-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap transition">មិនទាន់ធ្វើ</button>
+                    <button data-filter="inprogress" class="task-filter-tab pb-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap transition">កំពុងធ្វើ</button>
+                    <button data-filter="done" class="task-filter-tab pb-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap transition">រួចរាល់</button>
+                    <button data-filter="g12" class="task-filter-tab pb-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap transition">ថ្នាក់ទី ១២</button>
+                    <button data-filter="g11" class="task-filter-tab pb-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap transition">ថ្នាក់ទី ១១</button>
+                    <button data-filter="g8" class="task-filter-tab pb-1 border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap transition">ថ្នាក់ទី ៨</button>
                   </div>
                 </div>
 
-                <!-- Right Controls: Filter button & Sort dropdown -->
-                <div class="flex items-center gap-2.5">
-                  <button id="btnTaskFilterAction" class="px-3.5 py-1.5 rounded-xl border border-slate-200/90 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 flex items-center gap-1.5 shadow-2xs transition">
-                    <i class="fa-solid fa-filter text-slate-400 text-[11px]"></i>
-                    <span>Filter</span>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  <button id="btnTaskFilterAction" class="px-3 py-2 rounded-xl border border-slate-200/90 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 flex items-center gap-1.5 whitespace-nowrap transition">
+                    <i class="fa-solid fa-filter text-slate-400"></i>
+                    <span>តម្រៀប</span>
                   </button>
 
                   <div class="relative">
-                    <select id="taskSortSelect" class="px-3.5 py-1.5 rounded-xl border border-slate-200/90 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 appearance-none pr-8 focus:outline-none shadow-2xs cursor-pointer">
-                      <option value="due">Sort by: Due Date</option>
-                      <option value="priority">Sort by: Priority</option>
-                      <option value="grade">Sort by: Grade</option>
+                    <select id="taskSortSelect" class="px-3 py-2 rounded-xl border border-slate-200/90 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300 appearance-none pr-8 focus:outline-none cursor-pointer">
+                      <option value="due">តាមថ្ងៃកំណត់</option>
+                      <option value="priority">តាមអាទិភាព</option>
+                      <option value="grade">តាមកម្រិតថ្នាក់</option>
                     </select>
-                    <i class="fa-solid fa-chevron-down absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 pointer-events-none"></i>
+                    <i class="fa-solid fa-chevron-down absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-slate-400 pointer-events-none"></i>
                   </div>
                 </div>
-
               </div>
 
-              <!-- Tasks List Container -->
-              <div id="tasklyTaskList" class="divide-y divide-slate-100 dark:divide-slate-700/60">
-                <!-- Dynamically Rendered by js/app.js -->
-              </div>
+              <div id="tasklyTaskList" class="divide-y divide-slate-100 dark:divide-slate-700/60"></div>
 
-              <!-- Quick Task Inline Creator -->
-              <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700/60 flex items-center gap-3">
-                <input id="quickTaskInput" type="text" placeholder="+ Add a quick task (ឧទាហរណ៍៖ រៀបចំកិច្ចតែងការ ថ្នាក់ទី១២...)" class="flex-1 px-4 py-2.5 rounded-xl bg-[#F8F7FD] dark:bg-slate-700/60 border border-slate-200/80 dark:border-slate-600 text-xs focus:outline-none focus:border-[#7065F0]">
-                <button id="btnSubmitTask" class="px-5 py-2.5 rounded-xl bg-[#7065F0] hover:bg-[#5E52E2] text-white font-bold text-xs shadow-sm transition">
-                  Add
+              <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700/60 flex items-center gap-2.5">
+                <input id="quickTaskInput" type="text" placeholder="+ បន្ថែមកិច្ចការថ្មី (ឧ. រៀបចំកិច្ចតែងការ ថ្នាក់ទី១២...)" class="flex-1 min-w-0 px-4 py-2.5 rounded-xl bg-[#F8F7FD] dark:bg-slate-700/60 border border-slate-200/80 dark:border-slate-600 text-sm focus:outline-none focus:border-[#7065F0]">
+                <button id="btnSubmitTask" class="px-5 py-2.5 rounded-xl bg-[#7065F0] hover:bg-[#5E52E2] text-white font-bold text-sm shadow-sm whitespace-nowrap shrink-0 transition">
+                  បន្ថែម
                 </button>
               </div>
-
             </div>
 
-            <!-- Analytical Row: Tasks Overview (Curved Line Chart) & Tasks by Priority (Doughnut Chart) -->
+            <!-- Analytical Row -->
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-              
-              <!-- Tasks Overview (Curved Line Chart - 7 cols) -->
-              <div class="md:col-span-7 card-taskly bg-white dark:bg-slate-800 p-6 flex flex-col justify-between">
+              <div class="md:col-span-7 card-taskly bg-white dark:bg-slate-800 p-5 sm:p-6 flex flex-col justify-between min-w-0">
                 <div>
-                  <div class="flex items-center justify-between mb-4">
-                    <h3 class="font-extrabold text-sm text-slate-800 dark:text-white">Tasks Overview</h3>
-                    <div class="relative">
-                      <select class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-semibold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 appearance-none pr-6 cursor-pointer">
-                        <option>This Week</option>
-                        <option>Last Week</option>
-                        <option>This Month</option>
+                  <div class="flex items-center justify-between gap-2 mb-4">
+                    <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white">ទិដ្ឋភាពកិច្ចការប្រចាំសប្តាហ៍</h3>
+                    <div class="relative shrink-0">
+                      <select class="px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 appearance-none pr-7 cursor-pointer">
+                        <option>សប្តាហ៍នេះ</option>
+                        <option>សប្តាហ៍មុន</option>
+                        <option>ខែនេះ</option>
                       </select>
-                      <i class="fa-solid fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-[9px] text-slate-400 pointer-events-none"></i>
+                      <i class="fa-solid fa-chevron-down absolute right-2 top-1/2 -translate-y-1/2 text-xs text-slate-400 pointer-events-none"></i>
                     </div>
                   </div>
-
                   <div class="h-52 relative">
                     <canvas id="weeklyChart"></canvas>
                   </div>
                 </div>
-
-                <div class="flex items-center justify-between text-xs text-slate-400 mt-2 pt-2 border-t border-slate-100 dark:border-slate-700/60">
+                <div class="flex items-center justify-between text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100 dark:border-slate-700/60">
                   <span>ម៉ោងបង្រៀន & កិច្ចការប្រចាំសប្តាហ៍</span>
-                  <span class="text-emerald-600 font-bold">18 Tasks total</span>
+                  <span class="text-emerald-600 font-bold">១៨ កិច្ចការ</span>
                 </div>
               </div>
 
-              <!-- Tasks by Priority (Doughnut Chart - 5 cols) -->
-              <div class="md:col-span-5 card-taskly bg-white dark:bg-slate-800 p-6 flex flex-col justify-between">
+              <div class="md:col-span-5 card-taskly bg-white dark:bg-slate-800 p-5 sm:p-6 flex flex-col justify-between min-w-0">
                 <div>
-                  <h3 class="font-extrabold text-sm text-slate-800 dark:text-white mb-3">Tasks by Priority</h3>
-                  
+                  <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white mb-3">កម្រិតអាទិភាព</h3>
                   <div class="h-44 relative flex items-center justify-center">
                     <canvas id="qualityChart"></canvas>
                   </div>
                 </div>
-
-                <!-- Priority Legend (High, Medium, Low) -->
                 <div class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300 mt-3 pt-2 border-t border-slate-100 dark:border-slate-700/60">
                   <div class="flex items-center justify-between">
-                    <span class="flex items-center gap-2">
-                      <span class="w-2.5 h-2.5 rounded-full bg-[#FB7185]"></span>
-                      <span class="font-medium">High</span>
-                    </span>
+                    <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#FB7185]"></span><span class="font-medium">សំខាន់បន្ទាន់</span></span>
                     <span class="font-bold text-slate-800 dark:text-white">8 <span class="font-normal text-slate-400">(33%)</span></span>
                   </div>
                   <div class="flex items-center justify-between">
-                    <span class="flex items-center gap-2">
-                      <span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24]"></span>
-                      <span class="font-medium">Medium</span>
-                    </span>
+                    <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24]"></span><span class="font-medium">មធ្យម</span></span>
                     <span class="font-bold text-slate-800 dark:text-white">10 <span class="font-normal text-slate-400">(42%)</span></span>
                   </div>
                   <div class="flex items-center justify-between">
-                    <span class="flex items-center gap-2">
-                      <span class="w-2.5 h-2.5 rounded-full bg-[#34D399]"></span>
-                      <span class="font-medium">Low</span>
-                    </span>
+                    <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-[#34D399]"></span><span class="font-medium">ទូទៅ</span></span>
                     <span class="font-bold text-slate-800 dark:text-white">6 <span class="font-normal text-slate-400">(25%)</span></span>
                   </div>
                 </div>
               </div>
-
             </div>
-
           </div>
 
           <!-- ==================== RIGHT COLUMN (4 COLS) ==================== -->
-          <div class="lg:col-span-4 space-y-6">
-
-            <!-- Widget 1: Interactive Mini Calendar -->
-            <div class="card-taskly bg-white dark:bg-slate-800 p-6">
-              
-              <!-- Calendar Header -->
-              <div class="flex items-center justify-between mb-4">
-                <h3 class="font-extrabold text-sm text-slate-800 dark:text-white">Calendar</h3>
-                <div class="flex items-center gap-2">
-                  <span id="calMonthDisplay" class="text-xs font-bold text-slate-700 dark:text-slate-300">May 2024</span>
+          <div class="lg:col-span-4 space-y-6 min-w-0">
+            <div class="card-taskly bg-white dark:bg-slate-800 p-5 sm:p-6 overflow-hidden">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white whitespace-nowrap">ប្រតិទិន</h3>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span id="calMonthDisplay" class="text-xs font-bold text-slate-700 dark:text-slate-300 whitespace-nowrap">May 2024</span>
                   <div class="flex items-center gap-1">
-                    <button id="btnCalPrev" class="w-6 h-6 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-100 flex items-center justify-center text-[10px] transition">
-                      <i class="fa-solid fa-chevron-left"></i>
-                    </button>
-                    <button id="btnCalNext" class="w-6 h-6 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-100 flex items-center justify-center text-[10px] transition">
-                      <i class="fa-solid fa-chevron-right"></i>
-                    </button>
+                    <button id="btnCalPrev" class="w-7 h-7 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-100 flex items-center justify-center text-xs transition"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button id="btnCalNext" class="w-7 h-7 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-100 flex items-center justify-center text-xs transition"><i class="fa-solid fa-chevron-right"></i></button>
                   </div>
                 </div>
               </div>
-
-              <!-- Day of Week Row -->
-              <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-slate-400 mb-2">
-                <span>Mo</span>
-                <span>Tu</span>
-                <span>We</span>
-                <span>Th</span>
-                <span>Fr</span>
-                <span>Sa</span>
-                <span>Su</span>
+              <div class="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-slate-400 mb-2">
+                <span>ច</span><span>អ</span><span>ព</span><span>ព្រ</span><span>សុ</span><span>ស</span><span>អា</span>
               </div>
-
-              <!-- Days Grid -->
-              <div id="miniCalendarGrid" class="grid grid-cols-7 gap-1 text-center">
-                <!-- Dynamically Rendered by js/app.js -->
-              </div>
-
+              <div id="miniCalendarGrid" class="grid grid-cols-7 gap-1 text-center"></div>
             </div>
 
-            <!-- Widget 2: Overall Progress Card -->
-            <div class="card-taskly bg-white dark:bg-slate-800 p-6">
-              <h3 class="font-extrabold text-sm text-slate-800 dark:text-white mb-2">Progress</h3>
+            <div class="card-taskly bg-white dark:bg-slate-800 p-5 sm:p-6">
+              <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white mb-2">វឌ្ឍនភាពការងារ</h3>
               <div class="flex items-center justify-between text-xs mb-2">
-                <span class="font-medium text-slate-500">Overall Progress</span>
-                <span id="progressPercentNum" class="font-black text-slate-800 dark:text-white text-base">67%</span>
+                <span class="font-medium text-slate-500">សម្រេចបានសរុប</span>
+                <span id="progressPercentNum" class="font-black text-slate-800 dark:text-white text-base">62%</span>
               </div>
-              
-              <!-- Gradient Progress Bar -->
               <div class="w-full h-3 rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden shadow-inner">
-                <div id="progressBarFill" class="h-full rounded-full bg-gradient-to-r from-[#34D399] to-[#10B981] transition-all duration-500" style="width: 67%;"></div>
+                <div id="progressBarFill" class="h-full rounded-full bg-gradient-to-r from-[#34D399] to-[#10B981] transition-all duration-500" style="width: 62%;"></div>
               </div>
-
-              <p id="progressCompletedText" class="text-[11px] text-slate-400 mt-2.5 font-medium">
-                16 of 24 tasks completed
-              </p>
+              <p id="progressCompletedText" class="text-xs text-slate-500 mt-2.5 font-medium">185 នៃ 298 កិច្ចតែងការបានបញ្ចប់</p>
             </div>
 
-            <!-- Widget 3: Upcoming Tasks -->
-            <div class="card-taskly bg-white dark:bg-slate-800 p-6">
-              <h3 class="font-extrabold text-sm text-slate-800 dark:text-white mb-4">Upcoming Tasks</h3>
-              
-              <div id="upcomingTasksList" class="space-y-3.5">
-                <!-- Dynamically rendered by js/app.js -->
-              </div>
-
+            <div class="card-taskly bg-white dark:bg-slate-800 p-5 sm:p-6">
+              <h3 class="font-extrabold text-sm sm:text-base text-slate-800 dark:text-white mb-4">កិច្ចការបន្ទាប់</h3>
+              <div id="upcomingTasksList" class="space-y-3"></div>
               <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-700/60">
-                <a href="javascript:void(0)" onclick="document.querySelector('[data-tab=\'lessonplans\']').click()" class="text-xs font-bold text-[#7065F0] hover:text-[#5E52E2] flex items-center justify-between group transition">
-                  <span>View all tasks</span>
-                  <i class="fa-solid fa-arrow-right text-[11px] transform group-hover:translate-x-1 transition"></i>
+                <a href="javascript:void(0)" onclick="window.switchTab('lessonplans')" class="text-xs font-bold text-[#7065F0] hover:text-[#5E52E2] flex items-center justify-between group transition">
+                  <span>មើលកិច្ចតែងការទាំងអស់</span>
+                  <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition"></i>
                 </a>
               </div>
             </div>
 
-            <!-- Widget 4: Quick Classroom Tools Strip -->
-            <div class="card-taskly bg-white dark:bg-slate-800 p-4">
+            <div class="card-taskly bg-white dark:bg-slate-800 p-4 sm:p-5">
               <div class="flex items-center justify-between mb-3 px-1">
-                <span class="text-xs font-bold text-slate-700 dark:text-slate-300">ឧបករណ៍បង្រៀនបន្ទាន់</span>
-                <span class="text-[10px] text-purple-600 font-bold">1-Click</span>
+                <span class="text-sm font-bold text-slate-700 dark:text-slate-300">ឧបករណ៍បង្រៀនរហ័ស</span>
+                <button type="button" onclick="window.switchTab('tools')" class="text-xs text-purple-600 font-bold hover:underline">ទាំងអស់ →</button>
               </div>
-              <div class="grid grid-cols-3 gap-2 text-center">
-                <button id="btnOpenWheel" class="p-2.5 rounded-2xl bg-[#FEF8E7] dark:bg-amber-950/40 border border-[#FDE9BD] dark:border-amber-800/40 hover:scale-105 transition flex flex-col items-center">
-                  <span class="text-lg">🎯</span>
-                  <span class="text-[10px] font-bold text-amber-800 dark:text-amber-200 mt-1">ចាប់ឈ្មោះ</span>
+              <div class="grid grid-cols-3 gap-2.5 text-center">
+                <button id="btnOpenWheel" class="p-3 rounded-2xl bg-[#FEF8E7] dark:bg-amber-950/40 border border-[#FDE9BD] dark:border-amber-800/40 hover:scale-105 transition flex flex-col items-center">
+                  <span class="text-xl">🎯</span>
+                  <span class="text-xs font-bold text-amber-800 dark:text-amber-200 mt-1">ចាប់ឈ្មោះ</span>
                 </button>
-                <button id="btnOpenTimer" class="p-2.5 rounded-2xl bg-[#E6F4FE] dark:bg-sky-950/40 border border-[#BAE6FD] dark:border-sky-800/40 hover:scale-105 transition flex flex-col items-center">
-                  <span class="text-lg">⏱️</span>
-                  <span class="text-[10px] font-bold text-sky-800 dark:text-sky-200 mt-1">Timer</span>
+                <button id="btnOpenTimer" class="p-3 rounded-2xl bg-[#E6F4FE] dark:bg-sky-950/40 border border-[#BAE6FD] dark:border-sky-800/40 hover:scale-105 transition flex flex-col items-center">
+                  <span class="text-xl">⏱️</span>
+                  <span class="text-xs font-bold text-sky-800 dark:text-sky-200 mt-1">ម៉ោង</span>
                 </button>
-                <button onclick="document.querySelector('[data-tab=\'attendance\']').click()" class="p-2.5 rounded-2xl bg-[#E8F8F2] dark:bg-emerald-950/40 border border-[#D1F2E4] dark:border-emerald-800/40 hover:scale-105 transition flex flex-col items-center">
-                  <span class="text-lg">🔔</span>
-                  <span class="text-[10px] font-bold text-emerald-800 dark:text-emerald-200 mt-1">វត្តមាន</span>
+                <button onclick="window.switchTab('attendance')" class="p-3 rounded-2xl bg-[#E8F8F2] dark:bg-emerald-950/40 border border-[#D1F2E4] dark:border-emerald-800/40 hover:scale-105 transition flex flex-col items-center">
+                  <span class="text-xl">📋</span>
+                  <span class="text-xs font-bold text-emerald-800 dark:text-emerald-200 mt-1">វត្តមាន</span>
                 </button>
               </div>
             </div>
-
           </div>
-
         </div>
-
       </section>
 
       <!-- ==================== TAB: QUESTION BANK (ធនាគារសំណួរ 5,470 សំណួរ) ==================== -->
@@ -2643,6 +2698,30 @@
   <!-- Toast Container -->
   <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col items-end pointer-events-none max-w-sm"></div>
 
+  <!-- Mobile Standard App Bottom Navigation Bar -->
+  <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-700 px-1.5 py-1.5 grid grid-cols-5 gap-1 shadow-lg">
+    <button type="button" data-tab="dashboard" class="nav-link flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold transition">
+      <i class="fa-solid fa-house text-base mb-0.5"></i>
+      <span>ដើម</span>
+    </button>
+    <button type="button" data-tab="lessonplans" class="nav-link flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-slate-600 dark:text-slate-300 transition">
+      <i class="fa-regular fa-clipboard text-base mb-0.5"></i>
+      <span>កិច្ចតែងការ</span>
+    </button>
+    <button type="button" data-tab="questionbank" class="nav-link flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-slate-600 dark:text-slate-300 transition">
+      <i class="fa-solid fa-book-open-reader text-base mb-0.5"></i>
+      <span>សំណួរ</span>
+    </button>
+    <button type="button" data-tab="slides" class="nav-link flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-slate-600 dark:text-slate-300 transition">
+      <i class="fa-solid fa-person-chalkboard text-base mb-0.5"></i>
+      <span>ស្លាយ</span>
+    </button>
+    <button id="btnMobileBottomMore" type="button" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-[10px] font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 transition">
+      <i class="fa-solid fa-bars text-base mb-0.5"></i>
+      <span>ម៉ឺនុយ</span>
+    </button>
+  </nav>
+
   <!-- Scripts -->
   <script src="js/data.js?v=5.1"></script>
   <script src="js/tools.js?v=5.7"></script>
@@ -2652,13 +2731,13 @@
   <script src="js/math-games.js?v=9.1"></script>
   <script src="js/question-bank.js?v=5.1"></script>
   <script src="js/pdf-lib.min.js"></script>
-  <script src="js/lesson-plans-data.js?v=10.2"></script>
-  <script src="js/lesson-plans-whiteout.js?v=10.2"></script>
-  <script src="js/lesson-plans.js?v=10.3"></script>
+  <script src="js/lesson-plans-data.js?v=10.4"></script>
+  <script src="js/lesson-plans-whiteout.js?v=10.4"></script>
+  <script src="js/lesson-plans.js?v=10.4"></script>
   <script src="js/curriculum-outlines.js?v=6.9"></script>
   <script src="js/teaching-slides-data.js?v=6.9"></script>
   <script src="js/teaching-slides.js?v=6.9"></script>
-  <script src="js/app.js?v=6.9"></script>
+  <script src="js/app.js?v=7.0"></script>
 </body>
 </html>
 

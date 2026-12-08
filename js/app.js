@@ -80,11 +80,11 @@ function initBonorngApp() {
       const p = window.appStore.data.profile || {};
       const teacherName = p.name ? `លោកគ្រូ ${p.name.replace(/^លោកគ្រូ\s*/, '')}` : 'លោកគ្រូ នួន បូណង';
       if (hours < 12) {
-        greetingEl.innerHTML = `Good morning, ${teacherName}! <span class="inline-block text-2xl animate-wave">👋</span>`;
+        greetingEl.innerHTML = `អរុណសួស្តី ${teacherName}! <span class="inline-block text-2xl animate-wave">👋</span>`;
       } else if (hours < 17) {
-        greetingEl.innerHTML = `Good afternoon, ${teacherName}! <span class="inline-block text-2xl animate-wave">👋</span>`;
+        greetingEl.innerHTML = `ទិវាសួស្តី ${teacherName}! <span class="inline-block text-2xl animate-wave">👋</span>`;
       } else {
-        greetingEl.innerHTML = `Good evening, ${teacherName}! <span class="inline-block text-2xl animate-wave">👋</span>`;
+        greetingEl.innerHTML = `សាយ័ណ្ហសួស្តី ${teacherName}! <span class="inline-block text-2xl animate-wave">👋</span>`;
       }
     }
   }
@@ -93,12 +93,61 @@ function initBonorngApp() {
   updateClock();
   renderProfile();
 
-  // Navigation Logic
+  // Navigation & App Drawer Logic
   const navButtons = document.querySelectorAll('.nav-link');
   const tabContents = document.querySelectorAll('.tab-content');
+  const sidebarEl = document.getElementById('tasklySidebar');
+  const backdropEl = document.getElementById('mobileSidebarBackdrop');
+  const headerTitleEl = document.getElementById('headerSectionTitle');
+  const btnBackHomeEl = document.getElementById('btnBackToHome');
+
+  const SECTION_TITLES = {
+    dashboard: 'ផ្ទាំងដើម (Home)',
+    lessonplans: 'កិច្ចតែងការបង្រៀន',
+    questionbank: 'ធនាគារសំណួរ',
+    slides: 'ស្លាយបង្រៀន PPTX',
+    schedule: 'កាលវិភាគបង្រៀន',
+    attendance: 'វត្តមានសិស្ស',
+    grades: 'ពិន្ទុ & របាយការណ៍',
+    mathgames: 'ល្បែងសិក្សាគណិត',
+    tools: 'ឧបករណ៍បង្រៀន',
+    portfolio: 'ស្នាដៃ & គម្រោង',
+    settings: 'ការកំណត់ប្រព័ន្ធ'
+  };
+
+  function setMobileDrawer(open) {
+    if (!sidebarEl) return;
+    if (open) {
+      sidebarEl.classList.remove('-translate-x-full');
+      if (backdropEl) backdropEl.classList.remove('hidden');
+    } else {
+      sidebarEl.classList.add('-translate-x-full');
+      if (backdropEl) backdropEl.classList.add('hidden');
+    }
+  }
+
+  const btnDrawerOpen = document.getElementById('btnMobileSidebarOpen');
+  const btnDrawerClose = document.getElementById('btnMobileSidebarClose');
+  const btnBottomMore = document.getElementById('btnMobileBottomMore');
+  const btnSidebarCollapse = document.getElementById('btnSidebarCollapse');
+  if (btnDrawerOpen) btnDrawerOpen.addEventListener('click', () => setMobileDrawer(true));
+  if (btnBottomMore) btnBottomMore.addEventListener('click', () => setMobileDrawer(true));
+  if (btnDrawerClose) btnDrawerClose.addEventListener('click', () => setMobileDrawer(false));
+  if (backdropEl) backdropEl.addEventListener('click', () => setMobileDrawer(false));
+  if (btnSidebarCollapse && sidebarEl) {
+    btnSidebarCollapse.addEventListener('click', () => {
+      sidebarEl.classList.toggle('sidebar-collapsed');
+    });
+  }
 
   function switchTab(tabId) {
     currentTab = tabId;
+    setMobileDrawer(false);
+    if (headerTitleEl) headerTitleEl.textContent = SECTION_TITLES[tabId] || 'NGS App';
+    if (btnBackHomeEl) {
+      if (tabId === 'dashboard') btnBackHomeEl.classList.add('hidden');
+      else btnBackHomeEl.classList.remove('hidden');
+    }
     tabContents.forEach(tab => {
       if (tab.id === `tab-${tabId}`) {
         tab.classList.remove('hidden');
@@ -1206,8 +1255,29 @@ function initBonorngApp() {
     });
   }
 
-  // Expose switchTab globally
+  // Expose switchTab & quick grade launcher globally
   window.switchTab = switchTab;
+  window.openGradeLessonPlans = function(grade) {
+    switchTab('lessonplans');
+    if (window.lessonPlansManager && typeof window.lessonPlansManager.setGrade === 'function') {
+      window.lessonPlansManager.setGrade(grade);
+    }
+  };
+
+  // Wire header quick search bar
+  const headerSearch = document.getElementById('tasklyHeaderSearch');
+  if (headerSearch) {
+    headerSearch.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const q = headerSearch.value.trim();
+        if (!q) return;
+        switchTab('lessonplans');
+        if (window.lessonPlansManager && typeof window.lessonPlansManager.setSearchQuery === 'function') {
+          window.lessonPlansManager.setSearchQuery(q);
+        }
+      }
+    });
+  }
 
   // Initial tab render (supports URL query ?tab=... or #hash)
   const urlParams = new URLSearchParams(window.location.search);
@@ -1222,55 +1292,55 @@ function initBonorngApp() {
   let currentTaskFilter = 'all';
   let calCurrentDate = new Date(); // default current date
 
-  // Initial Taskly default tasks (blends Pinterest tasks with NGS teaching tasks)
+  // Initial Khmer NGS teaching tasks
   const defaultTasklyTasks = [
     {
       id: 'task-1',
-      title: 'Design landing page UI (រចនាផ្ទាំងទំព័រដើម)',
-      category: 'Website Redesign',
+      title: 'រៀបចំកិច្ចតែងការ៖ ផលបូកតួនៃស្វ៊ីតផ្សេងៗ (ថ្នាក់ទី១១)',
+      category: 'ថ្នាក់ទី ១១',
       catClass: 'pill-cat-lavender',
-      date: 'May 20',
-      priority: 'High',
+      date: 'សប្តាហ៍នេះ',
+      priority: 'សំខាន់',
       priorityClass: 'pill-priority-high',
       done: false
     },
     {
       id: 'task-2',
-      title: 'Review wireframes (ត្រួតពិនិត្យគំរូកិច្ចតែងការ)',
-      category: 'Website Redesign',
+      title: 'ត្រួតពិនិត្យកិច្ចតែងការ៖ លីមីតនៃអនុគមន៍ (ថ្នាក់ទី១២)',
+      category: 'ថ្នាក់ទី ១២',
       catClass: 'pill-cat-mint',
-      date: 'May 18',
-      priority: 'Medium',
+      date: 'សប្តាហ៍នេះ',
+      priority: 'មធ្យម',
       priorityClass: 'pill-priority-medium',
       done: true
     },
     {
       id: 'task-3',
-      title: 'Create user flow (រៀបចំលំហូរបង្រៀន ៥ ជំហាន)',
-      category: 'Mobile App',
+      title: 'រៀបចំលំហូរបង្រៀន 5E និងសន្លឹកកិច្ចការ PISA',
+      category: 'ថ្នាក់ទី ១១',
       catClass: 'pill-cat-sky',
-      date: 'May 22',
-      priority: 'Medium',
+      date: 'សុក្រ',
+      priority: 'មធ្យម',
       priorityClass: 'pill-priority-medium',
       done: false
     },
     {
       id: 'task-4',
-      title: 'Update style guide (ធ្វើបច្ចុប្បន្នភាពរូបមន្ត)',
-      category: 'Branding',
+      title: 'បញ្ចូលពិន្ទុប្រឡងប្រចាំខែ និងពិនិត្យវត្តមានសិស្ស',
+      category: 'រដ្ឋបាលថ្នាក់',
       catClass: 'pill-cat-lavender',
-      date: 'May 25',
-      priority: 'Low',
+      date: 'ចន្ទ',
+      priority: 'ទូទៅ',
       priorityClass: 'pill-priority-low',
       done: false
     },
     {
       id: 'task-5',
-      title: 'Team meeting (ប្រជុំគណៈគ្រប់គ្រង & គ្រូគណិត)',
-      category: 'General',
+      title: 'ប្រជុំក្រុមបច្ចេកទេសគណិតវិទ្យា NGS',
+      category: 'ប្រជុំ',
       catClass: 'pill-cat-sky',
-      date: 'May 16',
-      priority: 'Low',
+      date: 'ព្រហស្បតិ៍',
+      priority: 'ទូទៅ',
       priorityClass: 'pill-priority-low',
       done: true
     },
@@ -1279,8 +1349,8 @@ function initBonorngApp() {
       title: 'កិច្ចតែងការ៖ ចំនួនកុំផ្លិចទម្រង់ពីជគណិត (ថ្នាក់ទី១២)',
       category: 'ថ្នាក់ទី ១២',
       catClass: 'pill-cat-amber',
-      date: 'May 26',
-      priority: 'High',
+      date: 'ពុធ',
+      priority: 'សំខាន់',
       priorityClass: 'pill-priority-high',
       done: false
     }
@@ -1432,7 +1502,7 @@ function initBonorngApp() {
 
     if (elPercentNum) elPercentNum.textContent = percent + '%';
     if (elProgressBar) elProgressBar.style.width = percent + '%';
-    if (elProgressText) elProgressText.textContent = `${completedPlans} of ${totalPlans} tasks completed (${completedPlans} នៃ ${totalPlans} បានបញ្ចប់)`;
+    if (elProgressText) elProgressText.textContent = `${completedPlans} នៃ ${totalPlans} កិច្ចតែងការបានបញ្ចប់ (${percent}%)`;
   }
 
   // Render Interactive Mini Calendar Widget
@@ -1515,41 +1585,44 @@ function initBonorngApp() {
       {
         icon: 'fa-solid fa-shapes',
         iconBg: 'bg-[#FEECEE] text-[#EF4444]',
-        title: 'Design system update',
-        sub: 'May 20, 2024',
-        priority: 'High',
-        pillClass: 'pill-priority-high'
+        title: 'កិច្ចតែងការថ្នាក់ទី ១១ (មេរៀនទី ៤-៦)',
+        sub: 'អនុមានរួម & ស្វ៊ីត',
+        priority: 'សំខាន់',
+        pillClass: 'pill-priority-high',
+        tab: 'lessonplans'
       },
       {
         icon: 'fa-solid fa-chalkboard-user',
         iconBg: 'bg-[#E6F4FE] text-[#0284C7]',
-        title: 'Prototype presentation',
-        sub: 'May 21, 2024',
-        priority: 'Medium',
-        pillClass: 'pill-priority-medium'
+        title: 'ស្លាយបង្រៀន PPTX គណិតវិទ្យា',
+        sub: '១២ មេរៀនត្រៀមបង្រៀន',
+        priority: 'មធ្យម',
+        pillClass: 'pill-priority-medium',
+        tab: 'slides'
       },
       {
-        icon: 'fa-solid fa-flask-vial',
+        icon: 'fa-solid fa-book-open-reader',
         iconBg: 'bg-[#E8F8F2] text-[#10B981]',
-        title: 'User testing & lesson trial',
-        sub: 'May 23, 2024',
-        priority: 'Low',
-        pillClass: 'pill-priority-low'
+        title: 'ធនាគារសំណួរ 5,470 សំណួរ',
+        sub: 'វិញ្ញាសាថ្នាក់ទី ៧-១២',
+        priority: 'ទូទៅ',
+        pillClass: 'pill-priority-low',
+        tab: 'questionbank'
       }
     ];
 
     container.innerHTML = upcoming.map(item => `
-      <div class="flex items-center justify-between gap-3 p-2.5 rounded-2xl hover:bg-[#F8F7FD] dark:hover:bg-slate-800 transition cursor-pointer" onclick="document.querySelector('[data-tab=\'lessonplans\']').click()">
-        <div class="flex items-center gap-3">
+      <div class="flex items-center justify-between gap-3 p-2.5 rounded-2xl hover:bg-[#F8F7FD] dark:hover:bg-slate-800 transition cursor-pointer" onclick="window.switchTab('${item.tab}')">
+        <div class="flex items-center gap-3 min-w-0">
           <div class="w-10 h-10 rounded-2xl ${item.iconBg} flex items-center justify-center text-sm shrink-0 shadow-xs">
             <i class="${item.icon}"></i>
           </div>
-          <div>
-            <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100">${item.title}</h4>
-            <p class="text-[11px] text-slate-400">${item.sub}</p>
+          <div class="min-w-0">
+            <h4 class="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">${item.title}</h4>
+            <p class="text-xs text-slate-500 truncate">${item.sub}</p>
           </div>
         </div>
-        <span class="${item.pillClass}">${item.priority}</span>
+        <span class="${item.pillClass} shrink-0">${item.priority}</span>
       </div>
     `).join('');
   };
