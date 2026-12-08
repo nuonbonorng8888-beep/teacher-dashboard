@@ -982,7 +982,7 @@
 
         // Fix clipped green rule box on plan_g12_2_4 page 2 (original Word PDF clipped text below y=841.9pt)
         if (plan.id === 'plan_g12_2_4' && pIdx === 1) {
-          p.drawRectangle({ x: 207.2, y: 0.0, width: 177.5, height: 80.0, color: PDFLib.rgb(1, 1, 1) });
+          p.drawRectangle({ x: 206.5, y: -25.0, width: 179.0, height: 105.0, color: PDFLib.rgb(1, 1, 1) });
           p.drawLine({
             start: { x: 206.2, y: pageH - 781.2 },
             end: { x: 389.7, y: pageH - 781.2 },
