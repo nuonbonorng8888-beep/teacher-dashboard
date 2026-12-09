@@ -222,5 +222,17 @@
     "table_bottom": 348.3,
     "y0": 363.5,
     "bottom": 460.5
+  },
+  "plan_g8_l3_1": {
+    "page": 4,
+    "table_bottom": 635.0,
+    "y0": 642.0,
+    "bottom": 805.0
+  },
+  "plan_g8_6": {
+    "page": 4,
+    "table_bottom": 560.0,
+    "y0": 572.0,
+    "bottom": 750.0
   }
 }
