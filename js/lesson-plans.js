@@ -672,6 +672,14 @@
       return 'លោកគ្រូ នួន បូណង';
     }
 
+    // Helper: Get Teacher Plain Name without honorific (for signature block)
+    getTeacherPlainName(teacherName) {
+      const t = (teacherName || this.savedTeacher || 'នួន បូណង').trim();
+      if (t.includes('សុភារី')) return 'ថោង សុភារី';
+      if (t.includes('បូណង')) return 'នួន បូណង';
+      return t.replace(/^(លោកគ្រូ|អ្នកគ្រូ)\s*/u, '').trim() || 'នួន បូណង';
+    }
+
     // Unified Dynamic PDF Custom Stamper (Running Header & Footer, Cover Header, Signatures)
     async applyPdfCustomStamps(doc, plan) {
       const hdr = await this.applyPdfCustomStampsCore(doc, plan);
@@ -1387,10 +1395,10 @@
         sctx.fillText(isGrade8 ? 'ប្រធានក្រុមបច្ចេកទេស' : 'ប្រធានក្រុមបច្ចេកទេសគណិតវិទ្យា', colMid, Math.round(sigCanvas.height * 0.38));
         sctx.fillText('ជ.គណៈគ្រប់គ្រងសាលារៀនជំនាន់ថ្មី', colLeft, Math.round(sigCanvas.height * 0.41));
 
-        // D. Teacher Name (Under signature space)
+        // D. Teacher Name (Under signature space — plain name without honorific)
         if (plan.teacher) {
           sctx.font = 'bold 30px "Khmer OS Siemreap", "Noto Sans Khmer", sans-serif';
-          sctx.fillText(teacherFullName, colRight, Math.round(sigCanvas.height * 0.90));
+          sctx.fillText(this.getTeacherPlainName(plan.teacher), colRight, Math.round(sigCanvas.height * 0.90));
         }
 
         const sigBlockImg = await doc.embedPng(b64ToUint8(sigCanvas.toDataURL('image/png')));
@@ -1587,8 +1595,8 @@
       st.id = 'lp-style';
       // The detailed plan list / batch editor were designed with tiny type; scale it up for easy reading.
       st.textContent = `
-        #tab-lessonplans .lp-zoom { zoom: 1.3; }
-        #lessonPlanModal > div, #printLessonPlansModal > div { zoom: 1.2; }
+        #tab-lessonplans .lp-zoom { zoom: 1.1; }
+        #lessonPlanModal > div, #printLessonPlansModal > div { zoom: 1.08; }
         #tab-lessonplans .lp-tile { transition: transform .15s ease, box-shadow .15s ease; }
         #tab-lessonplans .lp-tile:not([disabled]):hover { transform: translateY(-3px); }
       `;
@@ -2635,7 +2643,7 @@
                 <p class="text-purple-600 font-bold">វិទ្យាល័យព្រះយុគន្ធរ NGS</p>
               </div>
               <div>
-                <strong class="text-purple-800 dark:text-purple-300 text-sm">${teacherTitle} ${p.teacher}</strong>
+                <strong class="text-purple-800 dark:text-purple-300 text-sm">${this.getTeacherPlainName(p.teacher)}</strong>
               </div>
             </div>
           </div>
@@ -2985,7 +2993,7 @@
                     <div style="font-weight: 800; color: #0f172a;">គ្រូបង្រៀនគណិតវិទ្យា</div>
                     <div style="color: #4338ca; font-size: 9.5px; font-weight: 700;">វិទ្យាល័យព្រះយុគន្ធរ NGS</div>
                     <div style="height: 44px;"></div>
-                    <div style="font-weight: 800; color: #4338ca; font-size: 11px;">${teacherTitle} ${p.teacher}</div>
+                    <div style="font-weight: 800; color: #4338ca; font-size: 11px;">${this.getTeacherPlainName(p.teacher)}</div>
                   </td>
                 </tr>
               </table>
