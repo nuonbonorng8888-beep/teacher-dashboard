@@ -188,3 +188,15 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--brand-soft)
 #tab-dashboard [class*="text-emerald-"], #tab-dashboard [class*="text-rose-"], #tab-dashboard [class*="text-amber-"] { color: var(--muted) !important; }
 #tab-dashboard .text-purple-700\/90 { color: var(--muted) !important; }
 #tasklySidebar .sidebar-brand-icon, #tasklySidebar div:has(> .fa-graduation-cap) { background: var(--brand) !important; box-shadow: none !important; }
+
+
+/* ---------- External resources (links to other sites) ---------- */
+.kc-ext-head { font-weight: 700; font-size: 17px; margin: 0 0 8px; }
+.kc-ext-head small { font-weight: 400; color: var(--muted); font-size: 14px; margin-left: 6px; }
+.kc-ext-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.kc-ext-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; }
+.kc-ext-row:hover { border-color: var(--brand); background: var(--brand-soft); }
+.kc-ext-row b { display: block; font-size: 16px; }
+.kc-ext-row small { display: block; font-size: 13px; color: var(--muted); }
+.kc-ext-row i { color: var(--muted); font-size: 13px; }
