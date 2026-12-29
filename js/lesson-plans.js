@@ -1660,101 +1660,87 @@
     }
 
     renderStepHtml(currentGrade, gradesList, gradeChapters, totalGradePlans, unitLabel) {
+      // Flat solid colours, one per grade (same idea as the element tiles on khmerchem.com); styles in css/theme-khmerchem.css
       const COLORS = {
-        'ថ្នាក់ទី ៧': ['#1e3a8a', '#1d4ed8'], 'ថ្នាក់ទី ៨': ['#1d4ed8', '#3b82f6'], 'ថ្នាក់ទី ៩': ['#0f766e', '#14b8a6'],
-        'ថ្នាក់ទី ១០': ['#5b3fa8', '#8b5cf6'], 'ថ្នាក់ទី ១១': ['#b45309', '#f59e0b'], 'ថ្នាក់ទី ១២': ['#0f1f4d', '#1e3a8a'],
+        'ថ្នាក់ទី ៧': '#5B6680', 'ថ្នាក់ទី ៨': '#2E52AD', 'ថ្នាក់ទី ៩': '#2EA052',
+        'ថ្នាក់ទី ១០': '#7A5C99', 'ថ្នាក់ទី ១១': '#C9860A', 'ថ្នាក់ទី ១២': '#1F3C86',
       };
-      const color = (g) => COLORS[g] || ['#475569', '#64748b'];
+      const color = (g) => COLORS[g] || '#2E52AD';
       const unitOf = (g) => (g === 'ថ្នាក់ទី ១២' ? 'ជំពូក' : 'មេរៀន');
+      const gradeNo = (g) => g.replace('ថ្នាក់ទី ', '');
       const mgr = 'window.lessonPlansManager';
 
       // ---------------------------------------------------------------- step 1: choose the grade
       if (this.step === 'grades') {
-        const cards = gradesList.map(g => {
-          const [c1, c2] = color(g.id);
+        const tiles = gradesList.map(g => {
           const has = g.count > 0;
           const units = new Set(this.plans.filter(p => p.grade === g.id).map(p => p.chapter_code)).size;
           return `
-            <button ${has ? `onclick="${mgr}.openGrade('${g.id}')"` : 'disabled'}
-              class="lp-tile relative overflow-hidden text-left rounded-3xl p-7 text-white shadow-lg ${has ? 'hover:shadow-2xl' : 'opacity-45 cursor-not-allowed'}"
-              style="background:linear-gradient(135deg,${c1},${c2}); min-height:220px">
-              <div class="absolute -right-6 -bottom-10 text-[9rem] font-black opacity-15 leading-none select-none">${g.id.replace('ថ្នាក់ទី ', '')}</div>
-              <div class="relative">
-                <div class="text-4xl font-black mb-3">${g.label}</div>
-                <div class="text-xl font-bold opacity-95">${has ? `${toKhmerNum(units)} ${unitOf(g.id)}` : 'ឆាប់ៗនេះ'}</div>
-                <div class="text-lg opacity-90 mt-1">${has ? `${toKhmerNum(g.count)} កិច្ចតែងការ (ម៉ោងបង្រៀន)` : 'កំពុងរៀបចំ'}</div>
-                ${has ? `<div class="inline-flex items-center gap-2 mt-6 px-6 py-3 rounded-2xl bg-white text-xl font-black" style="color:${c1}">ចូលមើល <span>→</span></div>` : ''}
-              </div>
+            <button type="button" class="kc-tile" style="--c:${color(g.id)}" ${has ? `onclick="${mgr}.openGrade('${g.id}')"` : 'disabled'}>
+              <span class="kc-n">ថ្នាក់ទី</span>
+              <span class="kc-big">${gradeNo(g.id)}</span>
+              <span class="kc-cap">${has
+                ? `<b>${toKhmerNum(units)} ${unitOf(g.id)}</b>${toKhmerNum(g.count)} កិច្ចតែងការ`
+                : '<b>កំពុងរៀបចំ</b>មេរៀនមិនទាន់មាន'}</span>
             </button>`;
         }).join('');
         return `
-          <div class="space-y-6">
-            <div>
-              <h2 class="text-4xl font-black text-slate-900 dark:text-white">កិច្ចតែងការបង្រៀនគណិតវិទ្យា</h2>
-              <p class="text-xl text-slate-600 dark:text-slate-300 mt-2">ជ្រើសរើសកម្រិតថ្នាក់ ដើម្បីចូលមើលកិច្ចតែងការ</p>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">${cards}</div>
+          <div class="kc-wrap">
+            <h2 class="kc-title">កិច្ចតែងការបង្រៀនគណិតវិទ្យា</h2>
+            <p class="kc-sub">ជ្រើសរើសកម្រិតថ្នាក់ ដើម្បីចូលមើលកិច្ចតែងការ</p>
+            <div class="kc-grades">${tiles}</div>
+            <p class="kc-legend">កិច្ចតែងការ ១ ម៉ោងបង្រៀន = ១ ឯកសារ · អាចទាញយក PDF ឬបោះពុម្ពភ្លាមៗបាន</p>
           </div>`;
       }
 
       // ---------------------------------------------------------------- step 2: choose the chapter / lesson
-      const [g1, g2] = color(currentGrade);
       const unit = unitLabel;
-      const chapterCards = gradeChapters.map(ch => {
+      const rows = gradeChapters.map(ch => {
         const parts = (ch.title || '').split(' ៖ ');
         const label = parts.length > 1 ? parts[0] : unit;
         const name = parts.length > 1 ? parts.slice(1).join(' ៖ ') : ch.title;
         const m = /[០-៩0-9]+/.exec(label);
         const no = m ? m[0] : '•';
         return `
-          <button onclick="${mgr}.openChapter('${ch.code}')"
-            class="lp-tile w-full text-left flex items-center gap-5 bg-white dark:bg-slate-800 rounded-3xl border-2 border-slate-200 dark:border-slate-700 hover:shadow-xl p-6"
-            style="--c:${g1}">
-            <div class="w-20 h-20 rounded-2xl text-white text-4xl font-black flex items-center justify-center shrink-0" style="background:linear-gradient(135deg,${g1},${g2})">${no}</div>
-            <div class="flex-1 min-w-0">
-              <div class="text-lg font-bold text-slate-500 dark:text-slate-400">${label}</div>
-              <div class="text-2xl font-extrabold text-slate-900 dark:text-white leading-snug">${name}</div>
-              <div class="text-lg text-slate-600 dark:text-slate-300 mt-1">⏱ ${toKhmerNum(ch.count)} កិច្ចតែងការ (ម៉ោងបង្រៀន)</div>
-            </div>
-            <div class="text-4xl font-black shrink-0" style="color:${g1}">›</div>
+          <button type="button" class="kc-row" onclick="${mgr}.openChapter('${ch.code}')">
+            <span class="kc-no" style="background:${color(currentGrade)}">${no}</span>
+            <span>
+              <span class="kc-t">${name}</span>
+              <span class="kc-s">${label} · ${toKhmerNum(ch.count)} កិច្ចតែងការ (ម៉ោងបង្រៀន)</span>
+            </span>
+            <span class="kc-go">›</span>
           </button>`;
       }).join('');
       return `
-        <div class="space-y-6">
-          <nav class="flex flex-wrap items-center gap-3 text-xl">
-            <button onclick="${mgr}.backToGrades()" class="px-5 py-3 rounded-2xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 font-bold text-slate-800 dark:text-slate-100">← ថ្នាក់ទាំងអស់</button>
-            <span class="text-slate-400">›</span>
-            <span class="px-5 py-3 rounded-2xl text-white font-black" style="background:linear-gradient(135deg,${g1},${g2})">${currentGrade}</span>
-          </nav>
+        <div class="kc-wrap">
+          <div class="kc-crumb">
+            <button type="button" onclick="${mgr}.backToGrades()">ថ្នាក់ទាំងអស់</button> &nbsp;›&nbsp; <span>${currentGrade}</span>
+          </div>
 
-          <div class="rounded-3xl p-8 text-white shadow-lg" style="background:linear-gradient(135deg,${g1},${g2})">
-            <div class="text-lg font-bold opacity-90">វិទ្យាល័យព្រះយុគន្ធរ · សាលារៀនជំនាន់ថ្មី (NGS)</div>
-            <h2 class="text-4xl font-black mt-1">កិច្ចតែងការគណិតវិទ្យា ${currentGrade}</h2>
-            <div class="flex flex-wrap gap-4 mt-5 text-xl font-bold">
-              <span class="px-5 py-2 rounded-2xl bg-white/20">${toKhmerNum(gradeChapters.length)} ${unit}</span>
-              <span class="px-5 py-2 rounded-2xl bg-white/20">${toKhmerNum(totalGradePlans)} កិច្ចតែងការ</span>
-              <span class="px-5 py-2 rounded-2xl bg-white/20">គ្រូ៖ ${this.savedTeacher.includes('សុភារី') ? 'អ្នកគ្រូ ថោង សុភារី' : 'លោកគ្រូ នួន បូណង'}</span>
-              <span class="px-5 py-2 rounded-2xl bg-white/20">ថ្នាក់៖ ${this.savedClass || ''}</span>
+          <div class="kc-head" style="border-left-color:${color(currentGrade)}">
+            <h2 class="kc-title" style="margin:0">កិច្ចតែងការគណិតវិទ្យា ${currentGrade}</h2>
+            <div class="kc-meta">
+              <span class="kc-pill">${toKhmerNum(gradeChapters.length)} ${unit}</span>
+              <span class="kc-pill">${toKhmerNum(totalGradePlans)} កិច្ចតែងការ</span>
+              <span class="kc-pill">គ្រូ៖ ${this.savedTeacher.includes('សុភារី') ? 'អ្នកគ្រូ ថោង សុភារី' : 'លោកគ្រូ នួន បូណង'}</span>
+              <span class="kc-pill">ថ្នាក់៖ ${this.savedClass || ''}</span>
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-4">
-            <button onclick="${mgr}.openPrintHub()" class="lp-tile px-7 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xl font-black shadow-md">🖨️ បោះពុម្ព & Save PDF</button>
-            <button onclick="${mgr}.openSettings()" class="lp-tile px-7 py-4 rounded-2xl bg-purple-600 hover:bg-purple-700 text-white text-xl font-black shadow-md">📅 កំណត់កាលវិភាគ គ្រូ និងថ្នាក់</button>
-            <button onclick="${mgr}.openAllPlans()" class="lp-tile px-7 py-4 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white text-xl font-black shadow-md">📚 មើលទាំងអស់ (${toKhmerNum(totalGradePlans)})</button>
+          <div class="kc-bar">
+            <button type="button" class="kc-btn primary" onclick="${mgr}.openPrintHub()">បោះពុម្ព &amp; Save PDF</button>
+            <button type="button" class="kc-btn" onclick="${mgr}.openSettings()">កំណត់កាលវិភាគ គ្រូ និងថ្នាក់</button>
+            <button type="button" class="kc-btn" onclick="${mgr}.openAllPlans()">មើលទាំងអស់ (${toKhmerNum(totalGradePlans)})</button>
           </div>
 
-          <div class="flex items-center gap-3 bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 rounded-2xl px-5 py-3">
-            <span class="text-2xl">🔎</span>
+          <label class="kc-search">
+            <i class="fa-solid fa-magnifying-glass" style="color:var(--muted)"></i>
             <input id="lpStepSearch" type="text" placeholder="ស្វែងរកកិច្ចតែងការ (ចំណងជើង ឬមេរៀន) ហើយចុច Enter…"
-              onkeydown="if(event.key==='Enter'){${mgr}.openSearch(this.value)}"
-              class="flex-1 bg-transparent text-xl outline-none text-slate-900 dark:text-white">
-          </div>
+              onkeydown="if(event.key==='Enter'){${mgr}.openSearch(this.value)}">
+          </label>
 
-          <div>
-            <h3 class="text-2xl font-black text-slate-800 dark:text-white mb-4">ជ្រើសរើស${unit}</h3>
-            <div class="grid grid-cols-1 xl:grid-cols-2 gap-5">${chapterCards}</div>
-          </div>
+          <h3 style="font-size:22px;font-weight:700;margin:0 0 12px">ជ្រើសរើស${unit}</h3>
+          <div class="kc-list">${rows}</div>
         </div>`;
     }
 
@@ -1876,13 +1862,11 @@
 
       container.innerHTML = `
         <!-- Breadcrumb: back to the grade / chapter steps -->
-        <nav class="flex flex-wrap items-center gap-3 text-xl">
-          <button onclick="window.lessonPlansManager.backToGrades()" class="px-5 py-3 rounded-2xl bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 font-bold text-slate-800 dark:text-slate-100">🏠 ថ្នាក់ទាំងអស់</button>
-          <span class="text-slate-400">›</span>
-          <button onclick="window.lessonPlansManager.backToChapters()" class="px-5 py-3 rounded-2xl bg-purple-100 dark:bg-slate-700 hover:bg-purple-200 font-bold text-purple-900 dark:text-purple-200">${currentGrade}</button>
-          <span class="text-slate-400">›</span>
-          <span class="px-5 py-3 rounded-2xl bg-purple-600 text-white font-black">${this.activeChapter === 'all' ? ('ទាំងអស់' + (this.searchQuery ? ' · ស្វែងរក៖ ' + this.searchQuery : '')) : ((gradeChapters.find(c => c.code === this.activeChapter) || {}).title || '').split(' ៖ ')[0]}</span>
-        </nav>
+        <div class="kc-crumb" style="font-size:17px">
+          <button type="button" onclick="window.lessonPlansManager.backToGrades()">ថ្នាក់ទាំងអស់</button> &nbsp;›&nbsp;
+          <button type="button" onclick="window.lessonPlansManager.backToChapters()">${currentGrade}</button> &nbsp;›&nbsp;
+          <b>${this.activeChapter === 'all' ? ('ទាំងអស់' + (this.searchQuery ? ' · ស្វែងរក៖ ' + this.searchQuery : '')) : ((gradeChapters.find(c => c.code === this.activeChapter) || {}).title || '').split(' ៖ ')[0]}</b>
+        </div>
 
         <div class="lp-zoom space-y-6">
         <!-- Top Banner: School & Co-Teaching Profiles -->
@@ -2025,7 +2009,7 @@
 
           <!-- Interactive Batch Editor & Schedule Toolbar -->
           <details id="lpBatchDetails" class="rounded-3xl border-2 border-purple-200 dark:border-slate-700 bg-white/70 dark:bg-slate-800/70" ${this.lpSettingsOpen ? 'open' : ''}>
-            <summary class="cursor-pointer select-none px-6 py-4 text-xl font-black text-purple-800 dark:text-purple-200">📅 កំណត់កាលវិភាគ គ្រូបង្រៀន និងថ្នាក់ (ចុចដើម្បីបើក/បិទ)</summary>
+            <summary class="cursor-pointer select-none px-6 py-4 text-xl font-black text-purple-800 dark:text-purple-200">កំណត់កាលវិភាគ គ្រូបង្រៀន និងថ្នាក់ (ចុចដើម្បីបើក/បិទ)</summary>
           <div id="lpBatchBlock" class="card-soft p-5 bg-gradient-to-r from-purple-50/70 via-indigo-50/50 to-pink-50/60 dark:from-slate-800 dark:to-slate-800/80 border-purple-200 dark:border-slate-700 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-2">

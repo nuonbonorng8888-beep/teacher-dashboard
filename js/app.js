@@ -80,11 +80,11 @@ function initBonorngApp() {
       const p = window.appStore.data.profile || {};
       const teacherName = p.name ? `លោកគ្រូ ${p.name.replace(/^លោកគ្រូ\s*/, '')}` : 'លោកគ្រូ នួន បូណង';
       if (hours < 12) {
-        greetingEl.innerHTML = `អរុណសួស្តី ${teacherName}! <span class="inline-block text-2xl animate-wave">👋</span>`;
+        greetingEl.innerHTML = `អរុណសួស្តី ${teacherName}!`;
       } else if (hours < 17) {
-        greetingEl.innerHTML = `ទិវាសួស្តី ${teacherName}! <span class="inline-block text-2xl animate-wave">👋</span>`;
+        greetingEl.innerHTML = `ទិវាសួស្តី ${teacherName}!`;
       } else {
-        greetingEl.innerHTML = `សាយ័ណ្ហសួស្តី ${teacherName}! <span class="inline-block text-2xl animate-wave">👋</span>`;
+        greetingEl.innerHTML = `សាយ័ណ្ហសួស្តី ${teacherName}!`;
       }
     }
   }
@@ -308,9 +308,9 @@ function initBonorngApp() {
 
       // Create Soft Purple Area Gradient
       const gradient = ctx.createLinearGradient(0, 0, 0, 200);
-      gradient.addColorStop(0, 'rgba(112, 101, 240, 0.28)');
-      gradient.addColorStop(0.8, 'rgba(112, 101, 240, 0.02)');
-      gradient.addColorStop(1, 'rgba(112, 101, 240, 0)');
+      gradient.addColorStop(0, 'rgba(46, 82, 173, 0.28)');
+      gradient.addColorStop(0.8, 'rgba(46, 82, 173, 0.02)');
+      gradient.addColorStop(1, 'rgba(46, 82, 173, 0)');
 
       weeklyChartInstance = new Chart(weeklyCanvas, {
         type: 'line',
@@ -319,17 +319,17 @@ function initBonorngApp() {
           datasets: [{
             label: 'Tasks',
             data: [12, 18, 14, 25, 18, 14, 20],
-            borderColor: '#7065F0',
+            borderColor: '#2E52AD',
             borderWidth: 3.5,
             tension: 0.45, // Soft curved bezier
             fill: true,
             backgroundColor: gradient,
-            pointBackgroundColor: '#7065F0',
+            pointBackgroundColor: '#2E52AD',
             pointBorderColor: '#ffffff',
             pointBorderWidth: 2.5,
             pointRadius: 4.5,
             pointHoverRadius: 7,
-            pointHoverBackgroundColor: '#7065F0',
+            pointHoverBackgroundColor: '#2E52AD',
             pointHoverBorderColor: '#ffffff',
             pointHoverBorderWidth: 3
           }]
@@ -1397,7 +1397,7 @@ function initBonorngApp() {
     }
 
     container.innerHTML = tasks.map(t => `
-      <div class="py-3 px-2 flex items-center justify-between gap-3 hover:bg-[#F8F7FD] dark:hover:bg-slate-800/60 rounded-2xl transition group">
+      <div class="py-3 px-2 flex items-center justify-between gap-3 hover:bg-[#F5F7FC] dark:hover:bg-slate-800/60 rounded-2xl transition group">
         <!-- Checkbox & Title -->
         <div class="flex items-center gap-3 min-w-0 flex-1">
           <div class="taskly-checkbox ${t.done ? 'checked' : ''}" onclick="window.toggleTasklyTask('${t.id}')">
@@ -1612,7 +1612,7 @@ function initBonorngApp() {
     ];
 
     container.innerHTML = upcoming.map(item => `
-      <div class="flex items-center justify-between gap-3 p-2.5 rounded-2xl hover:bg-[#F8F7FD] dark:hover:bg-slate-800 transition cursor-pointer" onclick="window.switchTab('${item.tab}')">
+      <div class="flex items-center justify-between gap-3 p-2.5 rounded-2xl hover:bg-[#F5F7FC] dark:hover:bg-slate-800 transition cursor-pointer" onclick="window.switchTab('${item.tab}')">
         <div class="flex items-center gap-3 min-w-0">
           <div class="w-10 h-10 rounded-2xl ${item.iconBg} flex items-center justify-center text-sm shrink-0 shadow-xs">
             <i class="${item.icon}"></i>
@@ -1632,10 +1632,10 @@ function initBonorngApp() {
   taskTabButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       taskTabButtons.forEach(b => {
-        b.classList.remove('border-[#7065F0]', 'text-[#7065F0]');
+        b.classList.remove('border-[#2E52AD]', 'text-[#2E52AD]');
         b.classList.add('border-transparent', 'text-slate-400');
       });
-      btn.classList.add('border-[#7065F0]', 'text-[#7065F0]');
+      btn.classList.add('border-[#2E52AD]', 'text-[#2E52AD]');
       btn.classList.remove('border-transparent', 'text-slate-400');
       const filter = btn.dataset.filter || 'all';
       window.renderTasklyTaskList(filter);

@@ -12,7 +12,7 @@ function showStandardDialog({ title, text, html, icon = 'info', confirmText = 'á
       confirmButtonText: confirmText,
       showCancelButton: showCancel,
       cancelButtonText: cancelText,
-      confirmButtonColor: '#7c3aed',
+      confirmButtonColor: '#2E52AD',
       cancelButtonColor: '#94a3b8',
       reverseButtons: true,
       customClass: {
@@ -162,8 +162,8 @@ class ClassroomTools {
     }
 
     const colors = [
-      '#7C3AED', '#EC4899', '#3B82F6', '#10B981', 
-      '#F59E0B', '#8B5CF6', '#06B6D4', '#EF4444',
+      '#2E52AD', '#EC4899', '#3B82F6', '#10B981', 
+      '#F59E0B', '#4A6FC4', '#06B6D4', '#EF4444',
       '#6366F1', '#14B8A6', '#F97316', '#84CC16',
       '#D946EF', '#0EA5E9', '#EAB308', '#22C55E'
     ];
@@ -234,12 +234,12 @@ class ClassroomTools {
     ctx.fillStyle = '#ffffff';
     ctx.fill();
     ctx.lineWidth = 4;
-    ctx.strokeStyle = '#7C3AED';
+    ctx.strokeStyle = '#2E52AD';
     ctx.stroke();
 
     ctx.beginPath();
     ctx.arc(0, 0, hubR - 8, 0, 2 * Math.PI);
-    ctx.fillStyle = '#7C3AED';
+    ctx.fillStyle = '#2E52AD';
     ctx.fill();
 
     // Center text

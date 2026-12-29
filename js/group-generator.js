@@ -220,11 +220,11 @@ class GroupGeneratorEngine {
       { name: 'មាស (Gold)', bg: 'from-amber-500 to-yellow-600', border: 'border-amber-400', badge: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200', icon: '🌟', hex: '#F59E0B' },
       { name: 'ខៀវ (Blue)', bg: 'from-blue-500 to-indigo-600', border: 'border-blue-400', badge: 'bg-blue-100 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200', icon: '🚀', hex: '#3B82F6' },
       { name: 'បៃតង (Green)', bg: 'from-emerald-500 to-teal-600', border: 'border-emerald-400', badge: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200', icon: '🍀', hex: '#10B981' },
-      { name: 'ស្វាយ (Purple)', bg: 'from-purple-500 to-pink-600', border: 'border-purple-400', badge: 'bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200', icon: '⚡', hex: '#8B5CF6' },
+      { name: 'ស្វាយ (Purple)', bg: 'from-purple-500 to-pink-600', border: 'border-purple-400', badge: 'bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-200', icon: '⚡', hex: '#4A6FC4' },
       { name: 'ក្រហម (Red)', bg: 'from-rose-500 to-red-600', border: 'border-rose-400', badge: 'bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200', icon: '🔥', hex: '#EF4444' },
       { name: 'ទឹកប៊ិច (Cyan)', bg: 'from-cyan-500 to-sky-600', border: 'border-cyan-400', badge: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-900/50 dark:text-cyan-200', icon: '💎', hex: '#06B6D4' },
       { name: 'ព្រះអាទិត្យ (Orange)', bg: 'from-orange-500 to-amber-600', border: 'border-orange-400', badge: 'bg-orange-100 text-orange-800 dark:bg-orange-900/50 dark:text-orange-200', icon: '☀️', hex: '#F97316' },
-      { name: 'រាជិនី (Violet)', bg: 'from-violet-500 to-fuchsia-600', border: 'border-violet-400', badge: 'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200', icon: '👑', hex: '#7C3AED' },
+      { name: 'រាជិនី (Violet)', bg: 'from-violet-500 to-fuchsia-600', border: 'border-violet-400', badge: 'bg-violet-100 text-violet-800 dark:bg-violet-900/50 dark:text-violet-200', icon: '👑', hex: '#2E52AD' },
       { name: 'ធម្មជាតិ (Lime)', bg: 'from-lime-500 to-green-600', border: 'border-lime-400', badge: 'bg-lime-100 text-lime-800 dark:bg-lime-900/50 dark:text-lime-200', icon: '🌿', hex: '#84CC16' },
       { name: 'ផ្កាយភ្លឺ (Pink)', bg: 'from-pink-500 to-rose-600', border: 'border-pink-400', badge: 'bg-pink-100 text-pink-800 dark:bg-pink-900/50 dark:text-pink-200', icon: '✨', hex: '#EC4899' }
     ];

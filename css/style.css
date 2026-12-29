@@ -13,23 +13,23 @@
 }
 
 :root {
-  --primary: #7065f0;
-  --primary-hover: #5e52e2;
-  --primary-light: #eeedfd;
-  --primary-border: #e0defb;
-  --accent: #8b5cf6;
-  --bg-main: #f8f7fd;
+  --primary: #2E52AD;
+  --primary-hover: #1F3C86;
+  --primary-light: #E9EEFB;
+  --primary-border: #D5DEF3;
+  --accent: #4A6FC4;
+  --bg-main: #F5F7FC;
   --card-bg: #ffffff;
   --text-main: #1e293b;
   --text-muted: #64748b;
   --border-color: #e8e7f5;
-  --taskly-purple: #7065f0;
-  --taskly-purple-hover: #5e52e2;
+  --taskly-purple: #2E52AD;
+  --taskly-purple-hover: #1F3C86;
 }
 
 .dark {
-  --primary: #8b5cf6;
-  --primary-hover: #7065f0;
+  --primary: #4A6FC4;
+  --primary-hover: #2E52AD;
   --primary-light: #1e1b4b;
   --primary-border: #4338ca;
   --accent: #a78bfa;
@@ -89,11 +89,11 @@ body {
 }
 
 .hero-gradient {
-  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 60%, #ec4899 100%);
+  background: linear-gradient(135deg, #2E52AD 0%, #a855f7 60%, #ec4899 100%);
 }
 
 .hero-gradient-subtle {
-  background: linear-gradient(135deg, #f5f3ff 0%, #fae8ff 100%);
+  background: linear-gradient(135deg, #EEF3FF 0%, #fae8ff 100%);
 }
 
 .dark .hero-gradient-subtle {
@@ -116,10 +116,10 @@ body {
 
 /* Active Nav Link */
 .nav-active {
-  background: #7065f0 !important;
+  background: #2E52AD !important;
   color: #ffffff !important;
   border-radius: 1rem !important;
-  box-shadow: 0 8px 20px -2px rgba(112, 101, 240, 0.35) !important;
+  box-shadow: 0 8px 20px -2px rgba(46, 82, 173, 0.35) !important;
 }
 
 .nav-active i {
@@ -169,7 +169,7 @@ div:where(.swal2-container) .swal2-popup {
   border-color: #334155 !important;
 }
 div:where(.swal2-container) button.swal2-styled.swal2-confirm {
-  background: linear-gradient(135deg, #7c3aed, #9333ea) !important;
+  background: linear-gradient(135deg, #2E52AD, #9333ea) !important;
   border-radius: 0.875rem !important;
   font-weight: 700 !important;
   font-size: 0.875rem !important;
@@ -345,24 +345,24 @@ div:where(.swal2-container) button.swal2-styled.swal2-cancel {
   background: var(--card-bg);
   border: 1px solid var(--border-color);
   border-radius: 1.75rem; /* 28px */
-  box-shadow: 0 10px 30px -4px rgba(112, 101, 240, 0.05), 0 2px 8px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 10px 30px -4px rgba(46, 82, 173, 0.05), 0 2px 8px rgba(0, 0, 0, 0.02);
   transition: all 0.25s ease;
 }
 
 .card-taskly:hover {
-  box-shadow: 0 14px 34px -4px rgba(112, 101, 240, 0.09), 0 4px 12px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 14px 34px -4px rgba(46, 82, 173, 0.09), 0 4px 12px rgba(0, 0, 0, 0.03);
 }
 
 /* Pastel Theme Metric Cards */
 .card-pastel-purple {
-  background-color: #eeedfe;
-  border: 1px solid #e0defb;
+  background-color: #E9EEFB;
+  border: 1px solid #D5DEF3;
   color: #3b357a;
 }
 .dark .card-pastel-purple {
   background-color: #1e1f38;
   border-color: #33365e;
-  color: #e0defb;
+  color: #D5DEF3;
 }
 
 .card-pastel-green {
@@ -426,8 +426,8 @@ div:where(.swal2-container) button.swal2-styled.swal2-cancel {
 
 .icon-clay-purple {
   background: linear-gradient(145deg, #fbfaff, #d8d4fd);
-  color: #7065f0;
-  box-shadow: 0 8px 16px -2px rgba(112, 101, 240, 0.25), inset 0 2px 3px rgba(255, 255, 255, 0.9), inset 0 -2px 3px rgba(0, 0, 0, 0.05);
+  color: #2E52AD;
+  box-shadow: 0 8px 16px -2px rgba(46, 82, 173, 0.25), inset 0 2px 3px rgba(255, 255, 255, 0.9), inset 0 -2px 3px rgba(0, 0, 0, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.6);
 }
 
@@ -513,7 +513,7 @@ div:where(.swal2-container) button.swal2-styled.swal2-cancel {
 
 /* Category Pills */
 .pill-cat-lavender {
-  background-color: #eeedfe;
+  background-color: #E9EEFB;
   color: #6a5ae0;
   border-radius: 0.6rem;
   font-size: 0.725rem;
@@ -592,7 +592,7 @@ div:where(.swal2-container) button.swal2-styled.swal2-cancel {
   flex-shrink: 0;
 }
 .taskly-checkbox:hover {
-  border-color: #7065f0;
+  border-color: #2E52AD;
   transform: scale(1.08);
 }
 .taskly-checkbox.checked {
@@ -615,14 +615,14 @@ div:where(.swal2-container) button.swal2-styled.swal2-cancel {
   cursor: pointer;
 }
 .cal-day:hover:not(.cal-day-active) {
-  background-color: #eeedfe;
-  color: #7065f0;
+  background-color: #E9EEFB;
+  color: #2E52AD;
 }
 .cal-day-active {
-  background-color: #7065f0 !important;
+  background-color: #2E52AD !important;
   color: #ffffff !important;
   font-weight: 700;
-  box-shadow: 0 4px 10px rgba(112, 101, 240, 0.4);
+  box-shadow: 0 4px 10px rgba(46, 82, 173, 0.4);
 }
 .cal-day-muted {
   color: #cbd5e1;
