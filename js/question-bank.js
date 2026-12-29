@@ -43,6 +43,10 @@ class QuestionBankController {
     f = f.replace(/[\x08]ar/g, '\\bar');
     f = f.replace(/[\x08]egin/g, '\\begin');
 
+    // 1b. Vertical tab (\x0b from \v) -> \vec ;  wide arc is not supported by KaTeX
+    f = f.replace(/[\x0b]ec/g, '\\vec');
+    f = f.replace(/\\wideparen\{/g, '\\overset{\\frown}{');
+
     // 2. Tab (\t from \t)
     f = f.replace(/[\t]ext/g, '\\text');
     f = f.replace(/[\t]heta/g, '\\theta');
@@ -51,35 +55,36 @@ class QuestionBankController {
     f = f.replace(/[\t]o([\s\$]|$)/g, '\\to$1');
     f = f.replace(/[\t]riangle/g, '\\triangle');
 
-    // 3. Standalone keywords without leading backslash
-    f = f.replace(/(^|[^\\])dots\b/g, '$1\\dots');
-    f = f.replace(/(^|[^\\])text\{/g, '$1\\text{');
-    f = f.replace(/(^|[^\\])ext\{/g, '$1\\text{');
-    f = f.replace(/(^|[^\\])begin\{/g, '$1\\begin{');
-    f = f.replace(/(^|[^\\])end\{/g, '$1\\end{');
-    f = f.replace(/(^|[^\\])pmatrix/g, '$1\\pmatrix');
-    f = f.replace(/(^|[^\\])cdot/g, '$1\\cdot');
-    f = f.replace(/(^|[^\\])sqrt/g, '$1\\sqrt');
-    f = f.replace(/(^|[^\\])overline/g, '$1\\overline');
-    f = f.replace(/(^|[^\\])theta/g, '$1\\theta');
-    f = f.replace(/(^|[^\\])cos/g, '$1\\cos');
-    f = f.replace(/(^|[^\\])sin/g, '$1\\sin');
-    f = f.replace(/(^|[^\\])tan/g, '$1\\tan');
-    f = f.replace(/(^|[^\\])cot/g, '$1\\cot');
-    f = f.replace(/(^|[^\\])lim/g, '$1\\lim');
-    f = f.replace(/(^|[^\\])frac/g, '$1\\frac');
-    f = f.replace(/(^|[^\\])dfrac/g, '$1\\dfrac');
-    f = f.replace(/(^|[^\\])int/g, '$1\\int');
-    f = f.replace(/(^|[^\\])sum/g, '$1\\sum');
-    f = f.replace(/(^|[^\\])infty/g, '$1\\infty');
-    f = f.replace(/(^|[^\\])vec/g, '$1\\vec');
-    f = f.replace(/(^|[^\\])times/g, '$1\\times');
-    f = f.replace(/(^|[^\\])pm/g, '$1\\pm');
-    f = f.replace(/(^|[^\\])Delta/g, '$1\\Delta');
-    f = f.replace(/(^|[^\\])det/g, '$1\\det');
-    f = f.replace(/(^|[^\\])arg/g, '$1\\arg');
-    f = f.replace(/(^|[^\\])bar([\{a-zA-Z])/g, '$1\\bar$2');
-    f = f.replace(/(^|[^\\])pi([^\w]|$)/g, '$1\\pi$2');
+    // 3. Standalone keywords without leading backslash.
+    //    Only when NOT already part of a command: the previous character must not be a backslash or a letter
+    //    (otherwise \dfrac -> \d\frac, \text{ -> \t\text{, \arctan -> \arc\tan).
+    f = f.replace(/(^|[^\\a-zA-Z])dots\b/g, '$1\\dots');
+    f = f.replace(/(^|[^\\a-zA-Z])text\{/g, '$1\\text{');
+    f = f.replace(/(^|[^\\a-zA-Z])ext\{/g, '$1\\text{');
+    f = f.replace(/(^|[^\\a-zA-Z])begin\{/g, '$1\\begin{');
+    f = f.replace(/(^|[^\\a-zA-Z])end\{/g, '$1\\end{');
+    f = f.replace(/(^|[^\\a-zA-Z])cdot/g, '$1\\cdot');
+    f = f.replace(/(^|[^\\a-zA-Z])sqrt/g, '$1\\sqrt');
+    f = f.replace(/(^|[^\\a-zA-Z])overline/g, '$1\\overline');
+    f = f.replace(/(^|[^\\a-zA-Z])theta/g, '$1\\theta');
+    f = f.replace(/(^|[^\\a-zA-Z])cos/g, '$1\\cos');
+    f = f.replace(/(^|[^\\a-zA-Z])sin/g, '$1\\sin');
+    f = f.replace(/(^|[^\\a-zA-Z])tan/g, '$1\\tan');
+    f = f.replace(/(^|[^\\a-zA-Z])cot/g, '$1\\cot');
+    f = f.replace(/(^|[^\\a-zA-Z])lim/g, '$1\\lim');
+    f = f.replace(/(^|[^\\a-zA-Z])frac/g, '$1\\frac');
+    f = f.replace(/(^|[^\\a-zA-Z])dfrac/g, '$1\\dfrac');
+    f = f.replace(/(^|[^\\a-zA-Z])int/g, '$1\\int');
+    f = f.replace(/(^|[^\\a-zA-Z])sum/g, '$1\\sum');
+    f = f.replace(/(^|[^\\a-zA-Z])infty/g, '$1\\infty');
+    f = f.replace(/(^|[^\\a-zA-Z])vec/g, '$1\\vec');
+    f = f.replace(/(^|[^\\a-zA-Z])times/g, '$1\\times');
+    f = f.replace(/(^|[^\\a-zA-Z])pm(?![a-zA-Z])/g, '$1\\pm');
+    f = f.replace(/(^|[^\\a-zA-Z])Delta/g, '$1\\Delta');
+    f = f.replace(/(^|[^\\a-zA-Z])det/g, '$1\\det');
+    f = f.replace(/(^|[^\\a-zA-Z])arg/g, '$1\\arg');
+    f = f.replace(/(^|[^\\a-zA-Z])bar([\{a-zA-Z])/g, '$1\\bar$2');
+    f = f.replace(/(^|[^\\a-zA-Z])pi([^\w]|$)/g, '$1\\pi$2');
 
     return f;
   }
