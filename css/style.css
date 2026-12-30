@@ -753,22 +753,26 @@ div:where(.swal2-container) button.swal2-styled.swal2-cancel {
 }
 
 /* ---------------------------------------------------------------------------------------------
-   Standard App Typography & Readable Scale ("អក្សរមិនតូចពេក"):
-   Keep html root at 16px so Tailwind layout spacing stays crisp without overflowing cards,
-   while ensuring Khmer UI text has a comfortable minimum readable font size across all controls.
+   Standard App Typography & Comfortable Scale ("អក្សរមិនតូចពេក"):
+   Scale root rem on desktop/tablet via --ui-scale (default 1.2 = 120%) so buttons, cards,
+   icons, and Khmer text feel crisp and effortless to read at 100% browser zoom, while keeping
+   mobile (<=767px) compact at 15.5px root so 390px screens fit edge-to-edge cleanly.
    --------------------------------------------------------------------------------------------- */
-:root { --ui-scale: 1.05; }
-html { font-size: 16px; }
-body { font-size: calc(15px * var(--ui-scale)); line-height: 1.65; }
-.text-xs { font-size: calc(13.5px * var(--ui-scale)) !important; line-height: 1.5 !important; }
-.text-sm { font-size: calc(15px * var(--ui-scale)) !important; line-height: 1.55 !important; }
-[class*="text-[8px]"]  { font-size: calc(11px * var(--ui-scale)) !important; }
-[class*="text-[9px]"]  { font-size: calc(11.5px * var(--ui-scale)) !important; }
-[class*="text-[10px]"] { font-size: calc(12px * var(--ui-scale)) !important; }
-[class*="text-[11px]"] { font-size: calc(13px * var(--ui-scale)) !important; }
-[class*="text-[12px]"] { font-size: calc(13.5px * var(--ui-scale)) !important; }
-[class*="text-[13px]"] { font-size: calc(14px * var(--ui-scale)) !important; }
-[class*="text-[14px]"] { font-size: calc(15px * var(--ui-scale)) !important; }
+:root { --ui-scale: 1.2; }
+html { font-size: 15.5px; }
+@media (min-width: 768px) {
+  html { font-size: calc(16px * var(--ui-scale)); }
+}
+body { font-size: 0.95rem; line-height: 1.65; }
+.text-xs { font-size: 0.82rem !important; line-height: 1.48 !important; }
+.text-sm { font-size: 0.93rem !important; line-height: 1.55 !important; }
+[class*="text-[8px]"]  { font-size: 0.68rem !important; }
+[class*="text-[9px]"]  { font-size: 0.72rem !important; }
+[class*="text-[10px]"] { font-size: 0.75rem !important; }
+[class*="text-[11px]"] { font-size: 0.78rem !important; }
+[class*="text-[12px]"] { font-size: 0.82rem !important; }
+[class*="text-[13px]"] { font-size: 0.86rem !important; }
+[class*="text-[14px]"] { font-size: 0.92rem !important; }
 
 /* Sidebar collapsed rail mode on desktop */
 aside.sidebar-collapsed { width: 5.25rem !important; }

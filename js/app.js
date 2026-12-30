@@ -968,22 +968,22 @@ function initBonorngApp() {
     const dateAttendance = (window.appStore.data.attendance && window.appStore.data.attendance[today]) || {};
 
     container.innerHTML = `
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+      <div class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-3.5">
         ${students.map((s, idx) => {
           const status = dateAttendance[s.id] || 'P'; // P = Present, A = Absent, L = Leave
           return `
-            <div class="p-3 bg-white dark:bg-slate-800 rounded-xl border border-gray-100 dark:border-slate-700 flex items-center justify-between shadow-sm">
-              <div class="flex items-center gap-3">
-                <span class="w-7 h-7 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 text-xs font-bold flex items-center justify-center">${idx + 1}</span>
-                <div>
-                  <h4 class="font-bold text-sm text-gray-800 dark:text-white">${s.name}</h4>
-                  <span class="text-xs text-gray-400 font-mono">${s.id} · ${s.class}${s.sex ? ' · ' + s.sex : ''}</span>
+            <div class="p-4 bg-white dark:bg-slate-800 rounded-xl border border-[#E4EBF5] dark:border-slate-700 flex items-center justify-between gap-2 shadow-2xs hover:border-blue-300 transition">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-8 h-8 rounded-full bg-blue-50 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-xs font-extrabold flex items-center justify-center shrink-0">${idx + 1}</span>
+                <div class="min-w-0">
+                  <h4 class="font-bold text-base text-slate-800 dark:text-white truncate">${s.name}</h4>
+                  <span class="text-xs text-slate-400 font-mono">${s.id} · ${s.class}${s.sex ? ' · ' + s.sex : ''}</span>
                 </div>
               </div>
-              <div class="flex gap-1">
-                <button class="px-2.5 py-1 text-xs rounded-lg font-bold transition ${status === 'P' ? 'bg-green-600 text-white shadow' : 'bg-gray-100 dark:bg-slate-700 text-gray-600 dark:text-gray-300'} btn-att" data-id="${s.id}" data-status="P">វត្តមាន</button>
-                <button class="px-2.5 py-1 text-xs rounded-lg font-bold transition ${status === 'L' ? 'bg-amber-500 text-white shadow' : 'bg-gray-100 dark:bg-slate-700 text-gray-600 dark:text-gray-300'} btn-att" data-id="${s.id}" data-status="L">ច្បាប់</button>
-                <button class="px-2.5 py-1 text-xs rounded-lg font-bold transition ${status === 'A' ? 'bg-red-600 text-white shadow' : 'bg-gray-100 dark:bg-slate-700 text-gray-600 dark:text-gray-300'} btn-att" data-id="${s.id}" data-status="A">អវត្ត</button>
+              <div class="flex gap-1.5 shrink-0">
+                <button class="px-2.5 py-1.5 text-xs rounded-lg font-bold transition ${status === 'P' ? 'bg-green-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200'} btn-att" data-id="${s.id}" data-status="P">វត្តមាន</button>
+                <button class="px-2.5 py-1.5 text-xs rounded-lg font-bold transition ${status === 'L' ? 'bg-amber-500 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200'} btn-att" data-id="${s.id}" data-status="L">ច្បាប់</button>
+                <button class="px-2.5 py-1.5 text-xs rounded-lg font-bold transition ${status === 'A' ? 'bg-red-600 text-white shadow-xs' : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200'} btn-att" data-id="${s.id}" data-status="A">អវត្ត</button>
               </div>
             </div>
           `;

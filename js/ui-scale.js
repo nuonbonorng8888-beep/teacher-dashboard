@@ -4,9 +4,9 @@
  */
 (function () {
   'use strict';
-  var STEPS = [0.95, 1.0, 1.05, 1.1, 1.2, 1.3];
-  var DEFAULT = 1.05;
-  var KEY = 'ngs_ui_scale';
+  var STEPS = [0.95, 1.0, 1.1, 1.2, 1.3, 1.4];
+  var DEFAULT = 1.2;
+  var KEY = 'ngs_ui_scale_v2';
 
   function read() {
     var v = NaN;
