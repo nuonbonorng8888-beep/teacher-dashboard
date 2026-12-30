@@ -26,7 +26,7 @@ class GroupGeneratorEngine {
     this.oneByOneActive = false;
     
     // Current class filter
-    this.selectedClass = '11A';
+    this.selectedClass = '11C2';
   }
 
   /* ================== AUDIO SYNTHESIZER ================== */
@@ -77,20 +77,24 @@ class GroupGeneratorEngine {
   }
 
   /* ================== STUDENT SOURCE & ROSTER ================== */
-  loadClassStudents(className = '11A') {
+  loadClassStudents(className = '11C2') {
     this.selectedClass = className;
     let list = [];
 
-    // 1. Try to read from dashboard database
-    if (window.DATA && window.DATA.students && Array.isArray(window.DATA.students)) {
-      const filtered = window.DATA.students.filter(s => s.class === className);
+    // 1. Try to read from dashboard database (window.appStore or fallback window.DATA)
+    const storeStudents = (window.appStore && window.appStore.data && Array.isArray(window.appStore.data.students))
+      ? window.appStore.data.students
+      : (window.DATA && Array.isArray(window.DATA.students) ? window.DATA.students : null);
+
+    if (storeStudents) {
+      const filtered = storeStudents.filter(s => s.class === className);
       if (filtered.length > 0) {
         list = filtered.map((s, idx) => {
           const totalScore = (s.q1 || 0) + (s.q2 || 0) + (s.midterm || 0) + (s.final || 0);
           return {
             id: s.id || `st_${idx + 1}`,
             name: s.name,
-            sex: s.sex || 'ប្រុស',
+            sex: s.sex || '',
             class: className,
             isSpecial: false,
             isAnchor: false,
@@ -913,10 +917,11 @@ class GroupGeneratorEngine {
   /* ================== EVENT LISTENERS & INITIALIZATION ================== */
   init() {
     // 1. Initial Load
-    this.loadClassStudents('11A');
+    const classSelect = document.getElementById('groupClassSelect');
+    const initialClass = (classSelect && classSelect.value) ? classSelect.value : '11C2';
+    this.loadClassStudents(initialClass);
 
     // 2. Class Select dropdown
-    const classSelect = document.getElementById('groupClassSelect');
     if (classSelect) {
       classSelect.addEventListener('change', (e) => {
         this.loadClassStudents(e.target.value);

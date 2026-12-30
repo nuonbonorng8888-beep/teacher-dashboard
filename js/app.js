@@ -791,7 +791,7 @@ function initBonorngApp() {
         <td class="p-3 text-center font-bold text-gray-500">${idx + 1}</td>
         <td class="p-3 font-mono text-xs text-purple-600 dark:text-purple-400 font-semibold">${s.id}</td>
         <td class="p-3 font-medium text-gray-900 dark:text-white">${s.name}</td>
-        <td class="p-3 text-center text-xs text-gray-500">${s.sex}</td>
+        <td class="p-3 text-center text-xs text-gray-500">${s.sex || '—'}</td>
         <td class="p-3 text-center font-medium">${s.class}</td>
         <td class="p-3 text-center"><input type="number" class="w-14 text-center border rounded py-1 px-1 text-sm bg-white dark:bg-slate-800 grade-input" data-id="${s.id}" data-field="q1" value="${s.q1}"></td>
         <td class="p-3 text-center"><input type="number" class="w-14 text-center border rounded py-1 px-1 text-sm bg-white dark:bg-slate-800 grade-input" data-id="${s.id}" data-field="q2" value="${s.q2}"></td>
@@ -912,8 +912,12 @@ function initBonorngApp() {
         note: 'ទើបបញ្ចូល'
       });
       window.appStore.save();
+      document.getElementById('newStudentName').value = '';
       addStudentModal.classList.add('hidden');
       renderGradesTable();
+      if (window.groupGen && window.groupGen.selectedClass === sClass) {
+        window.groupGen.loadClassStudents(sClass);
+      }
       showNotification('ជោគជ័យ', `បានបន្ថែមសិស្ស «${name}» ជោគជ័យ!`, 'success');
     });
   }
@@ -939,7 +943,7 @@ function initBonorngApp() {
                 <span class="w-7 h-7 rounded-full bg-purple-100 dark:bg-purple-900/50 text-purple-700 dark:text-purple-300 text-xs font-bold flex items-center justify-center">${idx + 1}</span>
                 <div>
                   <h4 class="font-bold text-sm text-gray-800 dark:text-white">${s.name}</h4>
-                  <span class="text-xs text-gray-400 font-mono">${s.id} · ${s.sex}</span>
+                  <span class="text-xs text-gray-400 font-mono">${s.id} · ${s.class}${s.sex ? ' · ' + s.sex : ''}</span>
                 </div>
               </div>
               <div class="flex gap-1">
