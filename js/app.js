@@ -136,9 +136,42 @@ function initBonorngApp() {
   if (backdropEl) backdropEl.addEventListener('click', () => setMobileDrawer(false));
   if (btnSidebarCollapse && sidebarEl) {
     btnSidebarCollapse.addEventListener('click', () => {
-      sidebarEl.classList.toggle('sidebar-collapsed');
+      sidebarEl.classList.toggle('md:hidden');
+      const icon = btnSidebarCollapse.querySelector('i');
+      if (icon) {
+        icon.classList.toggle('fa-angles-left');
+        icon.classList.toggle('fa-angles-right');
+      }
     });
   }
+
+  // Wire Far-Left Cobalt Icon Rail
+  const railButtons = document.querySelectorAll('#proIconRail .rail-btn[data-rail]');
+  function syncIconRail(tabId) {
+    const railMap = {
+      dashboard: 'dashboard',
+      lessonplans: 'lessonplans',
+      slides: 'lessonplans',
+      schedule: 'lessonplans',
+      attendance: 'attendance',
+      grades: 'attendance',
+      questionbank: 'questionbank',
+      tools: 'tools',
+      mathgames: 'tools',
+      portfolio: 'dashboard',
+      settings: 'dashboard'
+    };
+    const activeRail = railMap[tabId] || 'dashboard';
+    railButtons.forEach(rb => {
+      rb.classList.toggle('rail-active', rb.dataset.rail === activeRail);
+    });
+  }
+  railButtons.forEach(rb => {
+    rb.addEventListener('click', () => {
+      const target = rb.dataset.rail;
+      if (target) switchTab(target);
+    });
+  });
 
   function switchTab(tabId) {
     currentTab = tabId;
@@ -163,6 +196,7 @@ function initBonorngApp() {
         btn.classList.remove('nav-active');
       }
     });
+    syncIconRail(tabId);
 
     // Re-render tab specific content
     if (tabId === 'dashboard') {
@@ -306,11 +340,11 @@ function initBonorngApp() {
       if (weeklyChartInstance) weeklyChartInstance.destroy();
       const ctx = weeklyCanvas.getContext('2d');
 
-      // Create Soft Purple Area Gradient
+      // Create Soft Cobalt Area Gradient
       const gradient = ctx.createLinearGradient(0, 0, 0, 200);
-      gradient.addColorStop(0, 'rgba(46, 82, 173, 0.28)');
-      gradient.addColorStop(0.8, 'rgba(46, 82, 173, 0.02)');
-      gradient.addColorStop(1, 'rgba(46, 82, 173, 0)');
+      gradient.addColorStop(0, 'rgba(37, 99, 235, 0.24)');
+      gradient.addColorStop(0.8, 'rgba(37, 99, 235, 0.03)');
+      gradient.addColorStop(1, 'rgba(37, 99, 235, 0)');
 
       weeklyChartInstance = new Chart(weeklyCanvas, {
         type: 'line',
@@ -319,17 +353,17 @@ function initBonorngApp() {
           datasets: [{
             label: 'Tasks',
             data: [12, 18, 14, 25, 18, 14, 20],
-            borderColor: '#2E52AD',
-            borderWidth: 3.5,
+            borderColor: '#2563EB',
+            borderWidth: 3,
             tension: 0.45, // Soft curved bezier
             fill: true,
             backgroundColor: gradient,
-            pointBackgroundColor: '#2E52AD',
+            pointBackgroundColor: '#2563EB',
             pointBorderColor: '#ffffff',
             pointBorderWidth: 2.5,
             pointRadius: 4.5,
             pointHoverRadius: 7,
-            pointHoverBackgroundColor: '#2E52AD',
+            pointHoverBackgroundColor: '#2563EB',
             pointHoverBorderColor: '#ffffff',
             pointHoverBorderWidth: 3
           }]
@@ -1259,13 +1293,54 @@ function initBonorngApp() {
     });
   }
 
-  // Expose switchTab & quick grade launcher globally
+  // Expose switchTab & workspace context helpers globally
   window.switchTab = switchTab;
+  const TAB_ORDER = ['dashboard', 'lessonplans', 'questionbank', 'slides', 'schedule', 'attendance', 'grades', 'mathgames', 'tools', 'portfolio', 'settings'];
+  window.stepWorkspaceTab = function(delta) {
+    const idx = TAB_ORDER.indexOf(currentTab);
+    const nextIdx = (idx + delta + TAB_ORDER.length) % TAB_ORDER.length;
+    switchTab(TAB_ORDER[nextIdx]);
+  };
   window.openGradeLessonPlans = function(grade) {
     switchTab('lessonplans');
     if (window.lessonPlansManager && typeof window.lessonPlansManager.setGrade === 'function') {
       window.lessonPlansManager.setGrade(grade);
     }
+  };
+  window.selectWorkspaceClass = function(cls, cardEl) {
+    document.querySelectorAll('.sidebar-project-card[data-proj-class]').forEach(c => {
+      c.classList.toggle('project-active', c.dataset.projClass === cls);
+    });
+    const wheelSel = document.getElementById('wheelGradeSelect');
+    if (wheelSel) wheelSel.value = cls;
+    const grpSel = document.getElementById('groupClassSelect');
+    if (grpSel) grpSel.value = cls;
+    if (window.groupGen && typeof window.groupGen.loadClassStudents === 'function') {
+      window.groupGen.loadClassStudents(cls);
+    }
+  };
+  window.openClassGroupSplit = function(cls) {
+    window.selectWorkspaceClass(cls);
+    const modal = document.getElementById('groupGenModal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      if (window.groupGen && typeof window.groupGen.drawWheel === 'function') {
+        window.groupGen.drawWheel();
+      }
+    }
+  };
+  window.openClassAttendance = function(cls) {
+    window.selectWorkspaceClass(cls);
+    switchTab('attendance');
+    document.querySelectorAll('.attendance-class-btn').forEach(b => {
+      if (b.dataset.class === cls) {
+        b.className = 'attendance-class-btn px-3 py-1 rounded-xl font-bold transition bg-purple-600 text-white shadow-xs';
+      } else {
+        b.className = 'attendance-class-btn px-2.5 py-1 rounded-xl font-bold transition bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-purple-50';
+      }
+    });
+    renderAttendanceTable(cls);
   };
 
   // Wire header quick search bar

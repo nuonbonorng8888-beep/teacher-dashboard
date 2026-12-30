@@ -13,31 +13,38 @@
 }
 
 :root {
-  --primary: #2E52AD;
-  --primary-hover: #1F3C86;
-  --primary-light: #E9EEFB;
-  --primary-border: #D5DEF3;
-  --accent: #4A6FC4;
-  --bg-main: #F5F7FC;
+  --primary: #1D5AD8;
+  --primary-hover: #1748B0;
+  --primary-light: #EFF5FF;
+  --primary-border: #D6E4FF;
+  --accent: #3B82F6;
+  --bg-main: #EBF0F8;
+  --surface-sub: #F7F9FC;
   --card-bg: #ffffff;
-  --text-main: #1e293b;
-  --text-muted: #64748b;
-  --border-color: #e8e7f5;
-  --taskly-purple: #2E52AD;
-  --taskly-purple-hover: #1F3C86;
+  --text-main: #1E293B;
+  --text-muted: #64748B;
+  --border-color: #E4EBF5;
+  --taskly-purple: #1D5AD8;
+  --taskly-purple-hover: #1748B0;
 }
 
 .dark {
-  --primary: #4A6FC4;
-  --primary-hover: #2E52AD;
-  --primary-light: #1e1b4b;
-  --primary-border: #4338ca;
-  --accent: #a78bfa;
-  --bg-main: #0f121d;
-  --card-bg: #191e2e;
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --border-color: #272f45;
+  --primary: #3B82F6;
+  --primary-hover: #2563EB;
+  --primary-light: #172554;
+  --primary-border: #1E3A8A;
+  --accent: #60A5FA;
+  --bg-main: #0B1120;
+  --surface-sub: #111827;
+  --card-bg: #161F33;
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --border-color: #253048;
+}
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -45,7 +52,6 @@ body {
   background-color: var(--bg-main);
   color: var(--text-main);
   transition: background-color 0.3s ease, color 0.3s ease;
-  overflow-x: hidden;
 }
 
 .font-moul {
@@ -75,17 +81,17 @@ body {
   background: #94a3b8;
 }
 
-/* Glassmorphism & Soft Cards */
+/* Clean Architectural SaaS Cards */
 .card-soft {
   background: var(--card-bg);
   border: 1px solid var(--border-color);
-  box-shadow: 0 4px 20px -2px rgba(124, 58, 237, 0.05);
-  border-radius: 1.25rem;
-  transition: all 0.25s ease;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  border-radius: 0.875rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card-soft:hover {
-  box-shadow: 0 8px 25px -4px rgba(124, 58, 237, 0.1);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
 }
 
 .hero-gradient {
@@ -114,16 +120,131 @@ body {
   animation: float 3s ease-in-out infinite;
 }
 
-/* Active Nav Link */
-.nav-active {
-  background: #2E52AD !important;
+/* Active Nav Link (Scoped for Top Cobalt Browser-Tab Bar & Mobile Nav) */
+.pro-top-tabs .nav-link {
+  color: rgba(255, 255, 255, 0.88) !important;
+  border-radius: 0.7rem 0.7rem 0 0 !important;
+  background: transparent !important;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.pro-top-tabs .nav-link:hover:not(.nav-active) {
+  background: rgba(255, 255, 255, 0.14) !important;
   color: #ffffff !important;
-  border-radius: 1rem !important;
-  box-shadow: 0 8px 20px -2px rgba(46, 82, 173, 0.35) !important;
+}
+.pro-top-tabs .nav-link.nav-active {
+  background: #ffffff !important;
+  color: #1A56DB !important;
+  box-shadow: 0 -2px 8px rgba(15, 23, 42, 0.08) !important;
+}
+.dark .pro-top-tabs .nav-link.nav-active {
+  background: #0F172A !important;
+  color: #60A5FA !important;
+}
+.pro-top-tabs .nav-link.nav-active i {
+  color: #1A56DB !important;
+}
+.dark .pro-top-tabs .nav-link.nav-active i {
+  color: #60A5FA !important;
 }
 
-.nav-active i {
+#mobileBottomNav .nav-link.nav-active {
+  background: #EFF5FF !important;
+  color: #1D5AD8 !important;
+}
+.dark #mobileBottomNav .nav-link.nav-active {
+  background: #1E3A8A !important;
+  color: #93C5FD !important;
+}
+
+/* Far-Left Cobalt Icon Rail + White Notch Tab */
+.pro-icon-rail {
+  background: linear-gradient(180deg, #1648AC 0%, #133E96 100%);
+}
+.rail-btn {
+  width: 100%;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.78);
+  transition: all 0.15s ease;
+  position: relative;
+}
+.rail-btn:hover:not(.rail-active) {
+  color: #ffffff;
+}
+.rail-btn.rail-active {
+  background: var(--surface-sub);
+  color: #1A56DB;
+  border-radius: 9999px 0 0 9999px;
+  margin-left: 8px;
+  padding-right: 8px;
+  box-shadow: -2px 2px 10px rgba(15, 23, 42, 0.12);
+}
+.dark .rail-btn.rail-active {
+  background: #111827;
+  color: #60A5FA;
+}
+
+/* Left Secondary Project/Class Cards (Glendale / Medium style) */
+.sidebar-project-card {
+  background: #ffffff;
+  border: 1px solid #E3EAF4;
+  border-radius: 0.75rem;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: all 0.18s ease;
+}
+.dark .sidebar-project-card {
+  background: #1E293B;
+  border-color: #334155;
+}
+.sidebar-project-card:hover:not(.project-active) {
+  border-color: #93C5FD;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.08);
+}
+.sidebar-project-card.project-active {
+  background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%) !important;
+  border-color: #2563EB !important;
   color: #ffffff !important;
+  box-shadow: 0 8px 18px -4px rgba(37, 99, 235, 0.35) !important;
+}
+.sidebar-project-card.project-active .proj-sub,
+.sidebar-project-card.project-active .proj-dots {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+.sidebar-project-card.project-active .proj-chip {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Right Inspector Action Rows (Members active blue bar style) */
+.pro-action-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #64748B;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+.pro-action-item:hover:not(.action-active) {
+  background: #F1F5F9;
+  color: #1E293B;
+}
+.dark .pro-action-item:hover:not(.action-active) {
+  background: #1E293B;
+  color: #F8FAFC;
+}
+.pro-action-item.action-active {
+  background: #4489F7;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(68, 137, 247, 0.28);
 }
 
 /* Badges */
@@ -340,17 +461,17 @@ div:where(.swal2-container) button.swal2-styled.swal2-cancel {
    TASKLY PASTEL CLAYMORPHIC DESIGN SYSTEM (PINTEREST INSPIRED)
    ========================================================================== */
 
-/* Taskly Rounded Clay Cards */
+/* Crisp Hairline SaaS Cards (replaces heavy claymorphism) */
 .card-taskly {
   background: var(--card-bg);
   border: 1px solid var(--border-color);
-  border-radius: 1.75rem; /* 28px */
-  box-shadow: 0 10px 30px -4px rgba(46, 82, 173, 0.05), 0 2px 8px rgba(0, 0, 0, 0.02);
-  transition: all 0.25s ease;
+  border-radius: 0.875rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .card-taskly:hover {
-  box-shadow: 0 14px 34px -4px rgba(46, 82, 173, 0.09), 0 4px 12px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
 }
 
 /* Pastel Theme Metric Cards */
@@ -577,27 +698,27 @@ div:where(.swal2-container) button.swal2-styled.swal2-cancel {
   color: #fcd34d;
 }
 
-/* Task Checkbox (Pastel Circular) */
+/* Task Checkbox (Crisp Square Green Checkmark matching Reference UI) */
 .taskly-checkbox {
-  width: 1.35rem;
-  height: 1.35rem;
-  border-radius: 50%;
-  border: 2px solid #cbd5e1;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 0.32rem;
+  border: 1.75px solid #CBD5E1;
   background-color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.2s ease;
+  transition: all 0.15s ease;
   cursor: pointer;
   flex-shrink: 0;
 }
 .taskly-checkbox:hover {
-  border-color: #2E52AD;
-  transform: scale(1.08);
+  border-color: #2563EB;
+  transform: scale(1.06);
 }
 .taskly-checkbox.checked {
-  background: #10b981;
-  border-color: #10b981;
+  background: #22C55E;
+  border-color: #22C55E;
   color: #ffffff;
 }
 
